@@ -272,7 +272,7 @@ wiki:0:3:verify: decode 1225s
 [run] prove layer 0 alloc=20.6 GiB
 {"B": 4, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 352.23, "mib": 334.31, "gpu_gib": 67.58, "host_gib": 140.98, "lookups": 555936482112, "chunks": 534, "times": {"setup.W": 2.24, "wit": 54.76, "cnt.mo": 2.2, "cnt.mlp": 11.56, "cnt.mi": 0.79, "cnt.ao": 4.92, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 5.0, "cnt.in": 1.81, "count": 26.29, "commit": 4.51, "grind": 0.16, "fin": 0.14, "mo": 18.07, "mlp": 36.11, "mi": 9.9, "ao": 24.48, "a.tdom": 25.36, "a.rowmax": 1.38, "a.accred": 2.58, "a.nd": 15.01, "a.open": 12.84, "att": 82.04, "in": 42.24, "open.W": 3.44, "seg": 5.55, "embed": 0.69, "table": 5.1, "pcs": 40.11}}
 done
-	Command being timed: "env ZK_HASH=blake3 ZK_GRAPH=0 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_b3.jsonl python -m scripts.bench_e2e 4 4096 wiki:0:3:verify"
+	Command being timed: "env ZK_HASH=blake3 ZK_GRAPH=0 BENCH_OUT=<home>/zkbench/q16/main/bench_b3.jsonl python -m scripts.bench_e2e 4 4096 wiki:0:3:verify"
 	User time (seconds): 2645.90
 	System time (seconds): 383.85
 	Percent of CPU this job got: 102%

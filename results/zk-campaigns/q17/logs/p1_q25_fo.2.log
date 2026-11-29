@@ -1,4 +1,4 @@
-13:27:44 F_O loaded from /home/moonmath/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 40s
+13:27:44 F_O loaded from <home>/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 40s
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
 13:27:50 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 6s
 13:28:03 fo wiki_4096 window 63/72: nll 7507.4953 (1.83333/token, ppl 6.2547) top1 0.6027 12.3s peak GPU 43.9 GiB

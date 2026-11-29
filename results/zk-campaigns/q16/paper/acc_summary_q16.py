@@ -13,11 +13,11 @@ the Sable paper's Table tab:acc-qwen3 (per-window data on the first machine, not
 bootstrap intervals are quoted, no SE recomputed).
 usage: python acc_summary_q16.py   (CPU only; reads the HF datasets cache for the gold answers)"""
 import json, math, os, sys
-os.environ.setdefault("HF_HUB_CACHE", "/home/moonmath/.cache/huggingface/hub")
-os.environ.setdefault("SABLE_DATA", "/home/moonmath/.cache/huggingface")
+os.environ.setdefault("HF_HUB_CACHE", "<home>/.cache/huggingface/hub")
+os.environ.setdefault("SABLE_DATA", "<home>/.cache/huggingface")
 os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
-R = "/home/moonmath/Sable-gpubuild/results/"
-A = "/home/moonmath/zkbench/acc/"
+R = "<home>/Sable-gpubuild/results/"
+A = "<home>/zkbench/acc/"
 J = lambda p: json.load(open(p))
 
 def wiki(name):
@@ -44,7 +44,7 @@ for n in ("fp8", "fo"):
 
 # tasks: gold answers from the datasets (as scripts/acc.py builds them)
 import datasets
-sys.path.insert(0, "/home/moonmath/Sable-gpubuild")
+sys.path.insert(0, "<home>/Sable-gpubuild")
 from scripts import paths
 dm = datasets.load_dataset("cais/mmlu", "all", cache_dir=paths.datasets_cache("mmlu"))
 gold_m = [ex["answer"] for ex in dm["test"]]

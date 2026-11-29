@@ -146,7 +146,7 @@
   wiki 144/145 ppl=7.4291 62s
   wiki 145/145 ppl=7.4443 63s
 RESULT {"tokens": 296815, "ppl": 7.4443345881563685, "top1": 0.563098226167815, "seconds": 62.84953474998474, "variant": "bf16", "task": "wiki", "limit": null}
-	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc bf16 wiki"
+	Command being timed: "env ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc bf16 wiki"
 	User time (seconds): 57.86
 	System time (seconds): 32.33
 	Percent of CPU this job got: 52%

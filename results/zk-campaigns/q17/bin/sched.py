@@ -27,7 +27,7 @@ import subprocess
 import sys
 import time
 
-Q = "/home/moonmath/zkbench/q17"
+Q = "<home>/zkbench/q17"
 E = Q + "/e2e"
 STATE, PROG, CONF, STATUS = Q + "/state", Q + "/progress", Q + "/sched.conf", Q + "/status"
 SLOG = Q + "/logs/sched.log"
@@ -286,7 +286,7 @@ class Sched:
         deleted, unusable for proving) and q16/out/*/layer1.pkl (layer-1 intermediates of finished runs whose proof
         hashes are logged; the proofs stay).  Deleted only when a pair (Qwen3-32B 16K) cannot fit otherwise."""
         import glob
-        fs = glob.glob("/home/moonmath/zkbench/q16/cache/*.pkl") + glob.glob("/home/moonmath/zkbench/q16/out/*/layer1.pkl")
+        fs = glob.glob("<home>/zkbench/q16/cache/*.pkl") + glob.glob("<home>/zkbench/q16/out/*/layer1.pkl")
         n = sum(os.path.getsize(f) for f in fs) / 2**30
         for f in fs:
             os.remove(f)
@@ -303,7 +303,7 @@ class Sched:
         out.write(f"== {now()} attempt {n}\n")
         out.flush()
         p = subprocess.Popen(["bash", f"{Q}/bin/job.sh", j["name"]], stdout=out, stderr=subprocess.STDOUT,
-                             start_new_session=True, env=env, cwd="/home/moonmath/Sable-gpubuild")
+                             start_new_session=True, env=env, cwd="<home>/Sable-gpubuild")
         self.run[j["name"]] = dict(proc=p, start=time.time(), job=j, out=out)
         slog(f"launch {j['name']} pid {p.pid} attempt {n} (MemAvailable {meminfo_gib():.0f} GiB, df {df_gib():.0f} GiB)")
         prog(f"{j['name']} start" + (f" (attempt {n})" if n > 1 else ""))

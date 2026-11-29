@@ -32,14 +32,14 @@ load structure 4s (recorded statement is this proof's: True)
     [build] assemble: 5.5s, RSS 119.8 GiB
   build from the per-shape skeleton 1826s, 172 domains, 34.9G cells
 build 1826s, peak RSS 126 GiB
-/home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+<home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
 setup (verification key, once per shape) 14s
 layer-1 prove 48s, proof 14.6 MiB (143,600 messages)
 layer-1 transcript sha256 36a5f21cbfd14db7
 layer-1 verify 10.9s: True
 layer-1 prove (warm) 46s
-	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/q25_1x16384 python -m scripts.layer1_cached prove /home/moonmath/zkbench/q16/chains/q25_1x16384 /home/moonmath/zkbench/q17/e2e/cache/cache_q25_1x16384.pkl /home/moonmath/zkbench/q17/e2e/store/q25_1x16384"
+	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=<home>/zkbench/q17/e2e/prep/q25_1x16384 python -m scripts.layer1_cached prove <home>/zkbench/q16/chains/q25_1x16384 <home>/zkbench/q17/e2e/cache/cache_q25_1x16384.pkl <home>/zkbench/q17/e2e/store/q25_1x16384"
 	User time (seconds): 594.36
 	System time (seconds): 267.16
 	Percent of CPU this job got: 43%

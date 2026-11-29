@@ -31,7 +31,7 @@ wiki:0:3: decode 422s
 [W1128 10:45:34.158973476 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
 {"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 172.94, "mib": 183.07, "gpu_gib": 49.08, "host_gib": 119.79, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 4.06, "wit": 22.36, "cnt.mo": 0.45, "cnt.mlp": 3.07, "cnt.mi": 0.02, "cnt.ao": 5.94, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.97, "cnt.in": 0.29, "count": 11.75, "commit": 2.62, "grind": 0.33, "fin": 0.39, "mo": 0.39, "mlp": 0.99, "mi": 0.38, "ao": 0.6, "a.tdom": 0.57, "a.rowmax": 0.06, "a.accred": 0.09, "a.nd": 0.24, "a.open": 0.54, "att": 2.27, "in": 0.77, "open.W": 0.09, "seg": 0.23, "embed": 0.31, "table": 2.13, "pcs": 20.24}, "t_start": 1795862589.3, "sys": {"utime": 110.63, "stime": 70.87, "majflt": 0, "minflt": 104774, "allocstall_normal": 0, "allocstall_movable": 0, "pgmajfault": 74, "pgscan_direct": 0, "compact_stall": 0, "compact_fail": 0, "compact_success": 0, "thp_fault_alloc": 73, "thp_fault_fallback": 0}}
 done
-	Command being timed: "env ZK_GRAPH=1 BENCH_SYS=1 BENCH_OUT=/home/moonmath/zkbench/timing/bench.jsonl python -m scripts.bench_e2e 2 4096 wiki:0:3"
+	Command being timed: "env ZK_GRAPH=1 BENCH_SYS=1 BENCH_OUT=<home>/zkbench/timing/bench.jsonl python -m scripts.bench_e2e 2 4096 wiki:0:3"
 	User time (seconds): 2654.00
 	System time (seconds): 468.45
 	Percent of CPU this job got: 149%

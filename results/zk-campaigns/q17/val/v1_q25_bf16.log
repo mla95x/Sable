@@ -1,5 +1,5 @@
 Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   5%|▍         | 37/771 [00:00<00:02, 366.74it/s]Loading weights:  10%|▉         | 74/771 [00:00<00:05, 123.64it/s]Loading weights:  16%|█▌        | 121/771 [00:00<00:03, 194.29it/s]Loading weights:  20%|█▉        | 151/771 [00:00<00:03, 199.73it/s]Loading weights:  29%|██▉       | 222/771 [00:01<00:02, 238.82it/s]Loading weights:  32%|███▏      | 250/771 [00:01<00:02, 197.67it/s]Loading weights:  35%|███▌      | 273/771 [00:01<00:02, 174.90it/s]Loading weights:  64%|██████▍   | 496/771 [00:01<00:00, 541.03it/s]Loading weights:  74%|███████▍  | 571/771 [00:02<00:00, 260.80it/s]Loading weights: 100%|██████████| 771/771 [00:02<00:00, 333.38it/s]
-11:51:05 BF16 loaded from /home/moonmath/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 437s, attention sdpa
+11:51:05 BF16 loaded from <home>/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 437s, attention sdpa
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
 11:51:08 wiki S=2048: 145 windows ({'tokens': 298938}), tokenized in 3s
 11:51:11 bf16 wiki_2048 window 1/2: nll 2400.9755 (1.17292/token, ppl 3.2314) top1 0.7450 2.9s peak GPU 63.4 GiB
@@ -12,7 +12,7 @@
 11:51:16 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 1s
 11:51:20 bf16 wiki_16384 window 1/1: nll 17162.8398 (1.04760/token, ppl 2.8508) top1 0.7396 3.7s peak GPU 68.2 GiB
 11:51:20 RESULT bf16 wiki_16384 {"windows": 1, "undefined": [], "tokens": 16383, "ppl": 2.850802544606492, "se_ppl": null, "seconds": 3.6750833988189697}
-	Command being timed: "python -m q17scripts.ppl_long bf16 /home/moonmath/zkbench/q17/val/p1/q25/bf16 wiki:2048:2 wiki:4096:2 wiki:16384:1"
+	Command being timed: "python -m q17scripts.ppl_long bf16 <home>/zkbench/q17/val/p1/q25/bf16 wiki:2048:2 wiki:4096:2 wiki:16384:1"
 	User time (seconds): 39.08
 	System time (seconds): 38.80
 	Percent of CPU this job got: 16%

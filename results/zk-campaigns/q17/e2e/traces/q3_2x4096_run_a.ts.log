@@ -15,7 +15,7 @@
 1795884771.658   build from the per-shape skeleton 12s, 90 domains, 21.1G cells
 1795884771.660 layer 1: build (fixed columns resident) 12s, peak RSS 52 GiB
 1795884772.519 layer 1: public input and aux 0.0s
-1795884772.523 /home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+1795884772.523 <home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
 1795884772.523   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
 1795884775.337 layer 1: setup (computed) 2.8s
 1795884801.654 layer 1: prove 26s, proof 14.34 MiB (91,507 messages)
@@ -51,7 +51,7 @@
 1795885013.136 final verify, client 1 (zero-knowledge layer 3 + its commitments) 1.03s: True
 1795885013.140   client 1's proof against sequence 0: rejected
 1795885013.140   client 1's key: 103 KiB, digest 47af93f3f710e157aa39b71420ff677ec903298eac9ed6dfd0d057ce9ebc71c4
-1795885016.359 	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/q3_2x4096 ZK_OUTPREP=/home/moonmath/zkbench/q17/e2e/outprep/q3_2x4096 ZK_L1STORE=/home/moonmath/zkbench/q17/e2e/store/q3_2x4096 python -m scripts.outer_cached /home/moonmath/zkbench/q16/chains/q3_2x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_q3_2x4096.pkl /home/moonmath/zkbench/q17/e2e/runs/q3_2x4096_a 3 zk"
+1795885016.359 	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=<home>/zkbench/q17/e2e/prep/q3_2x4096 ZK_OUTPREP=<home>/zkbench/q17/e2e/outprep/q3_2x4096 ZK_L1STORE=<home>/zkbench/q17/e2e/store/q3_2x4096 python -m scripts.outer_cached <home>/zkbench/q16/chains/q3_2x4096 <home>/zkbench/q17/e2e/cache/cache_q3_2x4096.pkl <home>/zkbench/q17/e2e/runs/q3_2x4096_a 3 zk"
 1795885016.359 	User time (seconds): 389.73
 1795885016.359 	System time (seconds): 50.97
 1795885016.359 	Percent of CPU this job got: 143%

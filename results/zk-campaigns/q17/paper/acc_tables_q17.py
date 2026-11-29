@@ -11,7 +11,7 @@ import os
 import sys
 import numpy as np
 
-Q = "/home/moonmath/zkbench/q17"
+Q = "<home>/zkbench/q17"
 T = 296815 / 145
 
 

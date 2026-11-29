@@ -1,9 +1,9 @@
 #!/bin/bash
 # q17 shared environment and helpers (sourced by job.sh). Environment as zkbench/q16/queue.sh.
-Q=/home/moonmath/zkbench/q17; E=$Q/e2e; L=$Q/logs; GB=/home/moonmath/Sable-gpubuild
-F=/home/moonmath/zkbench/q16/chains; FO=/home/moonmath/zkbench/fo; Q16=/home/moonmath/zkbench/q16
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export HF_HUB_CACHE=/home/moonmath/.cache/huggingface/hub SABLE_DATA=/home/moonmath/.cache/huggingface
+Q=<home>/zkbench/q17; E=$Q/e2e; L=$Q/logs; GB=<home>/Sable-gpubuild
+F=<home>/zkbench/q16/chains; FO=<home>/zkbench/fo; Q16=<home>/zkbench/q16
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export HF_HUB_CACHE=<home>/.cache/huggingface/hub SABLE_DATA=<home>/.cache/huggingface
 export ZK_HASH=poseidon2 TMPDIR=$Q/tmp
 mkdir -p $TMPDIR $L $E/cache $E/prep $E/outprep $E/store $E/runs $E/logs $E/traces
 cd $GB

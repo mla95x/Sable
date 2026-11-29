@@ -146,7 +146,7 @@
   bf16 144/145 ppl=5.1353 61s
   bf16 145/145 ppl=5.1508 62s
 RESULT {"name": "bf16", "windows": 145, "tokens": 296815, "ppl": 5.15080208309096, "top1": 0.619951821841888, "seconds": 61.820335388183594}
-	Command being timed: "python -m scripts.acc_attribution /home/moonmath/zkbench/acc/wiki bf16"
+	Command being timed: "python -m scripts.acc_attribution <home>/zkbench/acc/wiki bf16"
 	User time (seconds): 64.89
 	System time (seconds): 52.01
 	Percent of CPU this job got: 25%

@@ -145,7 +145,7 @@
   fo 144/145 ppl=5.5637 453s
   fo 145/145 ppl=5.5798 457s
 RESULT {"name": "fo", "windows": 145, "tokens": 296815, "ppl": 5.5798067280571235, "top1": 0.6039081582804103, "seconds": 456.6019253730774}
-	Command being timed: "python -m scripts.acc_attribution /home/moonmath/zkbench/acc/wiki fo"
+	Command being timed: "python -m scripts.acc_attribution <home>/zkbench/acc/wiki fo"
 	User time (seconds): 467.42
 	System time (seconds): 22.95
 	Percent of CPU this job got: 97%

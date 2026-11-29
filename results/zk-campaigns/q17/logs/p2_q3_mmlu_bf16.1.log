@@ -448,7 +448,7 @@
   mmlu 14037/14042 acc=0.8181 2622s
   mmlu 14042/14042 acc=0.8182 2626s
 RESULT {"n": 14042, "acc": 0.8181882922660589, "macro_acc": 0.8363085640886937, "seconds": 2626.3288621902466, "variant": "bf16", "task": "mmlu", "limit": null}
-	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 python -m scripts.acc bf16 mmlu"
+	Command being timed: "env ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 python -m scripts.acc bf16 mmlu"
 	User time (seconds): 1437.31
 	System time (seconds): 1223.88
 	Percent of CPU this job got: 97%

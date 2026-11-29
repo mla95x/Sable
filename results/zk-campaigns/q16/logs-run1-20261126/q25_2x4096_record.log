@@ -3,7 +3,7 @@ structure fingerprint a21938740e91ecfe
 tracer state freed, RSS 23 GiB
 plans 325s: 7,505,169 permutations, 200,863,405 algebra ops, peak RSS 65 GiB
 saved 78s, 34.3 GiB
-	Command being timed: "env ZK_WD_SILENT=10800 python -m scripts.layer1_cached record /home/moonmath/zkbench/q16/chains/q25_2x4096 /home/moonmath/zkbench/q16/cache/cache_q25_2x4096.pkl"
+	Command being timed: "env ZK_WD_SILENT=10800 python -m scripts.layer1_cached record <home>/zkbench/q16/chains/q25_2x4096 <home>/zkbench/q16/cache/cache_q25_2x4096.pkl"
 	User time (seconds): 1607.24
 	System time (seconds): 107.02
 	Percent of CPU this job got: 109%

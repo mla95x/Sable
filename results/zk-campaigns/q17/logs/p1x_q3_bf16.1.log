@@ -1,5 +1,5 @@
 Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 84/707 [00:00<00:01, 559.89it/s]Loading weights:  20%|██        | 142/707 [00:00<00:01, 533.38it/s]Loading weights:  28%|██▊       | 195/707 [00:00<00:01, 434.51it/s]Loading weights:  34%|███▍      | 240/707 [00:00<00:01, 281.07it/s]Loading weights:  39%|███▉      | 274/707 [00:00<00:01, 222.48it/s]Loading weights:  50%|█████     | 357/707 [00:01<00:01, 314.77it/s]Loading weights:  56%|█████▌    | 395/707 [00:01<00:01, 257.69it/s]Loading weights:  64%|██████▍   | 456/707 [00:01<00:00, 283.62it/s]Loading weights:  71%|███████   | 502/707 [00:01<00:00, 290.45it/s]Loading weights:  78%|███████▊  | 550/707 [00:01<00:00, 308.09it/s]Loading weights:  82%|████████▏ | 583/707 [00:01<00:00, 288.79it/s]Loading weights:  87%|████████▋ | 614/707 [00:02<00:00, 231.08it/s]Loading weights:  96%|█████████▋| 681/707 [00:02<00:00, 295.46it/s]Loading weights: 100%|██████████| 707/707 [00:02<00:00, 310.28it/s]
-21:34:43 BF16 loaded from /home/moonmath/.cache/huggingface/hub/models--Qwen--Qwen3-32B/snapshots/9216db5781bf21249d130ec9da846c4624c16137 in 438s, attention sdpa
+21:34:43 BF16 loaded from <home>/.cache/huggingface/hub/models--Qwen--Qwen3-32B/snapshots/9216db5781bf21249d130ec9da846c4624c16137 in 438s, attention sdpa
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (136936 > 131072). Running this sequence through the model will result in indexing errors
 21:35:06 pg19 S=16384: 92 windows ({'file': '/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/c5e39bf32e33f9111323aa68d7d9000d22722035/data/test-00000-of-00001-29a571947c0b5ccc.parquet', 'books': 100}), tokenized in 23s
 21:35:11 bf16 pg19_16384 window 1/32: nll 32701.9756 (1.99609/token, ppl 7.3602) top1 0.5576 4.4s peak GPU 68.0 GiB
@@ -35,7 +35,7 @@
 21:37:19 bf16 pg19_16384 window 31/32: nll 33879.1006 (2.06794/token, ppl 7.9085) top1 0.5256 4.3s peak GPU 68.0 GiB
 21:37:24 bf16 pg19_16384 window 32/32: nll 30779.7062 (1.87876/token, ppl 6.5454) top1 0.5567 4.3s peak GPU 68.0 GiB
 21:37:24 RESULT bf16 pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 9.400487123101989, "se_ppl": 0.48964861783926567, "seconds": 137.0792281627655}
-	Command being timed: "python -m q17scripts.ppl_long bf16 /home/moonmath/zkbench/q17/ppl/q3/bf16 pg19:16384:32"
+	Command being timed: "python -m q17scripts.ppl_long bf16 <home>/zkbench/q17/ppl/q3/bf16 pg19:16384:32"
 	User time (seconds): 131.37
 	System time (seconds): 98.18
 	Percent of CPU this job got: 37%

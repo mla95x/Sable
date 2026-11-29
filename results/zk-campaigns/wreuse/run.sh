@@ -2,10 +2,10 @@
 # 2026-11-28: decode reuse (scripts/bench_e2e.py BENCH_DECODE_CACHE) at 1x4K of each model: proof bytes with and without
 # reuse. Per model: (1) Poseidon2, fresh decode (writes the cache), saved: must equal q16's main proof chains/<t>.proof;
 # (2) BLAKE3 reusing the cached decode, saved; (3) BLAKE3 with a fresh decode, saved: (2) and (3) byte-identical.
-W=/home/moonmath/zkbench/wreuse; FO=/home/moonmath/zkbench/fo; Q=/home/moonmath/zkbench/q16
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export HF_HUB_CACHE=/home/moonmath/.cache/huggingface/hub SABLE_DATA=/home/moonmath/.cache/huggingface TMPDIR=$W/tmp
-mkdir -p $W/tmp $W/logs; cd /home/moonmath/Sable-gpubuild
+W=<home>/zkbench/wreuse; FO=<home>/zkbench/fo; Q=<home>/zkbench/q16
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export HF_HUB_CACHE=<home>/.cache/huggingface/hub SABLE_DATA=<home>/.cache/huggingface TMPDIR=$W/tmp
+mkdir -p $W/tmp $W/logs; cd <home>/Sable-gpubuild
 h() { sha256sum < $1 | cut -c1-16; }
 for m in q25 a3b q3; do
   case $m in

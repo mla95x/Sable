@@ -5,7 +5,7 @@ import json, re
 import numpy as np
 import scripts.acc as A
 
-Q = "/home/moonmath/zkbench/q17"
+Q = "<home>/zkbench/q17"
 gold = [a for _, a in A.gsm8k_items()]
 ans = [a for _, a, _ in A.mmlu_items()]
 

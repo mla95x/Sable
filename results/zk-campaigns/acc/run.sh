@@ -4,11 +4,11 @@
 # equal the first machine's (fo_sha256.txt), so their accuracy is the Sable paper's. Same programs and sets as
 # Sable-prover/results/rev2026-10 (WikiText-2 full split, 145 windows) and results/acc_* (MMLU 14,042, GSM8K 1,319).
 set -u
-A=/home/moonmath/zkbench/acc
-cd /home/moonmath/Sable-gpubuild
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export HF_HUB_CACHE=/home/moonmath/.cache/huggingface/hub SABLE_DATA=/home/moonmath/.cache/huggingface
-export SABLE_ARCH=Qwen/Qwen2.5-32B-Instruct SABLE_FO_MODEL=/home/moonmath/zkbench/fo/llm_sumcheck_qwen32b_FO.pt
+A=<home>/zkbench/acc
+cd <home>/Sable-gpubuild
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export HF_HUB_CACHE=<home>/.cache/huggingface/hub SABLE_DATA=<home>/.cache/huggingface
+export SABLE_ARCH=Qwen/Qwen2.5-32B-Instruct SABLE_FO_MODEL=<home>/zkbench/fo/llm_sumcheck_qwen32b_FO.pt
 echo "== start $(date '+%F %T') commit $(git rev-parse --short HEAD) fo $(sha256sum $SABLE_FO_MODEL | cut -c1-16)" >> $A/progress
 st() { grep -q "^$1 0$" $A/state 2>/dev/null; }
 run() { local n=$1; shift; st $n && return 0; echo "$(date '+%F %T') $n start" >> $A/progress

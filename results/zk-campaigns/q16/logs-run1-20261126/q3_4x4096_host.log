@@ -7,14 +7,14 @@ load structure 74s (recorded statement is this proof's: True)
     [build] algebra domains: RSS 104.8 GiB, 81.0 GiB in domain columns
   algebra domains 350s, 122 domains in all, 26.2G cells
 build 1001s, peak RSS 149 GiB
-/home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+<home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
 setup (verification key, once per shape) 72s
 layer-1 prove 372s, proof 11.2 MiB (109,917 messages)
 layer-1 transcript sha256 a55a0f06f9e80e78
 layer-1 verify 6.5s: True
 layer-1 prove (warm) 69s
-	Command being timed: "python -m scripts.layer1_cached prove /home/moonmath/zkbench/q16/chains/q3_4x4096 /home/moonmath/zkbench/q16/cache/cache_q3_4x4096.pkl /home/moonmath/zkbench/q16/store"
+	Command being timed: "python -m scripts.layer1_cached prove <home>/zkbench/q16/chains/q3_4x4096 <home>/zkbench/q16/cache/cache_q3_4x4096.pkl <home>/zkbench/q16/store"
 	User time (seconds): 873.55
 	System time (seconds): 290.13
 	Percent of CPU this job got: 71%

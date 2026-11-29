@@ -32,7 +32,7 @@ wiki:0:3:verify: decode 547s
 [W1125 09:50:05.005550830 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
 {"B": 4, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 172.61, "mib": 169.16, "gpu_gib": 48.33, "host_gib": 82.76, "lookups": 185820611328, "chunks": 179, "times": {"setup.W": 2.37, "wit": 17.16, "cnt.mo": 0.93, "cnt.mlp": 5.3, "cnt.mi": 0.02, "cnt.ao": 4.03, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.75, "cnt.in": 0.64, "count": 12.68, "commit": 1.37, "grind": 0.16, "fin": 0.11, "mo": 0.42, "mlp": 3.79, "mi": 0.19, "ao": 0.64, "a.tdom": 0.51, "a.rowmax": 0.03, "a.accred": 0.05, "a.nd": 0.28, "a.open": 0.26, "att": 1.69, "in": 1.14, "open.W": 0.14, "seg": 0.21, "embed": 0.35, "table": 1.8, "pcs": 22.4}}
 done
-	Command being timed: "env ZK_HASH=blake3 ZK_GRAPH=1 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_b3.jsonl python -m scripts.bench_e2e 4 4096 wiki:0:3:verify"
+	Command being timed: "env ZK_HASH=blake3 ZK_GRAPH=1 BENCH_OUT=<home>/zkbench/q16/main/bench_b3.jsonl python -m scripts.bench_e2e 4 4096 wiki:0:3:verify"
 	User time (seconds): 1231.48
 	System time (seconds): 396.53
 	Percent of CPU this job got: 117%

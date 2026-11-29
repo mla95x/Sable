@@ -1,0 +1,38 @@
+sources: <home>/<user>/glm_runs/zk/rerec/<shape>/merge_A.log, outer.log; <home>/<user>/glm_runs/bench2/<shape>/main.log
+
+== 1x4k
+main-proof verifier (layer-1 record): 39,894,294 Poseidon2 permutations (33,524,351 of the main proof's transcript and Merkle checks), 4,887,566 message words, 1,178,559,632 algebra ops
+layer 1 circuit: 399 domains, 102.6G cells
+layer 2 verifier circuit: 1,796,510 permutations, 23 domains, 4.17G cells
+layer 3 verifier circuit: 106,413 permutations, 23 domains, 0.2G cells
+layer 1 proof: 46.75 MiB, 899 messages
+layer 2 proof: 2.52 MiB, 28,341 messages
+layer 3 proof: 1.22 MiB, 23,270 messages
+main proof: 1100 MiB
+
+== 4x4k
+main-proof verifier (layer-1 record): 53,973,747 Poseidon2 permutations (41,237,251 of the main proof's transcript and Merkle checks), 9,206,960 message words, 2,289,029,835 algebra ops
+layer 1 circuit: 708 domains, 169.3G cells
+layer 2 verifier circuit: 3,027,035 permutations, 23 domains, 10.85G cells
+layer 3 verifier circuit: 178,140 permutations, 23 domains, 0.4G cells
+layer 1 proof: 118.0 MiB, 1,516 messages
+layer 2 proof: 4.65 MiB, 29,700 messages
+layer 3 proof: 1.28 MiB, 24,038 messages
+main proof: 1449 MiB
+
+== 16k
+main-proof verifier (layer-1 record): 53,973,107 Poseidon2 permutations (41,236,955 of the main proof's transcript and Merkle checks), 9,206,696 message words, 2,291,133,760 algebra ops
+layer 1 circuit: 708 domains, 169.3G cells
+layer 2 verifier circuit: 3,026,984 permutations, 23 domains, 10.85G cells
+layer 3 verifier circuit: 178,137 permutations, 23 domains, 0.4G cells
+layer 1 proof: 117.98 MiB, 1,516 messages
+layer 2 proof: 4.65 MiB, 29,700 messages
+layer 3 proof: 1.28 MiB, 24,038 messages
+main proof: 1449 MiB
+
+shape  permutations  (main)  message words  algebra ops
+1x4k     39,894,294   33,524,351     4,887,566  1,178,559,632
+4x4k     53,973,747   41,237,251     9,206,960  2,289,029,835
+16k      53,973,107   41,236,955     9,206,696  2,291,133,760
+
+Not counted here: a split of the algebra ops by kind (base-field vs extension multiplications, inversions); that needs the recorded structure (l1p.cache), which 16K no longer has.

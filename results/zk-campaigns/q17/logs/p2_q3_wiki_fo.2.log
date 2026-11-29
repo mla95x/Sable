@@ -145,7 +145,7 @@
   wiki 144/145 ppl=7.9174 666s
   wiki 145/145 ppl=7.9330 671s
 RESULT {"tokens": 296815, "ppl": 7.932986317212113, "top1": 0.54938598116672, "seconds": 670.8427982330322, "variant": "fo", "task": "wiki", "limit": null}
-	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc fo wiki"
+	Command being timed: "env ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc fo wiki"
 	User time (seconds): 684.27
 	System time (seconds): 28.14
 	Percent of CPU this job got: 90%

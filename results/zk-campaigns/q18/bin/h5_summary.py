@@ -5,7 +5,7 @@ usage: python3 h5_summary.py  (reads q18/progress and q18/glm/progress; writes q
 import re
 
 P = 2130706433
-Q = "/home/moonmath/zkbench/q18"
+Q = "<home>/zkbench/q18"
 PAIRS = ["q25_1x4096", "q25_2x4096", "q25_4x4096", "q25_1x16384", "q3_1x4096", "q3_2x4096", "q3_4x4096", "q3_1x16384",
          "a3b_1x4096", "a3b_2x4096", "a3b_4x4096", "a3b_1x16384"]
 W = re.compile(r"\[writers\] (\d+) domains: (\d+) memory tags, ([\d,]+) writer identifiers .*?max reads of one identifier "

@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "cpu": false,
+  "nw": 8,
+  "rounds": 20000,
+  "warm": 2000,
+  "msg_bytes": 48,
+  "hash": "poseidon2",
+  "torch": "2.13.0+cu130",
+  "nccl": "(2, 29, 7)",
+  "cards": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ]
+ },
+ "results": {
+  "ag": {
+   "rank0": {
+    "n": 20000,
+    "mean": 144.75564652979375,
+    "median": 129.18399274349213,
+    "p99": 178.0800074338913,
+    "p999": 6983.673647403816,
+    "max": 10284.192085266113
+   },
+   "max_over_ranks_median": 129.98400628566742,
+   "max_over_ranks_p99": 182.0508730411525,
+   "wall_us_per_round": 145.65184634993784,
+   "same_challenges": true,
+   "device_vs_host_replay": null
+  },
+  "ag_tr": {
+   "rank0": {
+    "n": 20000,
+    "mean": 347.495377676934,
+    "median": 325.72799921035767,
+    "p99": 575.5199790000916,
+    "p999": 3739.908630847949,
+    "max": 6483.776092529297
+   },
+   "max_over_ranks_median": 328.64001393318176,
+   "max_over_ranks_p99": 577.2527772188179,
+   "wall_us_per_round": 348.93876724963775,
+   "same_challenges": true,
+   "device_vs_host_replay": true
+  },
+  "tr": {
+   "rank0": {
+    "n": 20000,
+    "mean": 180.96358691230415,
+    "median": 172.03199863433838,
+    "p99": 218.85088488459542,
+    "p999": 316.4169233739412,
+    "max": 119508.79669189453
+   },
+   "max_over_ranks_median": 184.32000279426575,
+   "max_over_ranks_p99": 286.65663242340077,
+   "wall_us_per_round": 180.42635985038942,
+   "same_challenges": null,
+   "device_vs_host_replay": true
+  },
+  "host": {
+   "rank0": {
+    "n": 20000,
+    "mean": 1547.2646307112882,
+    "median": 1526.1109947459772,
+    "p99": 2466.671484289691,
+    "p999": 3682.6848595667216,
+    "max": 7063.351004035212
+   },
+   "max_over_ranks_median": 1535.3370035882108,
+   "max_over_ranks_p99": 2604.125307843785,
+   "same_challenges": true
+  }
+ }
+}

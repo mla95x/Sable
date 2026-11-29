@@ -1,5 +1,5 @@
 Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   4%|▍         | 33/771 [00:00<00:02, 326.31it/s]Loading weights:   9%|▊         | 66/771 [00:00<00:02, 292.52it/s]Loading weights:  15%|█▍        | 112/771 [00:00<00:02, 305.62it/s]Loading weights:  19%|█▊        | 143/771 [00:00<00:03, 170.25it/s]Loading weights:  22%|██▏       | 166/771 [00:01<00:05, 106.31it/s]Loading weights:  25%|██▍       | 190/771 [00:01<00:04, 122.26it/s]Loading weights:  30%|██▉       | 228/771 [00:01<00:03, 154.87it/s]Loading weights:  37%|███▋      | 283/771 [00:01<00:02, 218.11it/s]Loading weights:  40%|████      | 311/771 [00:01<00:02, 162.78it/s]Loading weights:  47%|████▋     | 359/771 [00:01<00:02, 203.61it/s]Loading weights:  61%|██████    | 470/771 [00:02<00:00, 368.70it/s]Loading weights: 100%|██████████| 771/771 [00:02<00:00, 367.14it/s]
-20:24:09 BF16 loaded from /home/moonmath/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 459s, attention sdpa
+20:24:09 BF16 loaded from <home>/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 459s, attention sdpa
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (136936 > 131072). Running this sequence through the model will result in indexing errors
 20:24:34 pg19 S=16384: 92 windows ({'file': '/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/c5e39bf32e33f9111323aa68d7d9000d22722035/data/test-00000-of-00001-29a571947c0b5ccc.parquet', 'books': 100}), tokenized in 25s
 20:24:40 bf16 pg19_16384 window 11/32: nll 33088.9690 (2.01971/token, ppl 7.5362) top1 0.5319 5.5s peak GPU 68.2 GiB
@@ -25,7 +25,7 @@
 20:25:54 bf16 pg19_16384 window 31/32: nll 31346.8759 (1.91338/token, ppl 6.7759) top1 0.5432 3.7s peak GPU 68.2 GiB
 20:25:58 bf16 pg19_16384 window 32/32: nll 28338.0511 (1.72972/token, ppl 5.6391) top1 0.5786 3.7s peak GPU 68.2 GiB
 20:25:58 RESULT bf16 pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 7.773871952574174, "se_ppl": 0.38911477835711494, "seconds": 139.39420652389526}
-	Command being timed: "python -m q17scripts.ppl_long bf16 /home/moonmath/zkbench/q17/ppl/q25/bf16 pg19:16384:32"
+	Command being timed: "python -m q17scripts.ppl_long bf16 <home>/zkbench/q17/ppl/q25/bf16 pg19:16384:32"
 	User time (seconds): 110.85
 	System time (seconds): 68.74
 	Percent of CPU this job got: 31%

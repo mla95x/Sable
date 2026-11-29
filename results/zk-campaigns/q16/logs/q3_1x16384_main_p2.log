@@ -2261,7 +2261,7 @@ wiki:0:3:verify: decode 2093s
 [W1125 19:22:00.968076467 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 2097152 bytes (free: 3801088, total: 101973819392).
 {"B": 1, "S": 16384, "kind": "wiki", "theta": 0, "warmup": false, "prove": 707.5, "mib": 539.95, "gpu_gib": 81.06, "host_gib": 174.12, "lookups": 1019762794704, "chunks": 1040, "times": {"setup.W": 4.14, "wit": 147.07, "cnt.mo": 2.23, "cnt.mlp": 11.0, "cnt.mi": 1.06, "cnt.ao": 4.83, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 11.4, "cnt.in": 1.6, "count": 32.14, "commit": 12.38, "grind": 0.33, "fin": 0.15, "mo": 17.62, "mlp": 63.83, "mi": 10.12, "ao": 25.92, "a.tdom": 113.66, "a.rowmax": 1.18, "a.accred": 2.17, "a.nd": 71.88, "a.open": 27.24, "att": 273.22, "in": 43.7, "open.W": 3.9, "seg": 5.38, "embed": 0.76, "table": 9.73, "pcs": 68.41}}
 done
-	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_p2.jsonl BENCH_SAVE=/home/moonmath/zkbench/q16/chains/q3_1x16384 python -m scripts.bench_e2e 1 16384 wiki:0:3:verify"
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=<home>/zkbench/q16/main/bench_p2.jsonl BENCH_SAVE=<home>/zkbench/q16/chains/q3_1x16384 python -m scripts.bench_e2e 1 16384 wiki:0:3:verify"
 	User time (seconds): 3942.77
 	System time (seconds): 1269.73
 	Percent of CPU this job got: 101%

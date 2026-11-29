@@ -1,6 +1,6 @@
 """q17 part 1: perplexity of F_O and BF16 at long windows (measurement wrapper; imports the repository, edits nothing).
 
-usage (from /home/moonmath/Sable-gpubuild, PYTHONPATH=/home/moonmath/Sable-gpubuild:/home/moonmath/zkbench/q17,
+usage (from <home>/Sable-gpubuild, PYTHONPATH=<home>/Sable-gpubuild:<home>/zkbench/q17,
 SABLE_ARCH / SABLE_FO_MODEL / HF_HUB_CACHE / SABLE_DATA as in zkbench/q16/queue.sh):
 
   python -m q17scripts.ppl_long VARIANT OUTDIR JOB [JOB ...]

@@ -1,6 +1,6 @@
 # Tests of the recorded circuits
 
-This note accompanies the zk-Sable paper (`paper-zk/sablezk.tex`). The paper's composition theorem rests
+This note accompanies the zk-Sable paper. The paper's composition theorem rests
 on Assumption (H3), *faithful circuits*: an assignment that satisfies a layer's recorded circuit determines
 a proof that the previous layer's verifier (for layer 1, the main verifier's proof checks) accepts. The
 recorder makes this plausible by construction; this note describes the tests that support it and what they

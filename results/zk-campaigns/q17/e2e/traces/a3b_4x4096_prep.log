@@ -32,14 +32,14 @@ load structure 3s (recorded statement is this proof's: True)
     [build] assemble: 2.2s, RSS 40.0 GiB
   build from the per-shape skeleton 2606s, 68 domains, 13.2G cells
 build 2606s, peak RSS 42 GiB
-/home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+<home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
 setup (verification key, once per shape) 3s
 layer-1 prove 18s, proof 6.1 MiB (58,595 messages)
 layer-1 transcript sha256 72821c646adad45c
 layer-1 verify 3.9s: True
 layer-1 prove (warm) 17s
-	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/a3b_4x4096 python -m scripts.layer1_cached prove /home/moonmath/zkbench/q16/chains/a3b_4x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_a3b_4x4096.pkl /home/moonmath/zkbench/q17/e2e/store/a3b_4x4096"
+	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=<home>/zkbench/q17/e2e/prep/a3b_4x4096 python -m scripts.layer1_cached prove <home>/zkbench/q16/chains/a3b_4x4096 <home>/zkbench/q17/e2e/cache/cache_a3b_4x4096.pkl <home>/zkbench/q17/e2e/store/a3b_4x4096"
 	User time (seconds): 279.31
 	System time (seconds): 156.95
 	Percent of CPU this job got: 16%

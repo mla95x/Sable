@@ -2,13 +2,13 @@
 # overnight GPU chain (user-approved 2026-11-29): wait for q17's PG-19 jobs and the random-token record, then
 # (1) key-independence test (reviewers R10/R11) with the release code k8-zklkeep, (2) simulated FP8 accuracy for Qwen3
 set -u
-W=/home/moonmath/zkbench/keyind; L=$W/progress
+W=<home>/zkbench/keyind; L=$W/progress
 p() { echo "$(date '+%F %T') $*" >> $L; }
-until grep -q "p1x_summary exit\|== DONE" /home/moonmath/zkbench/q17/progress && grep -q "record rand rc=" $L; do sleep 60; done
+until grep -q "p1x_summary exit\|== DONE" <home>/zkbench/q17/progress && grep -q "record rand rc=" $L; do sleep 60; done
 p "chain start (PG-19 done, rand record done)"
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True ZK_HASH=poseidon2 TMPDIR=$W/tmp
-cd /home/moonmath/Sable-k8b
-K=/home/moonmath/zkbench/zklkeep; R=/home/moonmath/zkbench/q16/main/a3b_1x4096_rand; F=/home/moonmath/zkbench/q16/chains/a3b_1x4096
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True ZK_HASH=poseidon2 TMPDIR=$W/tmp
+cd <home>/Sable-k8b
+K=<home>/zkbench/zklkeep; R=<home>/zkbench/q16/main/a3b_1x4096_rand; F=<home>/zkbench/q16/chains/a3b_1x4096
 if grep -q "record rand rc=0" $L; then
   for f in $W/cache_rand.pkl $W/cache_rand.pkl.bufs; do cat $f > /dev/null; done
   /usr/bin/time -v env ZK_L1GPU=1 ZK_L1PREP=$W/prep_rand python -m scripts.layer1_cached prove $R $W/cache_rand.pkl $W/store > $W/logs/prep_rand.log 2>&1; p "prep rand rc=$?"; rm -rf $W/store
@@ -30,6 +30,6 @@ else
 fi
 p "== keyind done; FP8 jobs start"
 for j in p2_q3_wiki_fp8 p2_a3b_wiki_fp8 p2_a3b_mmlu_fp8 p2_q3_mmlu_fp8 p2_a3b_gsm8k_fp8 p2_q3_gsm8k_fp8; do
-  p "$j start"; bash /home/moonmath/zkbench/q17/bin/job.sh $j; p "$j exit $?"
+  p "$j start"; bash <home>/zkbench/q17/bin/job.sh $j; p "$j exit $?"
 done
 p "== chain DONE"

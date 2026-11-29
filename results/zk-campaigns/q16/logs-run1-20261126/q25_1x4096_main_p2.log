@@ -28,7 +28,7 @@ wiki:0:3:verify: decode 202s
 [run] prove layer 0 alloc=6.4 GiB
 {"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 109.49, "mib": 149.9, "gpu_gib": 35.6, "host_gib": 99.43, "lookups": 107646648528, "chunks": 103, "times": {"setup.W": 4.06, "wit": 11.92, "cnt.mo": 0.55, "cnt.mlp": 0.25, "cnt.mi": 0.02, "cnt.ao": 4.26, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.39, "cnt.in": 0.19, "count": 6.68, "commit": 1.64, "grind": 0.32, "fin": 0.11, "mo": 0.29, "mlp": 0.44, "mi": 0.23, "ao": 0.5, "a.tdom": 0.49, "a.rowmax": 0.05, "a.accred": 0.08, "a.nd": 0.2, "a.open": 0.45, "att": 1.88, "in": 0.59, "open.W": 0.04, "seg": 0.18, "embed": 0.2, "table": 1.11, "pcs": 14.08}}
 done
-	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_p2.jsonl BENCH_SAVE=/home/moonmath/zkbench/q16/chains/q25_1x4096 python -m scripts.bench_e2e 1 4096 wiki:0:3:verify"
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=<home>/zkbench/q16/main/bench_p2.jsonl BENCH_SAVE=<home>/zkbench/q16/chains/q25_1x4096 python -m scripts.bench_e2e 1 4096 wiki:0:3:verify"
 	User time (seconds): 628.03
 	System time (seconds): 256.76
 	Percent of CPU this job got: 108%

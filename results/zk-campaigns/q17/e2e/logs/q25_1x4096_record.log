@@ -4,7 +4,7 @@ assignment message sha256 e597ff43deb4b31f
 tracer state freed, RSS 17 GiB (18 GiB before returning the free heap)
 plans 202s: 6,291,013 permutations, 161,991,139 algebra ops, peak RSS 59 GiB
 saved 28s, 28.1 GiB
-	Command being timed: "env ZK_WD_SILENT=10800 python -m scripts.layer1_cached record /home/moonmath/zkbench/q16/chains/q25_1x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_q25_1x4096.pkl"
+	Command being timed: "env ZK_WD_SILENT=10800 python -m scripts.layer1_cached record <home>/zkbench/q16/chains/q25_1x4096 <home>/zkbench/q17/e2e/cache/cache_q25_1x4096.pkl"
 	User time (seconds): 1005.72
 	System time (seconds): 72.22
 	Percent of CPU this job got: 98%

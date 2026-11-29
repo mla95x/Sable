@@ -28,5 +28,5 @@ record rc=0
 2026-11-29 19:28:12 run b: layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 41, 'W': 86, 'H': 25}
 2026-11-29 19:28:12 run b: final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.98s: True
 2026-11-29 19:28:12 run b wall 1:14.79
--rw-rw-r-- 1 moonmath moonmath 159 Nov 29 19:26 /home/moonmath/zkbench/zklkeep/outprep/layer3.zk0.prep.writers
+-rw-rw-r-- 1 <user> <user> 159 Nov 29 19:26 <home>/zkbench/zklkeep/outprep/layer3.zk0.prep.writers
 2026-11-29 19:28:12 == DONE (expected layer1 c7044f819d562b9b, layer2 0ef8dd9e0d5fbafd; run b 'not re-run' and setup 0s; key digests equal)

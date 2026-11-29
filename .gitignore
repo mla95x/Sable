@@ -18,4 +18,6 @@ build/
 dist/
 .pytest_cache/
 .ruff_cache/
-results/
+results/*
+!results/zk-campaigns/
+!results/zk-campaigns/**

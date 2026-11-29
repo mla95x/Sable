@@ -1,7 +1,7 @@
 # q17: long-context accuracy, Qwen3 accuracy re-run, end-to-end repeats with per-step traces
 
 Measurements only, for the zk-Sable paper (user decisions 2026-11-28: no code or protocol changes). Code:
-`/home/moonmath/Sable-gpubuild` at its HEAD (zk/ and scripts/ as merged at 69f4162; every job checks that the code
+`<home>/Sable-gpubuild` at its HEAD (zk/ and scripts/ as merged at 69f4162; every job checks that the code
 identity, `zk.recur.codeid.code_id()`, equals the one recorded in `CODEID` at the first job, and stops otherwise).
 Nothing in any repository is edited; the wrappers here import the repository modules. Environment and per-model
 settings as `zkbench/q16/queue.sh`.

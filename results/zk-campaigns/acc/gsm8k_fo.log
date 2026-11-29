@@ -84,7 +84,7 @@
   gsm8k 1312/1319 acc=0.8819 1442s 169.1 gen tok/s, F_O undefined on 0
   gsm8k 1319/1319 acc=0.8802 1460s 168.1 gen tok/s, F_O undefined on 0
 RESULT {"n": 1319, "acc": 0.8802122820318423, "seconds": 1459.8380453586578, "gen_tokens": 245384, "undefined": 0, "undefined_ids": [], "acc_defined": 0.8802122820318423, "variant": "fo", "task": "gsm8k", "limit": null}
-	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/acc python -m scripts.acc fo gsm8k"
+	Command being timed: "env ACC_OUT=<home>/zkbench/acc python -m scripts.acc fo gsm8k"
 	User time (seconds): 981.40
 	System time (seconds): 541.43
 	Percent of CPU this job got: 96%

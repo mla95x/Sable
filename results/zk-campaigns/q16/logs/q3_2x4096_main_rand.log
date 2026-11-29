@@ -10,7 +10,7 @@ rand:0:0:verify: decode 551s
 {"B": 2, "S": 4096, "kind": "rand", "theta": 0, "warmup": true, "prove": 218.47, "mib": 232.52, "gpu_gib": 53.37, "host_gib": 101.96, "lookups": 277968241056, "chunks": 267, "times": {"setup.W": 0.09, "wit": 25.68, "cnt.mo": 1.19, "cnt.mlp": 4.41, "cnt.mi": 1.01, "cnt.ao": 4.17, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 4.29, "cnt.in": 1.53, "count": 16.61, "commit": 3.27, "grind": 0.32, "fin": 0.35, "mo": 0.67, "mlp": 1.14, "mi": 0.37, "ao": 0.84, "a.tdom": 0.92, "a.rowmax": 0.05, "a.accred": 0.09, "a.nd": 0.27, "a.open": 0.44, "att": 2.59, "in": 1.38, "open.W": 0.11, "seg": 0.52, "embed": 0.67, "table": 2.68, "pcs": 27.32}}
 {"B": 2, "S": 4096, "kind": "rand", "theta": 0, "verify_gpu": 43.1}
 done
-	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_rand.jsonl BENCH_SAVE=/home/moonmath/zkbench/q16/main/q3_2x4096_rand python -m scripts.bench_e2e 2 4096 rand:0:0:verify"
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=<home>/zkbench/q16/main/bench_rand.jsonl BENCH_SAVE=<home>/zkbench/q16/main/q3_2x4096_rand python -m scripts.bench_e2e 2 4096 rand:0:0:verify"
 	User time (seconds): 744.61
 	System time (seconds): 159.19
 	Percent of CPU this job got: 103%

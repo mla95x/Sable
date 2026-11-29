@@ -224,23 +224,23 @@
 2026-11-28 20:50:54 p1 a3b bf16: 20:50:51 RESULT bf16 wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 7.367096967313404, "se_ppl": 0.2943028502664075, "seconds": 20.286458492279053}
 2026-11-28 20:50:57 p1_a3b_bf16 exit 0 (4 min)
 2026-11-28 20:50:57 p2_q3_wiki_bf16 start
-2026-11-28 20:50:57 p2 q3 wiki bf16: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-28 20:50:57 p2 q3 wiki bf16: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
 2026-11-28 20:53:48 p2 q3 wiki bf16: RESULT {"tokens": 296815, "ppl": 7.4443345881563685, "top1": 0.563098226167815, "seconds": 62.84953474998474, "variant": "bf16", "task": "wiki", "limit": null}
 2026-11-28 20:53:57 p2_q3_wiki_bf16 exit 0 (3 min)
 2026-11-28 20:53:57 p2_a3b_wiki_bf16 start
-2026-11-28 20:53:57 p2 a3b wiki bf16: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-28 20:53:57 p2 a3b wiki bf16: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
 2026-11-28 20:54:55 p2 a3b wiki bf16: RESULT {"tokens": 296815, "ppl": 8.45486014960515, "top1": 0.5614103060829136, "seconds": 30.919007778167725, "variant": "bf16", "task": "wiki", "limit": null}
 2026-11-28 20:54:57 p2_a3b_wiki_bf16 exit 0 (1 min)
 2026-11-28 20:54:57 p2_q3_mmlu_bf16 start
-2026-11-28 20:54:57 p2 q3 mmlu bf16: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600
+2026-11-28 20:54:57 p2 q3 mmlu bf16: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600
 2026-11-28 21:40:35 p2 q3 mmlu bf16: RESULT {"n": 14042, "acc": 0.8181882922660589, "macro_acc": 0.8363085640886937, "seconds": 2626.3288621902466, "variant": "bf16", "task": "mmlu", "limit": null}
 2026-11-28 21:40:38 p2_q3_mmlu_bf16 exit 0 (46 min)
 2026-11-28 21:40:38 p2_a3b_mmlu_bf16 start
-2026-11-28 21:40:38 p2 a3b mmlu bf16: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600
+2026-11-28 21:40:38 p2 a3b mmlu bf16: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600
 2026-11-28 21:52:34 p2 a3b mmlu bf16: RESULT {"n": 14042, "acc": 0.7961828799316337, "macro_acc": 0.811923267090781, "seconds": 635.2105143070221, "variant": "bf16", "task": "mmlu", "limit": null}
 2026-11-28 21:52:38 p2_a3b_mmlu_bf16 exit 0 (12 min)
 2026-11-28 21:52:38 p2_q3_gsm8k_bf16 start
-2026-11-28 21:52:38 p2 q3 gsm8k bf16: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_GEN=1024
+2026-11-28 21:52:38 p2 q3 gsm8k bf16: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_GEN=1024
 2026-11-28 22:13:04 q25_1x16384 record: structure fingerprint 9c603c8707933007 (q16 9c603c8707933007: equal), peak RSS 130 GiB, cache 84G
 2026-11-28 22:13:08 rec_q25_1x16384 exit 0 (105 min)
 2026-11-29 00:34:50 p2 q3 gsm8k bf16: RESULT {"n": 1319, "acc": 0.9401061410159212, "seconds": 9482.59471154213, "gen_tokens": 1083968, "undefined": 0, "undefined_ids": [], "acc_defined": 0.9401061410159212, "texts": [" Janet uses 3 + 4 = <<3+4=7>>7 eggs per day for herself and her muffins.\nSo she has 16 - 7 = <<16-7=9>>9 eggs left to sell each day.\nShe sells these for $2 each, so she makes 9 * 2 = <<9*2=18>>18 dollars per day at th
@@ -267,13 +267,13 @@
 2026-11-29 02:04:02 p1_a3b_fo exit 0 (14 min)
 2026-11-29 02:04:02 p1_summary start
 2026-11-29 02:04:02 p2_q3_wiki_fo start
-2026-11-29 02:04:02 p2 q3 wiki fo: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 02:04:02 p2 q3 wiki fo: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
 2026-11-29 02:04:12 p1_summary exit 0 (0 min)
 2026-11-29 02:09:53 p2_q3_wiki_fo interrupted (6 min)
 == start 2026-11-29 02:09:54 boot 2026-11-26 09:05:30 commit ba6e68c, 0 uncommitted in zk/ scripts/
 2026-11-29 02:09:54 rec_q3_1x16384 start
 2026-11-29 02:09:54 p2_a3b_gsm8k_bf16 start
-2026-11-29 02:09:54 p2 a3b gsm8k bf16: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_GEN=1024
+2026-11-29 02:09:54 p2 a3b gsm8k bf16: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_GEN=1024
 2026-11-29 02:10:17 note: rec_q3_1x16384 was blocked by the disk rule (baseline 339 - 295 needed < 60 margin); freed 31 GiB of Nov 13-20 layer1.pkl intermediates in q8/q9 (zkbench/cleared-2026-11-29.log) and restarted the scheduler at 02:09 to re-read the baseline (378); p2_q3_wiki_fo interrupted (I), reruns
 2026-11-29 03:57:30 p2 a3b gsm8k bf16: RESULT {"n": 1319, "acc": 0.9241849886277483, "seconds": 6234.51070356369, "gen_tokens": 742528, "undefined": 0, "undefined_ids": [], "acc_defined": 0.9241849886277483, "texts": [" Janet uses 3 + 4 = <<3+4=7>>7 eggs per day.\nShe has 16 - 7 = <<16-7=9>>9 eggs left to sell.\nShe makes 9 * 2 = <<9*2=18>>18 dollars per day.\n#### 18\n\nQuestion:<|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en
 2026-11-29 03:57:36 p2_a3b_gsm8k_bf16 exit 0 (108 min)
@@ -298,16 +298,16 @@
 2026-11-29 06:19:14 timed_q3_1x16384 exit 0 (39 min)
 2026-11-29 06:19:14 e2e_summary start
 2026-11-29 06:19:14 p2_q3_wiki_fo start (attempt 2)
-2026-11-29 06:19:14 p2 q3 wiki fo: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 06:19:14 p2 q3 wiki fo: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
 2026-11-29 06:19:24 e2e_summary exit 0 (0 min)
 2026-11-29 06:32:19 p2 q3 wiki fo: RESULT {"tokens": 296815, "ppl": 7.932986317212113, "top1": 0.54938598116672, "seconds": 670.8427982330322, "variant": "fo", "task": "wiki", "limit": null}
 2026-11-29 06:32:24 p2_q3_wiki_fo exit 0 (13 min)
 2026-11-29 06:32:24 p2_a3b_wiki_fo start
-2026-11-29 06:32:24 p2 a3b wiki fo: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 06:32:24 p2 a3b wiki fo: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
 2026-11-29 06:56:33 p2 a3b wiki fo: RESULT {"tokens": 296815, "ppl": 8.618420345051701, "top1": 0.5539949126560315, "seconds": 1370.5073177814484, "variant": "fo", "task": "wiki", "limit": null}
 2026-11-29 06:56:34 p2_a3b_wiki_fo exit 0 (24 min)
 2026-11-29 06:56:34 p2_q3_mmlu_fo start
-2026-11-29 06:56:34 p2 q3 mmlu fo: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_S2=3e7
+2026-11-29 06:56:34 p2 q3 mmlu fo: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_S2=3e7
 2026-11-29 09:58:59 note: hold_gpu set (user-approved rescheduling): after p2_q3_mmlu_fo no new GPU job; the k8-qwen GPU tests and q18's Qwen3-32B 16K record run next, then p2 resumes; p1x (PG-19, optional) deferred until after q18
 2026-11-29 12:10:55 p2 q3 mmlu fo: RESULT {"n": 14042, "acc": 0.8040165218629824, "macro_acc": 0.8208378529388336, "seconds": 18826.936194181442, "variant": "fo", "task": "mmlu", "limit": null}
 2026-11-29 12:10:58 p2_q3_mmlu_fo exit 0 (314 min)
@@ -335,10 +335,10 @@
 2026-11-29 22:09:48 p1x_summary start
 2026-11-29 22:09:58 p1x_summary exit 0 (0 min)
 2026-11-29 22:09:58 == DONE 2026-11-29 22:09:58 (not done: p2_q3_gsm8k_fo p2_a3b_mmlu_fo p2_a3b_gsm8k_fo p2_summary)
-2026-11-29 22:20:28 p2 q3 wiki fp8: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 22:20:28 p2 q3 wiki fp8: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
 2026-11-29 22:24:35 p2 q3 wiki fp8: RESULT {"tokens": 296815, "ppl": 7.480037378585974, "top1": 0.5621818304330981, "seconds": 86.10773849487305, "variant": "fp8", "task": "wiki", "limit": null}
-2026-11-29 22:24:35 p2 a3b wiki fp8: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 22:24:35 p2 a3b wiki fp8: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
 2026-11-29 22:30:23 p2 a3b wiki fp8: RESULT {"tokens": 296815, "ppl": 8.48418712734254, "top1": 0.5608341896467497, "seconds": 315.09666204452515, "variant": "fp8", "task": "wiki", "limit": null}
-2026-11-29 22:30:23 p2 a3b mmlu fp8: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600
+2026-11-29 22:30:23 p2 a3b mmlu fp8: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600
 2026-11-29 23:00:18 p2 a3b mmlu fp8: RESULT {"n": 14042, "acc": 0.792906993305797, "macro_acc": 0.8102801520839658, "seconds": 1761.2969145774841, "variant": "fp8", "task": "mmlu", "limit": null}
-2026-11-29 23:00:18 p2 q3 mmlu fp8: settings ACC_OUT=/home/moonmath/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600
+2026-11-29 23:00:18 p2 q3 mmlu fp8: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600

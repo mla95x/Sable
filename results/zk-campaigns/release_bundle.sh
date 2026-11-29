@@ -3,7 +3,7 @@
 # into the repository (results/zk-campaigns/), for the code-and-logs release (paper: Availability). Small files only
 # (no proofs, caches or model files). Run at release time, after q17. Usage: release_bundle.sh REPO
 set -e
-R=${1:?repo}; D=$R/results/zk-campaigns; Z=/home/moonmath/zkbench
+R=${1:?repo}; D=$R/results/zk-campaigns; Z=<home>/zkbench
 mkdir -p $D
 cp_tree() { local src=$1 dst=$2; shift 2; mkdir -p $dst; (cd $src && find . -type f "$@" -size -50M -print0 | cpio -0pdm --quiet $dst); }
 cp_tree $Z/q16 $D/q16 \( -path ./logs/\* -o -path ./logs-run1-20261126/\* -o -path ./paper/\* -o -name progress -o -name queue.sh -o -name disk.log -o -name '*.jsonl' -o -name state \)

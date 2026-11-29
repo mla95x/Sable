@@ -1,5 +1,5 @@
 Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   1%|          | 6/771 [00:00<00:29, 26.36it/s]Loading weights:  11%|█         | 84/771 [00:00<00:02, 314.60it/s]Loading weights:  19%|█▉        | 150/771 [00:00<00:01, 436.26it/s]Loading weights:  27%|██▋       | 206/771 [00:00<00:01, 330.96it/s]Loading weights:  33%|███▎      | 258/771 [00:00<00:01, 306.12it/s]Loading weights:  38%|███▊      | 296/771 [00:01<00:02, 229.05it/s]Loading weights:  44%|████▎     | 336/771 [00:01<00:01, 223.52it/s]Loading weights:  48%|████▊     | 370/771 [00:01<00:01, 218.32it/s]Loading weights:  51%|█████     | 395/771 [00:01<00:01, 193.98it/s]Loading weights:  54%|█████▍    | 417/771 [00:01<00:02, 172.21it/s]Loading weights:  62%|██████▏   | 478/771 [00:01<00:01, 255.62it/s]Loading weights:  68%|██████▊   | 527/771 [00:02<00:00, 305.53it/s]Loading weights:  77%|███████▋  | 595/771 [00:02<00:00, 347.76it/s]Loading weights: 100%|██████████| 771/771 [00:02<00:00, 340.31it/s]
-20:35:11 BF16 loaded from /home/moonmath/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 417s, attention sdpa
+20:35:11 BF16 loaded from <home>/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 417s, attention sdpa
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
 20:35:17 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 6s
 20:35:20 bf16 wiki_4096 window 1/72: nll 3201.0363 (0.78169/token, ppl 2.1852) top1 0.8186 2.8s peak GPU 63.4 GiB
@@ -95,7 +95,7 @@
 20:37:23 bf16 wiki_16384 window 17/18: nll 24716.1689 (1.50865/token, ppl 4.5206) top1 0.6402 3.7s peak GPU 68.2 GiB
 20:37:27 bf16 wiki_16384 window 18/18: nll 21281.3823 (1.29899/token, ppl 3.6656) top1 0.6901 3.7s peak GPU 68.2 GiB
 20:37:27 RESULT bf16 wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 4.435042600541393, "se_ppl": 0.2395020062005873, "seconds": 67.3926854133606}
-	Command being timed: "python -m q17scripts.ppl_long bf16 /home/moonmath/zkbench/q17/ppl/q25/bf16 wiki:4096 wiki:16384"
+	Command being timed: "python -m q17scripts.ppl_long bf16 <home>/zkbench/q17/ppl/q25/bf16 wiki:4096 wiki:16384"
 	User time (seconds): 111.70
 	System time (seconds): 76.63
 	Percent of CPU this job got: 32%

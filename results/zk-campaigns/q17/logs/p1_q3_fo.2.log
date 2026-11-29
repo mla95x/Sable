@@ -1,4 +1,4 @@
-18:05:06 F_O loaded from /home/moonmath/zkbench/fo/sable_qwen3_32b_FO_qks.pt in 155s
+18:05:06 F_O loaded from <home>/zkbench/fo/sable_qwen3_32b_FO_qks.pt in 155s
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
 18:05:10 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 5s
 18:05:11 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 7.304904037793746, "se_ppl": 0.21943626076618028, "seconds": 1193.5605149269104}
@@ -15,7 +15,7 @@
 18:23:24 fo wiki_16384 window 17/18: nll 30973.0299 (1.89056/token, ppl 6.6231) top1 0.5787 108.8s peak GPU 64.2 GiB
 18:25:13 fo wiki_16384 window 18/18: nll 30690.9211 (1.87334/token, ppl 6.5100) top1 0.5833 109.1s peak GPU 64.2 GiB
 18:25:13 RESULT fo wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 6.746761110605453, "se_ppl": 0.2669347580439583, "seconds": 1971.107863664627}
-	Command being timed: "python -m q17scripts.ppl_long fo /home/moonmath/zkbench/q17/ppl/q3/fo wiki:4096 wiki:16384"
+	Command being timed: "python -m q17scripts.ppl_long fo <home>/zkbench/q17/ppl/q3/fo wiki:4096 wiki:16384"
 	User time (seconds): 1212.32
 	System time (seconds): 32.49
 	Percent of CPU this job got: 90%

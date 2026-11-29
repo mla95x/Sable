@@ -1,4 +1,4 @@
-15:58:18 F_O loaded from /home/moonmath/zkbench/fo/sable_qwen3_32b_FO_qks.pt in 25s
+15:58:18 F_O loaded from <home>/zkbench/fo/sable_qwen3_32b_FO_qks.pt in 25s
 15:58:35 proofcheck q3_1x4096.pkl: B=1 S=4096 ngen=16: argmax of F_O = proved targets: True (16/16) 16.7s
 16:00:24 proofcheck q3_1x16384.pkl: B=1 S=16384 ngen=16: argmax of F_O = proved targets: True (16/16) 109.1s
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors

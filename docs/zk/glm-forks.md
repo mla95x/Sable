@@ -1,9 +1,9 @@
 # GLM-5.3-Flash proofs: forked transcripts, parameters and engineering details
 
-This note accompanies the zk-Sable paper (`paper-zk/sablezk.tex`). The paper keeps the forked-transcript
+This note accompanies the zk-Sable paper. The paper keeps the forked-transcript
 lemma (Appendix F, `lem:forks`) with its proof and the protocol description that the proof needs, and the
 soundness parameters that the GLM bound uses (Section 11, "What changes"). This note holds the remaining
-parameters and engineering details, moved from the paper's appendix on forked transcripts.
+parameters and engineering details.
 
 ## Forked main transcript
 

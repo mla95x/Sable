@@ -1,12 +1,12 @@
 #!/bin/bash
 # k8-zklkeep (4e25361) validation on the Qwen machine (GLM addendum 16, run here while GLM is silent)
 set -u
-W=/home/moonmath/zkbench/zklkeep; L=$W/progress; S=/tmp/claude-1001/-home-tomer/6458927e-daa2-4810-a11c-d7aae3b61f7c/scratchpad
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True ZK_HASH=poseidon2 TMPDIR=$W/tmp
-mkdir -p $W/tmp $W/logs; cd /home/moonmath/Sable-k8b
+W=<home>/zkbench/zklkeep; L=$W/progress; S=<tmp>
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True ZK_HASH=poseidon2 TMPDIR=$W/tmp
+mkdir -p $W/tmp $W/logs; cd <home>/Sable-k8b
 p() { echo "$(date '+%F %T') $*" >> $L; }
 p "start: commit $(git rev-parse --short HEAD), code id $(python -c 'from zk.recur import codeid; print(codeid.code_id())' 2>/dev/null)"
-F=/home/moonmath/zkbench/q16/chains/a3b_1x4096; C=$W/cache_a3b_1x4096.pkl; PR=$W/prep; OP=$W/outprep; ST=$W/store
+F=<home>/zkbench/q16/chains/a3b_1x4096; C=$W/cache_a3b_1x4096.pkl; PR=$W/prep; OP=$W/outprep; ST=$W/store
 # record (CPU) in parallel with the byte check (GPU)
 ( /usr/bin/time -v python -m scripts.layer1_cached record $F $C > $W/logs/record.log 2>&1; echo "record rc=$?" >> $L ) &
 rp=$!

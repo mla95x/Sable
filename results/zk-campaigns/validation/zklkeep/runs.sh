@@ -1,11 +1,11 @@
 #!/bin/bash
 # resume of run.sh after the session restart: the two real runs (a, b) from the existing preparation
 set -u
-W=/home/moonmath/zkbench/zklkeep; L=$W/progress
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True ZK_HASH=poseidon2 TMPDIR=$W/tmp
-cd /home/moonmath/Sable-k8b
+W=<home>/zkbench/zklkeep; L=$W/progress
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True ZK_HASH=poseidon2 TMPDIR=$W/tmp
+cd <home>/Sable-k8b
 p() { echo "$(date '+%F %T') $*" >> $L; }
-F=/home/moonmath/zkbench/q16/chains/a3b_1x4096; C=$W/cache_a3b_1x4096.pkl; PR=$W/prep; OP=$W/outprep; ST=$W/store
+F=<home>/zkbench/q16/chains/a3b_1x4096; C=$W/cache_a3b_1x4096.pkl; PR=$W/prep; OP=$W/outprep; ST=$W/store
 p "resume after session restart: runs a and b"
 rm -rf $OP $W/runs $ST
 for f in $C $C.bufs; do cat $f > /dev/null; done; find $PR -type f -print0 | xargs -0 -r -P 8 -n 32 cat > /dev/null

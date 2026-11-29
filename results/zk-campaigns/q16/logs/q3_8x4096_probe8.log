@@ -6,36 +6,36 @@ rand:0:0: decode 2108s
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/home/moonmath/Sable-gpubuild/scripts/bench_e2e.py", line 141, in <module>
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 141, in <module>
     main()
-  File "/home/moonmath/Sable-gpubuild/scripts/bench_e2e.py", line 118, in main
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 118, in main
     msgs = llm.prove(M, sh, tokens, targets, C_W=cw, policy=policy, nc=nc)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3931, in prove
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3931, in prove
     pr.run()
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3285, in run
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3285, in run
     return self._run()
            ^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3318, in _run
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3318, in _run
     W = LayerWit(self.M, sh, l, h, hist=True)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 457, in __init__
+  File "<home>/Sable-gpubuild/zk/llm.py", line 457, in __init__
     self._build(M, sh, l, hin, lp)
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 550, in _build
+  File "<home>/Sable-gpubuild/zk/llm.py", line 550, in _build
     self.rm = rq_pack(self.m, sh.cb)
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 219, in rq_pack
+  File "<home>/Sable-gpubuild/zk/llm.py", line 219, in rq_pack
     q, e, w = mdl._rowq(a, e0, emax)
               ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/model.py", line 108, in _rowq
+  File "<home>/Sable-gpubuild/zk/model.py", line 108, in _rowq
     return _rowq_gpu(a, emin, emax)
            ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/model.py", line 123, in _rowq_gpu
+  File "<home>/Sable-gpubuild/zk/model.py", line 123, in _rowq_gpu
     q = torch.empty_like(x)
         ^^^^^^^^^^^^^^^^^^^
 torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.12 GiB. GPU 0 has a total capacity of 94.97 GiB of which 2.14 GiB is free. Including non-PyTorch memory, this process has 92.76 GiB memory in use. Of the allocated memory 91.85 GiB is allocated by PyTorch, and 212.85 MiB is reserved by PyTorch but unallocated.
 Command exited with non-zero status 1
-	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_probe8.jsonl python -m scripts.bench_e2e 8 4096 rand:0:0"
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=<home>/zkbench/q16/main/bench_probe8.jsonl python -m scripts.bench_e2e 8 4096 rand:0:0"
 	User time (seconds): 2138.16
 	System time (seconds): 43.56
 	Percent of CPU this job got: 98%

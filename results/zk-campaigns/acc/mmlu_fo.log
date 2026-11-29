@@ -993,7 +993,7 @@
   mmlu 14039/14042 acc=0.8184 1914s
   mmlu 14042/14042 acc=0.8184 1932s
 RESULT {"n": 14042, "acc": 0.8184019370460048, "macro_acc": 0.8274991123327673, "seconds": 1932.3280866146088, "variant": "fo", "task": "mmlu", "limit": null}
-	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/acc python -m scripts.acc fo mmlu"
+	Command being timed: "env ACC_OUT=<home>/zkbench/acc python -m scripts.acc fo mmlu"
 	User time (seconds): 1942.68
 	System time (seconds): 26.00
 	Percent of CPU this job got: 100%

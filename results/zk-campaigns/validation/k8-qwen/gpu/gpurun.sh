@@ -1,8 +1,8 @@
 #!/bin/bash
 # GPU phase: byte identity (old 6518d47 vs new k8-qwen), then the GPU test suite on the new tree (failures re-run on old)
-S=/tmp/claude-1001/-home-tomer/6458927e-daa2-4810-a11c-d7aae3b61f7c/scratchpad
+S=<tmp>
 G=$S/gpu; mkdir -p $G/suite_new $G/suite_old
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 ZK_HASH=poseidon2
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 ZK_HASH=poseidon2
 [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] && { echo "GPU busy"; exit 3; }
 PHASE=${1:-all}
 exec 9>$G/lock; flock 9                  # one instance at a time (two waiters may start it)

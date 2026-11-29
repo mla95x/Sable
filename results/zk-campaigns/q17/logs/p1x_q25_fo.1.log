@@ -1,4 +1,4 @@
-19:37:08 F_O loaded from /home/moonmath/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 80s
+19:37:08 F_O loaded from <home>/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 80s
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (136936 > 131072). Running this sequence through the model will result in indexing errors
 19:37:28 pg19 S=16384: 92 windows ({'file': '/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/c5e39bf32e33f9111323aa68d7d9000d22722035/data/test-00000-of-00001-29a571947c0b5ccc.parquet', 'books': 100}), tokenized in 20s
 19:38:40 fo pg19_16384 window 1/32: nll 30717.8468 (1.87498/token, ppl 6.5207) top1 0.5735 72.5s peak GPU 63.2 GiB
@@ -34,7 +34,7 @@
 20:15:10 fo pg19_16384 window 31/32: nll 32553.7902 (1.98705/token, ppl 7.2940) top1 0.5301 73.3s peak GPU 63.8 GiB
 20:16:23 fo pg19_16384 window 32/32: nll 29520.6345 (1.80191/token, ppl 6.0612) top1 0.5624 72.8s peak GPU 63.8 GiB
 20:16:23 RESULT fo pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 8.461822303515806, "se_ppl": 0.42781569898527677, "seconds": 2335.148226737976}
-	Command being timed: "python -m q17scripts.ppl_long fo /home/moonmath/zkbench/q17/ppl/q25/fo pg19:16384:32"
+	Command being timed: "python -m q17scripts.ppl_long fo <home>/zkbench/q17/ppl/q25/fo pg19:16384:32"
 	User time (seconds): 2364.21
 	System time (seconds): 32.54
 	Percent of CPU this job got: 97%

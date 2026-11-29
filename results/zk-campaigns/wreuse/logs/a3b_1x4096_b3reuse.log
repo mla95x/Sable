@@ -1,7 +1,7 @@
 loaded 38s
 C_W 2.7s
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
-decode reused from /home/moonmath/zkbench/wreuse/dec_a3b/decode_b2fe004c723d7546b90cfd75.pt
+decode reused from <home>/zkbench/wreuse/dec_a3b/decode_b2fe004c723d7546b90cfd75.pt
 wiki:0:0:verify: decode 0s
 [run] commit done alloc=4.4 GiB
 [run] prove fin

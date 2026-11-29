@@ -19,7 +19,7 @@ Sources (every value carries its source in SRC[pair][key]):
   prep          run 2, except a3b 1x16K (run-2 prep with a cold cache, 38 min): run 1's prep log (pre-pin code), labeled.
 usage: python extract_q16.py [--json out.json]"""
 import re, os, sys, json, statistics
-Q = "/home/moonmath/zkbench/q16"
+Q = "<home>/zkbench/q16"
 L2, L1 = f"{Q}/logs", f"{Q}/logs-run1-20261126"
 MODELS = ("q25", "q3", "a3b")
 SHAPES = ("1x4096", "2x4096", "4x4096", "1x16384")

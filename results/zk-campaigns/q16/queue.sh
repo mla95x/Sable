@@ -12,17 +12,17 @@
 #      final proof verifies.
 # Resumable (state markers; zk-queue10.service at boot while ACTIVE exists). Code: Sable-gpubuild (frozen while running).
 set -u
-Q=/home/moonmath/zkbench/q16; ST=$Q/state; F=/home/moonmath/zkbench/q16/chains; FO=/home/moonmath/zkbench/fo
+Q=<home>/zkbench/q16; ST=$Q/state; F=<home>/zkbench/q16/chains; FO=<home>/zkbench/fo
 exec 9>$Q/lock; flock -n 9 || { echo "already running"; exit 0; }
 [ -f $Q/ACTIVE ] || { echo "not active"; exit 0; }
 touch $ST
-while [ -f /home/moonmath/zkbench/q15/ACTIVE ] || ! grep -q "^== DONE" /home/moonmath/zkbench/acc/progress 2>/dev/null; do sleep 60; done
+while [ -f <home>/zkbench/q15/ACTIVE ] || ! grep -q "^== DONE" <home>/zkbench/acc/progress 2>/dev/null; do sleep 60; done
 [ -f $Q/MERGED ] || { echo "$(date '+%F %T') waiting: the code of the batch is not merged into Sable-gpubuild (touch $Q/MERGED after merging)" >> $Q/progress; exit 0; }
-/home/moonmath/zkbench/watchdog/start.sh >/dev/null
-export PATH=/home/moonmath/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-export HF_HUB_CACHE=/home/moonmath/.cache/huggingface/hub SABLE_DATA=/home/moonmath/.cache/huggingface
+<home>/zkbench/watchdog/start.sh >/dev/null
+export PATH=<home>/venvs/sable-zk/bin:$PATH PYTHONPATH=. PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export HF_HUB_CACHE=<home>/.cache/huggingface/hub SABLE_DATA=<home>/.cache/huggingface
 export ZK_HASH=poseidon2 TMPDIR=$Q/tmp; mkdir -p $TMPDIR $Q/logs $Q/out
-cd /home/moonmath/Sable-gpubuild
+cd <home>/Sable-gpubuild
 echo "== start $(date '+%F %T') boot $(uptime -s) commit $(git rev-parse --short HEAD), $(git status --porcelain zk scripts | wc -l) uncommitted in zk/ scripts/" >> $Q/progress
 guard() {   # guard LOG CMD...: kills the step if MemAvailable < 12 GiB
   local log=$1; shift

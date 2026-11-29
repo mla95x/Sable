@@ -146,7 +146,7 @@
   wiki 144/145 ppl=8.4633 313s
   wiki 145/145 ppl=8.4842 315s
 RESULT {"tokens": 296815, "ppl": 8.48418712734254, "top1": 0.5608341896467497, "seconds": 315.09666204452515, "variant": "fp8", "task": "wiki", "limit": null}
-	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc fp8 wiki"
+	Command being timed: "env ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc fp8 wiki"
 	User time (seconds): 365.58
 	System time (seconds): 109.20
 	Percent of CPU this job got: 136%

@@ -20,7 +20,7 @@ HASH tiny zk layer client 0 key digest: 1402df03caaa79d539d57b7077b913c3f28bdc08
 HASH tiny zk layer client 0 verifies: True
 HASH tiny zk layer client 1 key digest: e653bac84dd515522abcf724f8d758fec8bbd34673941fe860ad65fc7799136f
 HASH tiny zk layer client 1 verifies: True
-	Command being timed: "python /tmp/claude-1001/-home-tomer/6458927e-daa2-4810-a11c-d7aae3b61f7c/scratchpad/bytecheck.py hash /tmp/claude-1001/-home-tomer/6458927e-daa2-4810-a11c-d7aae3b61f7c/scratchpad/gpu/ab.pkl"
+	Command being timed: "python <tmp>/bytecheck.py hash <tmp>/gpu/ab.pkl"
 	User time (seconds): 4864.41
 	System time (seconds): 115.90
 	Percent of CPU this job got: 184%

@@ -7,7 +7,7 @@
 #   p1_summary p1x_summary p2_summary e2e_summary
 set -u
 JOB=$1
-source /home/moonmath/zkbench/q17/bin/common.sh
+source <home>/zkbench/q17/bin/common.sh
 check_code
 A=${Q17_ATTEMPT:-1}
 

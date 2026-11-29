@@ -1,4 +1,4 @@
-11:41:33 F_O loaded from /home/moonmath/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 65s
+11:41:33 F_O loaded from <home>/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 65s
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
 11:41:36 wiki S=2048: 145 windows ({'tokens': 298938}), tokenized in 3s
 11:41:43 fo wiki_2048 window 1/2: nll 2567.6805 (1.25436/token, ppl 3.5056) top1 0.7206 7.2s peak GPU 43.8 GiB
@@ -12,7 +12,7 @@
 11:43:31 fo wiki_16384 window 1/1: nll 19027.6575 (1.16143/token, ppl 3.1945) top1 0.7084 73.7s peak GPU 63.8 GiB
 11:43:31 RESULT fo wiki_16384 {"windows": 1, "undefined": [], "tokens": 16383, "ppl": 3.194488354910223, "se_ppl": null, "seconds": 73.74425792694092}
 11:43:43 proofcheck q25_1x4096.pkl: B=1 S=4096 ngen=16: argmax of F_O = proved targets: True (16/16) 12.0s
-	Command being timed: "python -m q17scripts.ppl_long fo /home/moonmath/zkbench/q17/val/p1/q25/fo wiki:2048:2 wiki:4096:2 wiki:16384:1 check:/home/moonmath/zkbench/q16/chains/q25_1x4096.pkl"
+	Command being timed: "python -m q17scripts.ppl_long fo <home>/zkbench/q17/val/p1/q25/fo wiki:2048:2 wiki:4096:2 wiki:16384:1 check:<home>/zkbench/q16/chains/q25_1x4096.pkl"
 	User time (seconds): 137.75
 	System time (seconds): 28.37
 	Percent of CPU this job got: 83%

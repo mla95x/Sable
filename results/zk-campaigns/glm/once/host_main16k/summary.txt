@@ -1,0 +1,2 @@
+13:03:31 [mainserve] ranks built 133s
+13:11:10 [mainserve] offset 0@host: 458s, 1449 MiB {'build': 0.0, 'calib+forward': 64.9, 'setup': 64.9, 'commit': 75.0, 'prove': 263.8, 'pcs': 50.6, 'total': 455.9} settings - kernels compiled 0 start 1795871012.838 end 1795871470.417

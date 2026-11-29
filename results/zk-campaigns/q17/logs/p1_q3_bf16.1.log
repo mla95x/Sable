@@ -1,5 +1,5 @@
 Loading weights:   0%|          | 0/707 [00:00<?, ?it/s]Loading weights:   3%|▎         | 24/707 [00:00<00:04, 153.76it/s]Loading weights:   6%|▌         | 40/707 [00:00<00:05, 113.35it/s]Loading weights:   8%|▊         | 58/707 [00:00<00:08, 77.58it/s] Loading weights:  10%|█         | 71/707 [00:00<00:07, 82.62it/s]Loading weights:  11%|█▏        | 81/707 [00:01<00:12, 48.80it/s]Loading weights: 100%|██████████| 707/707 [00:01<00:00, 540.91it/s]
-20:44:15 BF16 loaded from /home/moonmath/.cache/huggingface/hub/models--Qwen--Qwen3-32B/snapshots/9216db5781bf21249d130ec9da846c4624c16137 in 395s, attention sdpa
+20:44:15 BF16 loaded from <home>/.cache/huggingface/hub/models--Qwen--Qwen3-32B/snapshots/9216db5781bf21249d130ec9da846c4624c16137 in 395s, attention sdpa
 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
 20:44:17 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 2s
 20:44:18 bf16 wiki_4096 window 1/72: nll 7620.8927 (1.86102/token, ppl 6.4303) top1 0.5839 1.1s peak GPU 63.4 GiB
@@ -95,7 +95,7 @@
 20:46:36 bf16 wiki_16384 window 17/18: nll 30010.5278 (1.83181/token, ppl 6.2452) top1 0.5937 4.3s peak GPU 68.0 GiB
 20:46:41 bf16 wiki_16384 window 18/18: nll 29599.7925 (1.80674/token, ppl 6.0905) top1 0.5984 4.3s peak GPU 68.0 GiB
 20:46:41 RESULT bf16 wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 6.35052410595128, "se_ppl": 0.24951135160480742, "seconds": 77.21748518943787}
-	Command being timed: "python -m q17scripts.ppl_long bf16 /home/moonmath/zkbench/q17/ppl/q3/bf16 wiki:4096 wiki:16384"
+	Command being timed: "python -m q17scripts.ppl_long bf16 <home>/zkbench/q17/ppl/q3/bf16 wiki:4096 wiki:16384"
 	User time (seconds): 112.55
 	System time (seconds): 92.06
 	Percent of CPU this job got: 37%

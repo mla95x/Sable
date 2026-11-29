@@ -87,51 +87,51 @@ rand:0:0: decode 849s
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/home/moonmath/Sable-gpubuild/scripts/bench_e2e.py", line 141, in <module>
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 141, in <module>
     main()
-  File "/home/moonmath/Sable-gpubuild/scripts/bench_e2e.py", line 118, in main
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 118, in main
     msgs = llm.prove(M, sh, tokens, targets, C_W=cw, policy=policy, nc=nc)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3931, in prove
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3931, in prove
     pr.run()
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3285, in run
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3285, in run
     return self._run()
            ^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3405, in _run
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3405, in _run
     self.prove_layer(l)
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3436, in prove_layer
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3436, in prove_layer
     self.layer_body(l)
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3459, in layer_body
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3459, in layer_body
     self.layer_steps(l)
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 3619, in layer_steps
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3619, in layer_steps
     mp.steps()
-  File "/home/moonmath/Sable-gpubuild/zk/moe.py", line 407, in steps
+  File "<home>/Sable-gpubuild/zk/moe.py", line 407, in steps
     self.expert_elem()
-  File "/home/moonmath/Sable-gpubuild/zk/moe.py", line 569, in expert_elem
+  File "<home>/Sable-gpubuild/zk/moe.py", line 569, in expert_elem
     db.run()
-  File "/home/moonmath/Sable-gpubuild/zk/llm.py", line 783, in run
+  File "<home>/Sable-gpubuild/zk/llm.py", line 783, in run
     self.ctx.run_domain(self.dom, self.routes)
-  File "/home/moonmath/Sable-gpubuild/zk/proto.py", line 377, in run_domain
+  File "<home>/Sable-gpubuild/zk/proto.py", line 377, in run_domain
     cl = dm.prove(self.tr, dom, self.Z, self.beta)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/domain.py", line 263, in prove
+  File "<home>/Sable-gpubuild/zk/domain.py", line 263, in prove
     return _prove(tr, dom, Z, beta, label)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/domain.py", line 345, in _prove
+  File "<home>/Sable-gpubuild/zk/domain.py", line 345, in _prove
     return _prove_dev(tr, dom, Z, beta, label)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/domain.py", line 386, in _prove_dev
+  File "<home>/Sable-gpubuild/zk/domain.py", line 386, in _prove_dev
     layers, tt = gkr.build(G, top, K, n, drop_leaves=drop, nxt=nxt)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/gkr.py", line 268, in build
+  File "<home>/Sable-gpubuild/zk/gkr.py", line 268, in build
     layers[k] = nxt if (nxt is not None and k == n - 2) else _pairs(G, layers[k + 1], k, K << k)
                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/moonmath/Sable-gpubuild/zk/gkr.py", line 248, in _pairs
+  File "<home>/Sable-gpubuild/zk/gkr.py", line 248, in _pairs
     po = torch.empty((D, total), dtype=torch.int32, device=_dev())
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 24.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 11.62 MiB is free. Including non-PyTorch memory, this process has 94.77 GiB memory in use. Of the allocated memory 92.69 GiB is allocated by PyTorch, and 908.44 MiB is reserved by PyTorch but unallocated.
 Command exited with non-zero status 1
-	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_probe8.jsonl python -m scripts.bench_e2e 8 4096 rand:0:0"
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=<home>/zkbench/q16/main/bench_probe8.jsonl python -m scripts.bench_e2e 8 4096 rand:0:0"
 	User time (seconds): 1065.81
 	System time (seconds): 137.24
 	Percent of CPU this job got: 98%
