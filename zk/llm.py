@@ -16,14 +16,14 @@ import os
 import time
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from .poly import Poly, lparam
 from . import domain as dm
 from .domain import Domain
 from .sumcheck import Tab, FULL, ROW, COL, Prog
 from . import model as mdl
 from . import tables as tb
-from .proto import Ctx, nbits, const_pt, cat, eq_point
+from .proto import Ctx, nbits, const_pt, cat, eq_point, _fev
 from . import logup
 from . import gkr
 from . import kern
@@ -870,7 +870,7 @@ def R_pub(ctx, fn):
     def f(pt, vals):
         if not ctx.P:
             exp = fn(pt)
-            if not np.array_equal(np.asarray(exp) % P, vals % P):
+            if not np.array_equal(fred(np.asarray(exp)), fred(vals)):
                 raise ValueError("public column mismatch")
     return f
 
@@ -892,10 +892,25 @@ def eq_host(D, r, n):
     return t[:, :n]
 
 
+def scatter_cols(src, idx, K):
+    """(D, K) int32 zeros with columns idx set to the columns of src (a fixed scatter)."""
+    w = torch.zeros((src.shape[0], K), dtype=torch.int32, device=src.device)
+    w[:, idx] = src
+    return w
+
+
+def group_sum(src, dst, n):
+    """(D, n) int32: column j is the sum of the columns t of src with dst[t] = j (a fixed grouping)."""
+    c = torch.zeros((src.shape[0], n), dtype=torch.int64, device=src.device)
+    c.index_add_(1, dst, src.to(torch.int64))
+    return (c % P).to(torch.int32)
+
+
 def mle_pub(ctx, closed, full):
     """A public column's MLE by its closed form (zk.mlepub); ZK_MLECHECK=1 also evaluates the full
-    vector (full()) and checks they agree."""
-    v = np.asarray(closed(), dtype=np.int64) % P
+    vector (full()) and checks they agree.  fred: a traced closed form (zk.recur.alg vocab_indicator_traced)
+    keeps its nodes; a plain copy resolved its zero entries to constants of the recorded proof (2026-11-22)."""
+    v = fred(np.asarray(closed(), dtype=np.int64))
     if os.environ.get("ZK_MLECHECK"):
         ref = np.asarray(full(), dtype=np.int64) % P
         assert np.array_equal(v, ref), "closed-form MLE differs from the full evaluation"
@@ -930,7 +945,14 @@ def lz_scale(v, k):
     if isinstance(v, Lz) or torch.is_tensor(v):
         d = v.dev if isinstance(v, Lz) else v
         return Lz((d.to(torch.int64) * (int(k) % P) % P).to(torch.int32))
-    return (np.asarray(v, dtype=np.int64) * k) % P
+    a = np.asarray(v, dtype=np.int64)
+    if a.ndim == 1 and a.shape[0] in (4, 8):
+        # through the field op, so the recursive verifier traces it: a plain product made the scaled claim a constant
+        # of the recorded proof (16K shapes, k = 2^-nbb != 1; 2026-11-23 audit)
+        from .fe import fe
+        F = fe(a.shape[0])
+        return np.array(F.smul(F.c(a), int(k) % P), dtype=np.int64)
+    return (a * k) % P
 
 
 def eqb_coefs(ctx, x):
@@ -1022,7 +1044,7 @@ def matmul(ctx, label, A_name, A_data, Kin, Mrows, W_name, W_nat, Kout, cb, clai
         tau = po[:, cbo:]
         for tbk in range(Kin if not ctx.P else 0):
             v = ctx.blockcomb(tau, vals[:, tbk * Kout:(tbk + 1) * Kout])
-            if tuple(int(x) for x in v) != F.c(fin[2 * i + 1][:, tbk]):
+            if _fev(F, v) != F.c(fin[2 * i + 1][:, tbk]):
                 raise ValueError(f"matmul {label!r}: weight block values inconsistent")
         ctx.claim(W_name, cat(po[:, :cbo], rho), vals)
 
@@ -1719,7 +1741,7 @@ class Proto:
                 X = lambda i=i: rm(pub[i], sh.cbv).reshape(sh.Kv, -1)
                 exp = mle_pub(ctx, lambda i=i: mlepub.vocab_indicator(rho, ys, sh.cbv, sh.Kv, ("lt", "eq")[i]),
                               lambda i=i: np.stack([mle_host(ctx, X(i)[kb], rho) for kb in range(sh.Kv)], axis=1))
-                if not np.array_equal(exp, fin[1 + i] % P):
+                if not np.array_equal(exp, fred(fin[1 + i])):
                     raise ValueError("sampling indicator tables")
         R_blk(ctx, "f.p")(rho, fin[3])
         for i, f in enumerate(("Z", "A", "P")):
@@ -1747,7 +1769,7 @@ class Proto:
         if not ctx.P:
             exp = mle_pub(ctx, lambda: mlepub.vocab_indicator(rho, [int(v) for v in y.tolist()], sh.cbv, sh.Kv, "eq"),
                           lambda: np.stack([mle_host(ctx, oh().reshape(sh.Kv, -1)[k], rho) for k in range(sh.Kv)], axis=1))
-            if not np.array_equal(exp, fin[1] % P):
+            if not np.array_equal(exp, fred(fin[1])):
                 raise ValueError("one-hot of targets")
         ctx.claim("f.z", rho, fin[2])
 
@@ -2483,9 +2505,7 @@ class Proto:
     def sub_eq(self, idx, rb):
         """Weights over the full tile list of a claim on a sub-domain: eq(rb, k) at position idx[k]."""
         K = self.tile_ix()[3].numel()
-        w = torch.zeros((self.ctx.D, K), dtype=torch.int32, device=_dev())
-        w[:, idx] = self.eqt(rb)[:, :idx.numel()]
-        return w
+        return scatter_cols(self.eqt(rb)[:, :idx.numel()], idx, K)
 
     def p_sub(self, l, g, i, idx):
         return self.wit_of(l).att[g]["P"][i].reshape(-1, 1 << 14)[idx].reshape(-1).to(torch.int32)
@@ -2580,9 +2600,7 @@ class Proto:
         ts, ta, tb_, dst, src = self.tile_ix()
         nr = sh.B * sh.nt1
         grp = sh.grp
-        c = torch.zeros((ctx.D, nr), dtype=torch.int64, device=_dev())
-        c.index_add_(1, dst, wt.to(torch.int64))
-        c = (c % P).to(torch.int32)
+        c = group_sum(wt, dst, nr)
         Wrow = G.mul(c.repeat_interleave(1 << TILE, dim=1).contiguous(), self.eqt(px).repeat(1, nr).contiguous())
         W = (lambda: self.wit_of(l)) if ctx.P else None
         bw = ctx.chal(grp)
@@ -2670,7 +2688,7 @@ class Proto:
             # G(rho) = sum_tiles eq(ra, (a, seq)) w kv(seq, b)
             Ea = self.eqt(ra)
             got = G.dot(G.mul(Ea[:, dst].contiguous(), wd), G.to_dev(kv)[:, src].contiguous())
-            if not np.array_equal(got % P, fin[1][:, 0] % P):
+            if not np.array_equal(fred(got), fred(fin[1][:, 0])):
                 raise ValueError("score reduction: key values")
         tau = ctx.chal(sh.ltile + sh.lb) if sh.ltile + sh.lb else np.zeros((ctx.D, 0), dtype=np.int64)
         v = ctx.blockcomb(tau, kv)
@@ -2800,7 +2818,7 @@ class Proto:
         for idx_ in range(ns):
             if not ctx.P:
                 ev = np.asarray(G.dot(wts[idx_], self.eqt(rt)), dtype=np.int64)
-                if not np.array_equal(ev % P, fp[idx_][:, 0] % P):
+                if not np.array_equal(fred(ev), fred(fp[idx_][:, 0])):
                     raise ValueError("P tile weights")
             self.p_claims(f"{l}.g{g}.P", pts[idx_], rt, [fp[ns + idx_ * sh.grp + i][:, 0] for i in range(sh.grp)],
                           [ptv[(idx_, i)] for i in range(sh.grp)] if ctx.P else None)
@@ -3120,20 +3138,21 @@ class Proto:
                                 tabs=tabs if ctx.proving else None, terms=terms)
         for i, (po, pm, _) in enumerate(cl):
             if not ctx.P:
-                X = ohx(pm)
-                exp = np.stack([G.to_host(G.fold_all(X[:, k << cbv:(k + 1) << cbv], rho)) for k in range(sh.Kv)], axis=1) \
-                    if hasattr(G, "fold_all") else None
-                if exp is None:
-                    # evaluate per vocabulary block
+                def full(pm=pm):
+                    X = ohx(pm)
                     ev = []
-                    for k in range(sh.Kv):
-                        blk = X[:, k << cbv:(k + 1) << cbv].contiguous()
-                        cur = blk
+                    for k in range(sh.Kv):                   # evaluate per vocabulary block
+                        cur = X[:, k << cbv:(k + 1) << cbv].contiguous()
                         for j in range(cbv):
                             cur = G.fold(cur, rho[:, j])
                         ev.append(G.to_host(cur[:, 0]))
-                    exp = np.stack(ev, axis=1)
-                if not np.array_equal(exp % P, fin[2 * i] % P):
+                    return np.stack(ev, axis=1)
+                # sum_t eq(pm, t) [x_t = v] folded at rho per block: the "eq" vocabulary indicator of
+                # the tokens over (v low bits, token row) (zk.mlepub), O(T cbv) instead of O(V)
+                pt = np.concatenate([np.asarray(rho, dtype=np.int64), np.asarray(pm, dtype=np.int64)], axis=1)
+                exp = mle_pub(ctx, lambda pt=pt: mlepub.vocab_indicator(pt, [int(v) for v in x.tolist()], cbv, sh.Kv,
+                                                                        "eq"), full)
+                if not np.array_equal(fred(exp), fred(fin[2 * i])):
                     raise ValueError("token one-hot")
             # emb blocks (vb, ob), in-block (o' low, v' high)
             vals = None
@@ -3149,7 +3168,7 @@ class Proto:
             tau = po[:, cb:]
             for k in range(sh.Kv if not ctx.P else 0):
                 v = ctx.blockcomb(tau, vals[:, k * sh.Kd:(k + 1) * sh.Kd])
-                if tuple(int(a) for a in v) != F.c(fin[2 * i + 1][:, k]):
+                if _fev(F, v) != F.c(fin[2 * i + 1][:, k]):
                     raise ValueError("embedding block values")
             ctx.claim("emb", cat(po[:, :cb], rho), vals)
 
@@ -3332,10 +3351,16 @@ class Proto:
         else:
             for gname in self.wgroups():
                 ctx.commit(gname)
+            _pin_caps(ctx, self.wgroups())
+            if hasattr(tr, "pinned"):           # recorded (layer 1): the vocabulary, for layer 2's token range check
+                tr.vocab = int(self.M.cfg.V)
+                if self.theta:                  # the sampling values u have no source: they would be constants
+                    raise ValueError("layer 1 records greedy proofs only (theta = 0)")
             if _wdigest(ctx, self.wgroups()) != self.C_W:
                 raise ValueError("weight commitment differs from C_W")
             for gname in FIXED_UNITS:
                 ctx.commit(gname)
+                _pin_caps(ctx, [gname])
                 if _wdigest(ctx, [gname]) != fixed_digest(self.M, self.sh, self.theta, gname, **ctx.pcs_args):
                     raise ValueError(f"fixed unit {gname}: commitment differs from the model's")
             for l in range(L):
@@ -3343,6 +3368,7 @@ class Proto:
                     ctx.commit(gname)
             ctx.commit("fin")
             ctx.assign = logup.parse_assign(tr.send_bytes(None))
+            _pin_assign(tr, tr.pos - 1)
             chunks = list(ctx.assign.values())
             if chunks and (min(chunks) < 0 or max(chunks) >= len(chunks)):
                 raise ValueError("lookup chunk assignment: chunk index out of range")   # (at most one chunk per lookup)
@@ -3399,6 +3425,9 @@ class Proto:
         tr.end_device()
         with tm("pcs"):
             ctx.finish(self.provider if ctx.P else None)
+        if not ctx.P:
+            ctx.check_done()
+            tr.end_verify()
         return True
 
     def prove_layer(self, l):
@@ -3696,6 +3725,54 @@ class Policy:
                 raise ValueError("statement: generated tokens are not the fed-back sequence")
 
 
+def check_sequence(policy, V, S, ng, x, y):
+    """A client's own check of its sequence (prompt and reply tokens x, targets y): the policy's statement checks
+    (vocabulary, stopping rule, G_max, context bound, fed-back tokens) on that sequence alone.  The recursion
+    proves the main verifier's proof checks, but these are Python checks on the statement, which a client makes
+    natively on the sequence it holds (2026-11-22 audit).  Raises ValueError."""
+    import types
+    sh = types.SimpleNamespace(B=1, S=int(S), ng=int(ng), cfg=types.SimpleNamespace(V=int(V)))
+    policy.check(sh, torch.as_tensor(np.asarray(x, dtype=np.int64).reshape(1, -1)),
+                 torch.as_tensor(np.asarray(y, dtype=np.int64).reshape(1, -1)))
+
+
+def _pin_caps(ctx, gnames):
+    """While the verifier is recorded (layer 1's circuit): the caps it digests below (the weight groups for C_W,
+    the fixed tables) pinned to their values (p2chip words domain), so layer 1's circuit holds them as constants
+    of its verification key.  The digest comparison is Python, outside the trace: without the pins the caps were
+    free words of layer 1, and a main proof of other weights or tables passed layer 1 (2026-11-22 audit; the GLM
+    branch pins them the same way, p2rec.pin_caps)."""
+    from .recur import p2rec
+    tr = ctx.pcs.tr
+    if not isinstance(tr, p2rec.P2RecTranscript):
+        return
+    for g in gnames:
+        for i, b in zip(ctx.pcs.cap_msgs(g), ctx.pcs.cap_bytes(g)):
+            assert bytes(tr.msgs[i]) == bytes(b)
+            tr.pinned[i] = np.frombuffer(bytes(b), dtype="<u4").astype(np.int64)
+
+
+def _pin_assign(tr, i):
+    """While the verifier is recorded (layer 1's circuit): the LogUp chunk assignment (message i) pinned to its recorded
+    bytes. The verifier derives the number of multiplicity units and the lookup-to-chunk map from it in Python, so the
+    recorded circuit has that structure built in; without the pin its bytes were free words of layer 1 and a proof with
+    another assignment, which the verifier rejects, satisfied the circuit (harness 2026-11-27,
+    docs/spec-2026-11-27-assign-pin.md). The honest assignment is a function of the shape only (logup.Chunks)."""
+    from .recur import p2rec, trx
+    if not isinstance(tr, p2rec.P2RecTranscript):
+        if isinstance(tr, trx.RecTranscript):         # the BLAKE3 recording (development scripts): no pin there
+            raise NotImplementedError("recording the BLAKE3 main verifier: the chunk assignment cannot be pinned; "
+                                      "layer 1 records the Poseidon2 main verifier")
+        return
+    tr.assign_msg = i
+    enc = p2rec.encode(tr.msgs[i])
+    pay = np.asarray(enc[1:], dtype=np.int64)
+    if enc[0] == 2 * len(tr.msgs[i]):
+        tr.pinned[i] = pay                     # word form: the words domain pins (msg, j)
+    else:
+        tr.pinned_h[i] = pay                   # half-word form: the limb domain pins (msg, k)
+
+
 def _wdigest(ctx, gnames):
     import hashlib
     h = hashlib.sha256(b"C_W|")
@@ -3793,10 +3870,55 @@ def weights_digest(M, sh, D=4, **pcs_args):
     return cache[key][0]
 
 
-def statement(M, sh, tokens, targets, C_W, policy=None, nc=bytes(32), salt=bytes(32)):
-    """mode | policy | C_W | h_circ | H(x) | H(y) | n_c | S | salt (spec, Transcript and phases)."""
+SEQ_TAG, GLOBAL_TAG = 0x5E9, 0x610B      # domain tags of the Poseidon2 statement commitments
+# the transcript label is absorbed after this prefix (zk/recur/p2rec.py PREFIX)
+_LABEL_PREFIX = len(b"LLM-SUMCHECK-v7-O|")
+
+
+def seq_commit(x, y):
+    """A sequence's commitment in a Poseidon2 statement: 8 field elements, Poseidon2 (p2hash.side) of its
+    prompt and reply tokens x and its targets y (a client recomputes it from its own sequence)."""
+    from . import p2hash
+    x, y = np.asarray(x, dtype=np.int64).reshape(-1), np.asarray(y, dtype=np.int64).reshape(-1)
+    return p2hash.side(np.concatenate([[SEQ_TAG], x, y]), 8)
+
+
+def statement_head(M, sh, C_W, policy=None):
+    """The public head of a Poseidon2 statement: mode | policy | C_W | h_circ | T, zero padded so the
+    sequence commitments after it start on a word of the absorbed label."""
     import hashlib
     policy = policy or Policy()
+    circ = f"{vars(M.cfg)}|{sh.B}|{sh.S}|{sh.cb}|{sh.cbv}|{sh.ng}"
+    hc = hashlib.sha256(circ.encode() + mdl.const_digest(M, sh.S, policy.theta)).digest()
+    pol = policy.encode()
+    head = b"Q|" + len(pol).to_bytes(4, "little") + pol + C_W + hc + int(sh.T).to_bytes(8, "little")
+    return head + bytes(-(_LABEL_PREFIX + len(head)) % 4)
+
+
+def global_commit(head):
+    """The head's commitment (what a client checks of the model and the policy): Poseidon2 of the head's
+    elements as the transcript absorbs them (16-bit halves of its words)."""
+    from . import p2hash
+    w = np.frombuffer(bytes(b"LLM-SUMCHECK-v7-O|") + head, dtype="<u4").astype(np.int64)
+    return p2hash.side(np.concatenate([[GLOBAL_TAG], np.stack([w & 0xFFFF, w >> 16], 1).reshape(-1)]), 8)
+
+
+def statement(M, sh, tokens, targets, C_W, policy=None, nc=bytes(32), salt=bytes(32)):
+    """mode | policy | C_W | h_circ | H(x) | H(y) | n_c | S | salt (spec, Transcript and phases).  With
+    ZK_HASH=poseidon2: head (statement_head) | per sequence b, seq_commit(x_b, y_b) | n_c | salt | padding,
+    so a client of sequence b checks a proof from the head and its own sequence (zk/recur/stmtmap.py), and
+    the label's length is 1 mod 4 (the transcript absorbs it as 16-bit halves, the same layout for every
+    statement)."""
+    import hashlib
+    from .mhash import TR_P2
+    policy = policy or Policy()
+    if TR_P2:
+        assert len(C_W) == 32 and len(nc) == 32 and len(salt) == 32
+        x = np.asarray(tokens.cpu() if torch.is_tensor(tokens) else tokens).reshape(sh.B, -1)
+        y = np.asarray(targets.cpu() if torch.is_tensor(targets) else targets).reshape(sh.B, -1)
+        cs = b"".join(seq_commit(x[b], y[b]).astype("<u4").tobytes() for b in range(sh.B))
+        lab = statement_head(M, sh, C_W, policy) + cs + bytes(nc) + bytes(salt)
+        return lab + bytes((1 - _LABEL_PREFIX - len(lab)) % 4)
     hx = hashlib.sha256(np.asarray(tokens.cpu()).astype("<i8").tobytes()).digest()
     hy = hashlib.sha256(np.asarray(targets.cpu()).astype("<i8").tobytes()).digest()
     circ = f"{vars(M.cfg)}|{sh.B}|{sh.S}|{sh.cb}|{sh.cbv}|{sh.ng}"

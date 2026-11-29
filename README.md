@@ -1,5 +1,93 @@
 # Sable
 
+## zk-Sable (release 2.0.0 draft)
+
+zk-Sable adds per-client zero-knowledge proofs to Sable. A server proves one batch of B sequences with a
+Sable main proof (117 to 540 MiB), then compresses it by recursion into one proof per client of about
+0.8 MiB. Each client's proof shows that its own reply is what the committed model computes on its own
+prompt. It reveals nothing about the other sequences of the batch, the execution trace or the main proof
+beyond what its public input determines, so the main proof, which opens the weight commitment, stays with
+the server. A client verifies its proof in about 1 s on a CPU.
+
+The recursion runs in Sable's own proof system. Layer 1 proves that the main verifier accepts the main
+proof, and layer 2 proves that layer 1's verifier accepts; both commit and hash with Poseidon2 over
+KoalaBear, so that the next layer can check them cheaply. The final layer proves layer 2's verifier for
+one client in zero knowledge (random padding rows, LogUp with committed fractions, a Libra-masked
+sumcheck and a hiding commitment). No circuit verifies the final layer, so it hashes with BLAKE3, and its
+zero knowledge does not depend on Poseidon2. The design notes and soundness reviews of the recursion are
+in [`docs/zk/`](docs/zk/).
+
+paper: paper/zk-sable.pdf (to be added)
+
+### Results
+
+All numbers are from the zk-Sable paper (one NVIDIA RTX PRO 6000 Blackwell GPU, 96 GB). The main proofs
+here use Poseidon2 for their transcript and commitments, which costs the main prover 9.5 to 19.2% over the
+BLAKE3 proofs of the Sable 1.0.0 table below.
+
+- **Main proof:** 99 to 713 s.
+- **Recursion:** adds a median of 17 to 32% to the main proof's time (27 to 125 s per proof).
+- **Client proof:** about 0.8 MiB (819 to 858 KiB), verifies in about 1 s (0.95 to 1.08 s) with the
+  Python verifier.
+
+Per configuration (seconds; medians of three consecutive runs on one saved main proof in a warm process;
+the final layer covers all B clients):
+
+| Model | Shape | Main proof | Recursion (median) | Pipeline | Over main | Per sequence |
+|---|---|---|---|---|---|---|
+| Qwen2.5-32B | 1 x 4K | 109.5 | 35 | 144 | 1.32 | 144 |
+| | 2 x 4K | 172.2 | 39 | 211 | 1.22 | 105 |
+| | 4 x 4K | 284.9 | 69 | 354 | 1.24 | 88 |
+| | 1 x 16K | 461.7 | 89 | 551 | 1.19 | 551 |
+| Qwen3-32B | 1 x 4K | 143.0 | 40 | 183 | 1.28 | 183 |
+| | 2 x 4K | 214.4 | 50 | 264 | 1.23 | 132 |
+| | 4 x 4K | 380.4 | 76 | 457 | 1.20 | 114 |
+| | 1 x 16K | 712.6 | 125 | 837 | 1.17 | 837 |
+| Qwen3-30B-A3B | 1 x 4K | 98.9 | 27 | 126 | 1.27 | 126 |
+| | 2 x 4K | 131.7 | 36 | 168 | 1.27 | 84 |
+| | 4 x 4K | 198.2 | 49 | 247 | 1.25 | 62 |
+| | 1 x 16K | 292.9 | 54 | 347 | 1.18 | 347 |
+
+These are per-proof costs. The one-time costs per model and shape (recording layer 1, preparing the shape,
+setting up the verification keys) are reported separately in the paper. The logs of the measured runs and
+the scripts that produced them are in [`results/zk-campaigns/`](results/zk-campaigns/).
+
+### Running the recursion pipeline
+
+The pipeline starts from a main proof saved with Poseidon2:
+
+    export ZK_HASH=poseidon2
+    BENCH_SAVE=/data/proof_1x4096 python -m scripts.bench_e2e 1 4096 rand:0:3:verify
+
+1. Record layer 1, once per model and shape. This traces the main verifier on the saved proof and keeps
+   the layer-1 structure in a cache file:
+
+       python -m scripts.layer1_cached record /data/proof_1x4096 /data/cache_1x4096.pkl
+
+2. Prepare the shape and prove layer 1 alone (optional; this also checks the cache). `ZK_L1PREP` keeps the
+   shape's layer-1 preparation for later proofs:
+
+       ZK_L1GPU=1 ZK_L1PREP=/data/prep_1x4096 \
+         python -m scripts.layer1_cached prove /data/proof_1x4096 /data/cache_1x4096.pkl /data/store
+
+3. Run the full recursion for one main proof: layer 1, layer 2 and the zero-knowledge final layer for every
+   client of the batch, with the final verification of each client's proof:
+
+       ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=/data/prep_1x4096 ZK_OUTPREP=/data/outprep_1x4096 \
+         ZK_L1STORE=/data/store python -m scripts.outer_cached \
+         /data/proof_1x4096 /data/cache_1x4096.pkl /data/run_1x4096 3 zk
+
+   The output directory holds `layer1.proof`, `layer2.proof` and one `layer3.<client>.proof` per client.
+   Any main proof of the same model and shape can be proved with the same cache and preparations; the
+   first proof of a shape also prepares the outer layers in `ZK_OUTPREP`.
+
+The script that ran these steps for the paper's measurements is `results/zk-campaigns/q18/bin/job.sh`.
+
+---
+
+The rest of this README describes Sable 1.0.0, on which zk-Sable is built.
+
+
 Sable (Small-field Argument for Bit-exact LLM Execution) proves that a language model with committed
 weights produced a given reply to a given prompt, bit for bit. A client that receives the reply and the
 proof can check, without the GPU that ran the model, that every token of the reply, including where it

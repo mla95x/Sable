@@ -1,0 +1,53 @@
+loaded 38s
+C_W 4.4s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+wiki:0:3:verify: decode 240s
+[run] commit done alloc=4.4 GiB
+[run] prove fin
+[run] prove layer 47 alloc=4.5 GiB
+[run] prove layers 46..1: capture
+[run] prove layer 0 alloc=4.8 GiB
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "warmup": true, "prove": 101.56, "mib": 116.56, "gpu_gib": 18.08, "host_gib": 69.63, "lookups": 46455152832, "chunks": 44, "times": {"setup.W": 0.11, "wit": 6.73, "cnt.mo": 0.15, "cnt.mlp": 2.03, "cnt.mi": 0.13, "cnt.ao": 1.04, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 0.93, "cnt.in": 0.48, "count": 4.77, "commit": 0.82, "grind": 0.32, "fin": 0.46, "mo": 0.31, "mlp": 3.36, "mi": 0.21, "ao": 0.85, "a.tdom": 0.48, "a.rowmax": 0.11, "a.accred": 0.06, "a.nd": 0.15, "a.open": 0.25, "att": 1.61, "in": 1.37, "open.W": 0.16, "seg": 0.64, "embed": 0.15, "table": 0.57, "pcs": 12.65}}
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "verify_gpu": 26.6}
+[run] commit done alloc=3.3 GiB
+[run] prove fin
+[run] prove layer 47 alloc=3.4 GiB
+[run] prove layers 46..1: capture
+[run] prove layer 0 alloc=3.7 GiB
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 98.4, "mib": 116.56, "gpu_gib": 16.97, "host_gib": 70.15, "lookups": 46455152832, "chunks": 44, "times": {"setup.W": 4.1, "wit": 7.08, "cnt.mo": 0.12, "cnt.mlp": 1.75, "cnt.mi": 0.03, "cnt.ao": 1.06, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 0.64, "cnt.in": 0.24, "count": 3.85, "commit": 0.77, "grind": 0.32, "fin": 0.13, "mo": 0.2, "mlp": 2.85, "mi": 0.17, "ao": 0.54, "a.tdom": 0.33, "a.rowmax": 0.03, "a.accred": 0.05, "a.nd": 0.13, "a.open": 0.23, "att": 1.16, "in": 0.93, "open.W": 0.13, "seg": 0.24, "embed": 0.35, "table": 0.56, "pcs": 10.93}}
+[run] commit done alloc=5.1 GiB
+[run] prove fin
+[run] prove layer 47 alloc=3.4 GiB
+[run] prove layers 46..1: capture
+[run] prove layer 0 alloc=3.7 GiB
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 99.82, "mib": 116.56, "gpu_gib": 16.97, "host_gib": 73.7, "lookups": 46455152832, "chunks": 44, "times": {"setup.W": 4.09, "wit": 6.25, "cnt.mo": 0.13, "cnt.mlp": 1.91, "cnt.mi": 0.1, "cnt.ao": 0.95, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 0.98, "cnt.in": 0.43, "count": 4.5, "commit": 0.85, "grind": 0.32, "fin": 0.42, "mo": 0.22, "mlp": 2.9, "mi": 0.19, "ao": 0.58, "a.tdom": 0.35, "a.rowmax": 0.03, "a.accred": 0.05, "a.nd": 0.13, "a.open": 0.24, "att": 1.24, "in": 1.05, "open.W": 0.14, "seg": 0.25, "embed": 0.23, "table": 0.56, "pcs": 10.86}}
+[run] commit done alloc=3.3 GiB
+[run] prove fin
+[run] prove layer 47 alloc=3.4 GiB
+[run] prove layers 46..1: capture
+[run] prove layer 0 alloc=3.7 GiB
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 98.91, "mib": 116.56, "gpu_gib": 16.97, "host_gib": 71.74, "lookups": 46455152832, "chunks": 44, "times": {"setup.W": 4.08, "wit": 6.39, "cnt.mo": 0.13, "cnt.mlp": 1.88, "cnt.mi": 0.07, "cnt.ao": 1.06, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.15, "cnt.in": 0.4, "count": 4.71, "commit": 0.83, "grind": 0.32, "fin": 0.15, "mo": 0.21, "mlp": 2.89, "mi": 0.17, "ao": 0.54, "a.tdom": 0.34, "a.rowmax": 0.03, "a.accred": 0.05, "a.nd": 0.14, "a.open": 0.25, "att": 1.23, "in": 1.0, "open.W": 0.14, "seg": 0.26, "embed": 0.21, "table": 0.56, "pcs": 10.68}}
+done
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_p2.jsonl BENCH_SAVE=/home/moonmath/zkbench/q16/chains/a3b_1x4096 python -m scripts.bench_e2e 1 4096 wiki:0:3:verify"
+	User time (seconds): 694.95
+	System time (seconds): 249.77
+	Percent of CPU this job got: 129%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:08.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 75221364
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 13
+	Minor (reclaiming a frame) page faults: 56090633
+	Voluntary context switches: 19259
+	Involuntary context switches: 8369
+	Swaps: 0
+	File system inputs: 203192
+	File system outputs: 289824
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

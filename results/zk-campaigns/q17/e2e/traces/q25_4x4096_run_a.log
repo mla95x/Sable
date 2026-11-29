@@ -1,0 +1,98 @@
+load structure 4s
+    [build] Poseidon2: 10.2s, RSS 9.5 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 3.28s, levels (cached) 1.07s, upload 6.26s, kernel 0.43s
+    [build] node values: 11.1s, RSS 28.9 GiB
+    [build] algebra: 2.7s, RSS 39.2 GiB
+    [build] assemble: 13.9s, RSS 62.4 GiB
+  build from the per-shape skeleton 38s, 114 domains, 25.8G cells
+  statement map 3.1s
+layer 1: build 41s, peak RSS 71 GiB
+    [build] Poseidon2: 7.5s, RSS 71.3 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.50s, levels (cached) 0.00s, upload 0.96s, kernel 0.41s
+    [build] node values: 1.9s, RSS 71.3 GiB
+    [build] algebra: 0.8s, RSS 71.4 GiB
+    [build] assemble: 3.2s, RSS 71.4 GiB
+  build from the per-shape skeleton 13s, 114 domains, 25.8G cells
+layer 1: build (fixed columns resident) 13s, peak RSS 74 GiB
+layer 1: public input and aux 0.0s
+/home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+layer 1: setup (computed) 3.6s
+layer 1: prove 32s, proof 21.40 MiB (106,318 messages)
+layer 1: prove (warm) 31.3s
+layer 2: record 136s: 43,974,859 algebra ops, public input 10 values, peak RSS 74 GiB
+layer 2: build 61s, 489,080 permutations, 23 domains, 2.21G cells
+  [outprep] saved layer2.prep 10.8s
+    [build] node values on the GPU (per-shape inputs): shape arrays 5.47s, sources 1.16s, levels (saved) 0.88s, upload 0.80s, kernel 3.57s
+    [fill] Poseidon2 0.5s, node values 11.9s, algebra 1.3s, capture (once per shape) 10.6s, domains 1.3s
+  [outprep] captured the skeleton layer2.prep.skel 26.6s
+layer 2: setup (computed) 0.4s
+layer 2: prove 4s, proof 1.87 MiB (25,812 messages)
+layer 2: prove (warm) 4.3s
+layer 3 (zero knowledge, client 0): record + build 12s
+  [outprep] saved layer3.zk0.prep 0.2s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.16s, sources 0.05s, levels (saved) 0.02s, upload 0.02s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.2s, algebra 0.0s, capture (once per shape) 0.6s, domains 0.1s
+  [outprep] captured the skeleton layer3.zk0.prep.skel 1.1s
+layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 57, 'W': 93, 'H': 30}
+layer 3 (zero knowledge, client 0): prove 2.2s, proof 858 KiB (133 messages)
+layer 3 (zero knowledge, client 0): prove (warm) 2.1s, proof 858 KiB (133 messages)
+final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.93s: True
+  client 0's proof against sequence 1: rejected
+  client 0's key: 103 KiB, digest 8a4adc2f5e5e7ae5522d0ef80ce5fb1a0e74d9e128fcdbf011e71d4d4ea7cbc2
+layer 3 (zero knowledge, client 1): record + build 12s
+  [outprep] saved layer3.zk1.prep 0.2s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.18s, sources 0.05s, levels (saved) 0.02s, upload 0.01s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.3s, algebra 0.0s, capture (once per shape) 0.6s, domains 0.1s
+  [outprep] captured the skeleton layer3.zk1.prep.skel 1.1s
+layer 3 (zero knowledge, client 1): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 57, 'W': 93, 'H': 30}
+layer 3 (zero knowledge, client 1): prove 2.4s, proof 858 KiB (133 messages)
+layer 3 (zero knowledge, client 1): prove (warm) 2.5s, proof 858 KiB (133 messages)
+final verify, client 1 (zero-knowledge layer 3 + its commitments) 0.96s: True
+  client 1's proof against sequence 0: rejected
+  client 1's key: 103 KiB, digest c5f7eaa3058cf1d1e4fed7b99abb8b3e541cf18ca4e7cfafbaf16b351a374538
+layer 3 (zero knowledge, client 2): record + build 12s
+  [outprep] saved layer3.zk2.prep 0.3s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.19s, sources 0.05s, levels (saved) 0.02s, upload 0.01s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.3s, algebra 0.0s, capture (once per shape) 0.6s, domains 0.1s
+  [outprep] captured the skeleton layer3.zk2.prep.skel 1.1s
+layer 3 (zero knowledge, client 2): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 57, 'W': 93, 'H': 30}
+layer 3 (zero knowledge, client 2): prove 2.5s, proof 858 KiB (133 messages)
+layer 3 (zero knowledge, client 2): prove (warm) 2.4s, proof 858 KiB (133 messages)
+final verify, client 2 (zero-knowledge layer 3 + its commitments) 0.98s: True
+  client 2's proof against sequence 0: rejected
+  client 2's key: 103 KiB, digest 616191c15a57e5ff009a7f6c80bc2748d28e673e5b3bb34a8d84bde75ca768f6
+layer 3 (zero knowledge, client 3): record + build 13s
+  [outprep] saved layer3.zk3.prep 0.3s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.19s, sources 0.05s, levels (saved) 0.02s, upload 0.02s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.3s, algebra 0.0s, capture (once per shape) 0.6s, domains 0.1s
+  [outprep] captured the skeleton layer3.zk3.prep.skel 1.1s
+layer 3 (zero knowledge, client 3): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 57, 'W': 93, 'H': 30}
+layer 3 (zero knowledge, client 3): prove 2.6s, proof 858 KiB (133 messages)
+layer 3 (zero knowledge, client 3): prove (warm) 2.5s, proof 858 KiB (133 messages)
+final verify, client 3 (zero-knowledge layer 3 + its commitments) 0.96s: True
+  client 3's proof against sequence 0: rejected
+  client 3's key: 103 KiB, digest c7b86c7abe9dd055ad30a117d8de820d2118801e7c5d8df8ed6f752250cc8536
+	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/q25_4x4096 ZK_OUTPREP=/home/moonmath/zkbench/q17/e2e/outprep/q25_4x4096 ZK_L1STORE=/home/moonmath/zkbench/q17/e2e/store/q25_4x4096 python -m scripts.outer_cached /home/moonmath/zkbench/q16/chains/q25_4x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_q25_4x4096.pkl /home/moonmath/zkbench/q17/e2e/runs/q25_4x4096_a 3 zk"
+	User time (seconds): 530.23
+	System time (seconds): 74.87
+	Percent of CPU this job got: 128%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:51.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 78073072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9062766
+	Voluntary context switches: 5522
+	Involuntary context switches: 4464
+	Swaps: 0
+	File system inputs: 25272
+	File system outputs: 42106472
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

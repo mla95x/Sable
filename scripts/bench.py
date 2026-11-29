@@ -1,4 +1,4 @@
-"""Prove (and optionally verify) the F_O model of SABLE_ARCH (default Qwen2.5-32B) on B x S tokens.
+"""Prove (and optionally verify) Qwen2.5-32B F_O on B x S tokens.
 
 usage: python -m scripts.bench L B S ngen [verify]
 L limits the number of layers (the per-layer work is identical across layers); the prompt is random,

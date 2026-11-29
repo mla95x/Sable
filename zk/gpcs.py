@@ -6,7 +6,8 @@ block is split into columns of at most 2^CMAX entries; columns are grouped by
 size class c = clamp(c0, CMIN, CMAX).  Per (unit, class), the codewords of all
 columns form one tree whose leaf l holds symbols 4l..4l+3 of every column:
 BLAKE3 of the bytes for <= 64 columns, else a hash chain over 64-column chunk
-digests.  Each tree sends its cap (CAPLOG levels below the root).
+digests.  Each tree sends its cap (CAPLOG levels below the root).  With ZK_HASH=poseidon2
+(zk/mhash.py) the same trees hash with Poseidon2 over the field elements.
 
 Passes (the prover recomputes the tensors in P3, P4 and P5):
   P1 commit: caps.
@@ -34,11 +35,11 @@ import numpy as np
 import torch
 import blake3
 from .field import P
-from . import kern, codec, rs
+from . import kern, codec, rs, mhash
 from .transcript import label_name
 from .kern import ptr, i64, i32
 from .ext import gops, _grid, NT
-from .fe import fe
+from .fe import fe, canon
 from . import sumcheck as sc
 from .sumcheck import Tab, FULL
 from .ext import dev as _dev
@@ -47,7 +48,8 @@ CMIN = 5
 CMAX = 23
 NLOW = 12
 CAPLOG = 7
-QUERIES = 153
+QUERIES = 177          # unique-decoding regime, rate 1/2: (3/4)^177 = 2^-73.46, with the 30-bit proof of work 103.4 bits
+                       # (docs/spec-2026-11-24-list-size.md; 153 in the Johnson regime needed a list factor the analysis lacked)
 GRIND = 30
 FLOG = 5
 # host memory for the combined columns g_t of P3, so that P4 combines them instead of rebuilding
@@ -55,9 +57,67 @@ FLOG = 5
 G_BUDGET = int(os.environ.get("ZK_GPCS_G", str(48 << 30)))
 # keep the Merkle tree levels of committed units in host memory, so the query pass encodes only the
 # queried tiles of each column and takes paths from them instead of re-hashing every leaf
-KEEP_TREES = bool(int(os.environ.get("ZK_KEEPTREES", "0")))
+KEEP_TREES = bool(int(os.environ.get("ZK_KEEPTREES", "1")))
+# ... from level ZK_KEEPDROP up (2^-ZK_KEEPDROP of the memory): the query pass rebuilds the bottom
+# levels of each query's subtree from the leaves of its tiles.  Qwen2.5-32B 8 layers, 16K: drop 5 / 8 /
+# 11 / no kept trees 59.5 / 59.6 / 60.1 / 65.6 s; 64 layers at 16K need 8 (drop 5 exceeds 214 GiB host)
+KEEP_DROP = int(os.environ.get("ZK_KEEPDROP", "8"))
 CHUNK = 64
 DQ, DO = 4, 8
+
+
+class GPCSError(ValueError):
+    """A commitment call or layout outside the properties (GP1)-(GP4) that the paper's commitment analysis reads
+    from this code (paper-zk app-proofs, "Mixed lengths"; docs/spec-2026-11-30-setup-asserts.md)."""
+
+
+def final_level(NV, flog=FLOG):
+    """L_f = N_G - FLOG: the level of the final message of an opening over NV variables."""
+    return NV - flog
+
+
+def oracle_levels(FL, start=0):
+    """(GP4) The fold oracles' levels: the even levels 2, 4, ... below the final level FL."""
+    return [L for L in range(2, FL, 2) if L > start]
+
+
+def check_layout(classes):
+    """(GP2), (GP4): an opening whose committed columns fall in size classes `classes` (columns of 2^c entries)
+    has NV = max(classes) variables and final level L_f = NV - FLOG >= 2, and every class enters at a level
+    L_c = NV - c <= L_f, i.e. c >= FLOG (a class above L_f would never be added to the folded word, and an opening
+    with L_f < 2 has no fold oracle, outside the analysis).  Raises GPCSError; returns (NV, L_f).  Prover setup
+    (layer.setup, over every unit of the proof) and both sides of finish() call it."""
+    cs = sorted(set(int(c) for c in classes))
+    if not cs:
+        raise GPCSError("pcs: an opening without committed columns")
+    NV = cs[-1]
+    FL = final_level(NV)
+    if FL < 2:
+        raise GPCSError(f"pcs: final level L_f = NV - FLOG = {NV} - {FLOG} = {FL} < 2 (GP4)")
+    bad = [c for c in cs if c < FLOG]
+    if bad:
+        raise GPCSError(f"pcs: classes {bad} enter at levels {[NV - c for c in bad]} above the final level {FL} "
+                        f"(GP2: every class c >= FLOG = {FLOG})")
+    return NV, FL
+
+
+def check_fold_plan(NV, classes, FL, olv, join, start=0, flog=FLOG):
+    """(GP2)-(GP4) on the plan _basefold folds by (prover and verifier): FL = L_f (check_layout), the oracles at the
+    even levels below L_f (FL itself is no oracle level: at L_f the classes are added and the sum compared with the
+    encoded final message, GP3), and join, {level: classes entering there}, places every class exactly once at
+    level NV - c in [start, FL].  Raises GPCSError."""
+    if not classes:                 # a single-length opening (zk/recur/zkpcs.py): no classes enter
+        if FL != final_level(NV, flog) or FL < 2 or FL <= start:
+            raise GPCSError(f"pcs: final level {FL} for {NV} variables, start {start} (GP4: L_f = NV - FLOG >= 2)")
+    else:
+        nv, fl = check_layout(classes)
+        if nv != NV or fl != FL or flog != FLOG:
+            raise GPCSError(f"pcs: NV {NV} / final level {FL} differ from the classes' {nv} / {fl} (GP4: L_f = NV - FLOG)")
+    if list(olv) != oracle_levels(FL, start) or FL in olv:
+        raise GPCSError(f"pcs: oracle levels {list(olv)} are not the even levels below the final level {FL} (GP4)")
+    placed = sorted((L, c) for L, cs in join.items() for c in cs)
+    if placed != sorted((NV - c, c) for c in classes) or any(not start <= L <= FL for L, _ in placed):
+        raise GPCSError(f"pcs: class entry levels {placed} (GP2: each class once at NV - c <= L_f = {FL})")
 RED_BYTES = 8 << 30
 _KM = {}
 _ITW = {}
@@ -184,6 +244,10 @@ def leaf_state(rows, state, chain):
     n, N = rows.shape
     assert n <= CHUNK and rows.stride(1) == 1
     nl = N // 4
+    if mhash.poseidon():
+        from . import p2gpu
+        p2gpu.leaf_chunk(rows, state, chain)
+        return
     kern.launch(_k(DQ)["leaf_chunk"], _grid(nl), NT,
                 [ptr(rows), i64(rows.stride(0)), i32(n), i64(nl), ptr(state), i32(chain)])
 
@@ -349,7 +413,7 @@ class Unit:
                 z = pt if c == c0 else np.concatenate([pt, np.zeros((DQ, c - c0), dtype=np.int64)], axis=1)
                 for b, w in wb.items():
                     cd[idx[(tn, b, 0)]] = F.c(w)
-            out.setdefault(c, []).append((np.asarray(z, dtype=np.int64) % P, cd, np.asarray(v, dtype=np.int64) % P))
+            out.setdefault(c, []).append((canon(z), cd, canon(v)))
         return out
 
     def col_claims_dev(self, claims, G):
@@ -495,6 +559,7 @@ class GPCS:
         self.units = {}
         self.order = []
         self.caps = {}             # (unit, c) -> numpy (ncap, 8)
+        self.capmsg = {}           # verifier: tree -> index of the message that sent its cap
         self.ucs = {}              # (unit, c) -> UC
         self.stats = {}
         self._gbytes = 0
@@ -509,6 +574,8 @@ class GPCS:
         self.segs = []             # SEG records of the reduced segments, in proof order
         self.seg_pending = []      # prover: (SEG, class) whose H still has to go to host memory
         self.kept = {}             # prover: tree id -> its levels in pinned host memory
+        self.sent = set()          # sets (_sid) whose caps were sent: their units may be opened (GP1)
+        self.final = False         # finish() started: no commitment or opening after it (GP2)
 
     def segment_decl(self, names):
         """Declare that units names (one layer's groups and weights) form a segment: once all are
@@ -571,18 +638,17 @@ class GPCS:
             return codec.merkle_levels(states[(tid[1], tid[2])])
         sid = tid[1]
         cm, mixed = self._mixed(sid)
-        m = codec.module(8)
         cur = states[(sid, cm)]
         levels = [cur]
         L = 0
         while cur.shape[0] > 1:
             nxt = torch.empty((cur.shape[0] // 2, 8), dtype=torch.int32, device=cur.device)
-            m.node_hash(cur, nxt)
+            codec.node_hash(cur, nxt)
             L += 1
             if cm - L in mixed:
                 inj = torch.stack([nxt, states[(sid, cm - L)]], dim=1).reshape(-1, 8).contiguous()
                 nxt = torch.empty_like(nxt)
-                m.node_hash(inj, nxt)
+                codec.node_hash(inj, nxt)
             levels.append(nxt)
             cur = nxt
         return levels
@@ -600,15 +666,24 @@ class GPCS:
     def NV(self):
         return max(c for u in self.units.values() for c in u.cls)
 
+    def _not_final(self, what):
+        if self.final:
+            raise GPCSError(f"pcs: {what} after the global opening started (GP2: the class words and the claim are "
+                            f"fixed when BaseFold starts)")
+
     def commit(self, name, tensors=None):
+        self._not_final(f"commitment of {name}")
         u = self.units[name]
         tr = self.tr
         sid = self._sid(name)
+        if sid in self.sent:
+            raise GPCSError(f"pcs: second commitment of {name} (GP1: its caps were sent)")
         if self.prover:
             for c in u.cls:
                 self._mstate[(sid, c)], _ = leaf_pass(u.columns(tensors, c), c, self._mstate.get((sid, c)))
         if name != self._members(sid)[-1]:
             return
+        self.sent.add(sid)
         for tid in self._set_trees(sid):
             if self.prover:
                 levels = self._tree_levels(tid, self._mstate)
@@ -619,13 +694,21 @@ class GPCS:
             else:
                 b = tr.send_bytes(None)
                 self.caps[tid] = np.frombuffer(b, dtype="<u4").reshape(-1, 8).astype(np.uint32)
+                self.capmsg[tid] = tr.pos - 1
+                reg = getattr(tr, "cap_sent", None)
+                if reg is not None:          # recording: the path checks find this tree's cap message by index
+                    reg(self.caps[tid], tr.pos - 1)
         if self.prover:
             for c in self._set_classes(sid):
                 self._mstate.pop((sid, c), None)
 
     def _keep_levels(self, tid, levels):
-        """Copy a tree's levels to the pinned pool (side stream); skipped if the budget is out."""
+        """Copy a tree's levels k0..cap (k0 = min(KEEP_DROP, cap level)) to the pinned pool (side
+        stream); skipped if the budget is out."""
         _POOL.begin()
+        lc = cap_level(1 << (self._tree_c(tid) - 1))
+        k0 = min(KEEP_DROP, lc)
+        levels = levels[k0:lc + 1]
         hs = []
         for lv in levels:
             h = _POOL.get(tuple(lv.shape))
@@ -639,7 +722,57 @@ class GPCS:
             for h, lv in zip(hs, levels):
                 h.copy_(lv, non_blocking=True)
                 lv.record_stream(_POOL.stream)
-        self.kept[tid] = hs
+        self.kept[tid] = (k0, hs)
+
+    def _sub_leaves(self, tid, c, qs, NV):
+        """Leaves of class c that the query pass hashes for tree tid: with k0 dropped levels and c
+        injected at level L = tc - c <= k0, the 2^(k0 - L) leaves under each queried level-k0 node
+        (block-major, blocks sorted); else the queried leaves.  Returns (leaf indices, position of
+        each query's leaf among them), numpy int64."""
+        tc = self._tree_c(tid)
+        k0 = self.kept[tid][0]
+        ti = qs >> (NV - tc)
+        L = tc - c
+        if L > k0:
+            return ti >> L, np.arange(len(qs))
+        kc = k0 - L
+        B = np.unique(ti >> k0)
+        need = ((B[:, None] << kc) + np.arange(1 << kc)[None, :]).reshape(-1)
+        pos = np.searchsorted(B, ti >> k0) * (1 << kc) + ((ti >> L) & ((1 << kc) - 1))
+        return need, pos
+
+    def _kept_paths(self, tid, sstate, qs, NV):
+        """(cap, paths (Q, cap level, 8)) of kept tree tid: levels below k0 rebuilt from the
+        subtree leaf states sstate {(sid, c)} (_sub_leaves layout), the rest from the kept levels."""
+        sid, tc = tid[1], self._tree_c(tid)
+        mixed = self._mixed(sid)[1] if tid[0] == "T" else []
+        k0, hs = self.kept[tid]
+        lc = cap_level(1 << (tc - 1))
+        ti = qs >> (NV - tc)
+        B = np.unique(ti >> k0)
+        bpos = np.searchsorted(B, ti >> k0)
+        cur = sstate[(sid, tc)]
+        sub = [cur]
+        for L in range(1, k0 + 1):
+            nxt = torch.empty((cur.shape[0] // 2, 8), dtype=torch.int32, device=cur.device)
+            codec.node_hash(cur, nxt)
+            if tc - L in mixed:
+                inj = torch.stack([nxt, sstate[(sid, tc - L)]], dim=1).reshape(-1, 8).contiguous()
+                nxt = torch.empty_like(nxt)
+                codec.node_hash(inj, nxt)
+            sub.append(nxt)
+            cur = nxt
+        assert torch.equal(sub[k0].cpu(), hs[0][torch.from_numpy(B)]), f"{tid}: rebuilt subtree differs"
+        out = []
+        for l in range(lc):
+            sib = (ti >> l) ^ 1
+            if l < k0:
+                m = (1 << (k0 - l)) - 1
+                out.append(sub[l][torch.from_numpy(bpos * (m + 1) + (sib & m)).to(cur.device)].cpu())
+            else:
+                out.append(hs[l - k0][torch.from_numpy(sib)])
+        pth = torch.stack(out, dim=1) if out else torch.zeros((len(qs), 0, 8), dtype=torch.int32)
+        return hs[lc - k0].clone(), pth
 
     def _send_cap(self, levels, c, key):
         """Prover: send a tree's cap (asynchronous download, absorbed in order later)."""
@@ -665,20 +798,49 @@ class GPCS:
         assert self._members(sid) == (name,)
         return [self.caps[tid].astype("<u4").tobytes() for tid in self._set_trees(sid)]
 
+    def cap_msgs(self, name, merged=False):
+        """Verifier: the indices of the messages that sent the caps of unit name (merged: of its set), in commit
+        order (pins by index: equal cap bytes in two messages made a lookup by value ambiguous)."""
+        sid = self._sid(name)
+        if not merged:
+            assert self._members(sid) == (name,)
+        return [self.capmsg[tid] for tid in self._set_trees(sid)]
+
+    def set_cap_bytes(self, name):
+        """The caps of the set (merged or single unit) of unit name, in commit order."""
+        self.tr.flush()
+        return [self.caps[tid].astype("<u4").tobytes() for tid in self._set_trees(self._sid(name))]
+
     def commit_caps(self, name, caps):
         """Prover: commit an (unmerged) unit whose caps are known (precomputed weight commitment
         C_W).  The trees are rebuilt from the tensors when the unit is queried, as for every unit."""
         assert self.prover
+        self._not_final(f"commitment of {name}")
         sid = self._sid(name)
+        if sid in self.sent:
+            raise GPCSError(f"pcs: second commitment of {name} (GP1: its caps were sent)")
         tids = self._set_trees(sid)
         assert self._members(sid) == (name,) and len(caps) == len(tids)
+        self.sent.add(sid)
         for tid, b in zip(tids, caps):
             self.tr.send_bytes(b)
             self.caps[tid] = np.frombuffer(b, dtype="<u4").reshape(-1, 8).astype(np.uint32)
 
     # ------------------------------------------------------------ P2
+    def _openable(self, name):
+        """(GP1) A unit is opened once, after its set's caps were sent (so its coefficients alpha are drawn after
+        its columns are committed), and before finish()."""
+        self._not_final(f"opening of {name}")
+        if name not in self.units:
+            raise GPCSError(f"pcs: opening of undeclared unit {name}")
+        if self._sid(name) not in self.sent:
+            raise GPCSError(f"pcs: opening of {name} before its commitment was sent (GP1)")
+        if any((name, c) in self.ucs for c in self.units[name].cls):
+            raise GPCSError(f"pcs: second opening of {name} (GP1)")
+
     def open(self, name, claims, tensors=None):
         """claims [(tname, pt (DQ, c0), {b: coef}, value)]: sum_b coef_b f~_{tname,b}(pt) = value."""
+        self._openable(name)
         if self.prover:                 # the prover opens on the device transcript; this path is the verifier's
             return self._open_dev(name, claims, tensors)
         u = self.units[name]
@@ -706,7 +868,8 @@ class GPCS:
                         del e
                     else:
                         fk = tr.send(None).T
-                        assert fk.shape == (DQ, len(ks))
+                        if not (fk.shape == (DQ, len(ks))):
+                            raise ValueError("proof: message shape")
                     if not self.prover and not chk({k: fk[:, j] for j, k in enumerate(ks)}):
                         raise ValueError(f"pcs {name}: point reduction failed")
                     new.append((r, [({k: F4.one}, fk[:, j]) for j, k in enumerate(ks)]))
@@ -721,7 +884,8 @@ class GPCS:
                 del e
             else:
                 fv = tr.send(None).T
-                assert fv.shape == (DQ, ncols)
+                if not (fv.shape == (DQ, ncols)):
+                    raise ValueError("proof: message shape")
             if not self.prover and chk is not None and not chk({k: fv[:, k] for k in range(ncols)}):
                 raise ValueError(f"pcs {name}: point reduction failed")
             alpha = tr.challenge(ncols, D=DO)
@@ -833,9 +997,13 @@ class GPCS:
         """Close segment i (all its units opened): the sumcheck of finish() over its units alone
         brings their claims to one point r; the prover keeps H_c on the device (seg_pending: the
         caller copies it to host memory, see flush_segments) and sends y_c = H_c(r[NV-c:])."""
+        self._not_final(f"segment {i}")
         names = self.seg_decl[i]
+        if any(sg.names == tuple(names) for sg in self.segs):
+            raise GPCSError(f"pcs: segment {i} closed twice (GP1)")
         keys = [(n, c) for n in names for c in self.units[n].cls]
-        assert all(k in self.ucs for k in keys), f"segment {i}: units not opened"
+        if not all(k in self.ucs for k in keys):
+            raise GPCSError(f"pcs: segment {i}: units not opened (GP1)")
         seg = SEG(names, keys)
         self.tr.absorb(b"pcs-seg")
         if self.prover:
@@ -978,7 +1146,8 @@ class GPCS:
         r = []
         claim = self._rounds(tr, F8, None, {}, classes, NV, 0, NV, claim, r)
         Y = tr.send(None)
-        assert Y.shape == (len(classes), DO)
+        if not (Y.shape == (len(classes), DO)):
+            raise ValueError("proof: message shape")
         tot = F8.zero
         for i in range(len(classes)):
             tot = F8.add(tot, F8.c(Y[i]))
@@ -1036,13 +1205,21 @@ class GPCS:
         class); only the units outside segments are read in P3 and P4, the PUs' combined columns
         come from host memory, and P5 reads every unit."""
         tr = self.tr
+        keys = [(n, c) for n in self.order for c in self.units[n].cls]
+        # (GP1) every unit opened and every segment closed before the weights are drawn; (GP2) no commitment or
+        # opening after this point; (GP2, GP4) the classes' layout: checked before any message
+        self._not_final("a second global opening")
+        if not all(k in self.ucs for k in keys) or set(self.ucs) != set(keys):
+            raise GPCSError("pcs: every unit must be opened, once (GP1)")
+        if len(self.segs) != len(self.seg_decl):
+            raise GPCSError("pcs: every segment must be closed (GP1)")
+        NV, _ = check_layout([c for _, c in keys])
+        if NV != self.NV:
+            raise GPCSError("pcs: NV")
+        self.final = True
         F8 = fe(DO)
         G8 = gops(DO)
-        NV = self.NV
         NL = min(NLOW, NV)
-        keys = [(n, c) for n in self.order for c in self.units[n].cls]
-        assert all(k in self.ucs for k in keys), "every unit must be opened"
-        assert len(self.segs) == len(self.seg_decl), "every segment must be closed"
         gkeys = [k for k in keys if k[0] not in self.seg_of]
         pus = [pu for seg in self.segs for pu in seg.pus]
         if self.prover:                  # lazy values of _open_dev and the segments, one transfer
@@ -1062,6 +1239,8 @@ class GPCS:
                     self.ucs[k].v = None
         tr.absorb(b"pcs-finish")
         ucs = [self.ucs[k] for k in gkeys] + pus
+        if len(set(map(id, ucs))) != len(ucs):          # (GP1) one independent weight kappa_t per opened class
+            raise GPCSError("pcs: an opened class is weighted twice (GP1)")
         lam = tr.challenge(len(ucs), D=DO)
         for t, uc in enumerate(ucs):
             uc.lam = F8.c(lam[:, t])
@@ -1180,25 +1359,33 @@ class GPCS:
                 u = self.units[name]
                 sid = self._sid(name)
                 if all(tid in self.kept for tid in self._set_trees(sid)):
-                    # stored trees: only the queried symbols, from the queried tiles of each column
+                    # stored trees: only the tiles of each column under the queries' subtrees
+                    # (_sub_leaves), hashed into their leaves, chained across the set's units
                     for c in u.cls:
-                        ql = torch.from_numpy(qs >> (NV - c)).to(_dev())
-                        sym = (ql.view(-1, 1) * 4 + torch.arange(4, device=_dev()).view(1, -1)).reshape(-1)
+                        need, pos = self._sub_leaves(self.tree(name, c), c, qs, NV)
+                        nl = torch.from_numpy(need).to(_dev())
+                        qp = torch.from_numpy(pos).to(_dev())
+                        sym = (nl.view(-1, 1) * 4 + torch.arange(4, device=_dev()).view(1, -1)).reshape(-1)
+                        st = state.get((sid, c))
+                        chain = st is not None
+                        if st is None:
+                            st = torch.empty((len(need), 8), dtype=torch.int32, device=_dev())
                         cols = u.columns(tensors, c)
                         vals = []
                         for i in range(0, len(cols), CHUNK):
                             cw = encode_cols(cols[i:i + CHUNK], c, sym)
-                            vals.append(cw[:, sym].reshape(cw.shape[0], -1, 4).permute(1, 0, 2))
+                            sub = cw[:, sym].contiguous()
                             del cw
+                            leaf_state(sub, st, 1 if (i or chain) else 0)
+                            vals.append(sub.view(sub.shape[0], -1, 4)[:, qp].permute(1, 0, 2))
+                        state[(sid, c)] = st
                         out[(name, c)] = torch.cat(vals, dim=1)
                         if not last[(name, c)]:
                             continue
                         for tid in self._set_trees(sid):
-                            tc = self._tree_c(tid)
-                            levels = self.kept[tid]
-                            lc = cap_level(1 << (tc - 1))
-                            ti = torch.from_numpy(qs >> (NV - tc))
-                            tout[tid] = (levels[lc].clone(), _paths(levels, ti, lc))
+                            tout[tid] = self._kept_paths(tid, state, qs, NV)
+                        for cc in self._set_classes(sid):
+                            state.pop((sid, cc), None)
                     continue
                 for c in u.cls:
                     ql = torch.from_numpy(qs >> (NV - c)).pin_memory().cuda(non_blocking=True)
@@ -1273,7 +1460,8 @@ class GPCS:
                 evs = tr.send(np.array(ev, dtype=np.int64))
             else:
                 evs = tr.send(None)
-                assert evs.shape == (3, DO)
+                if not (evs.shape == (3, DO)):
+                    raise ValueError("proof: message shape")
             ev = [F8.c(evs[i]) for i in range(3)]
             if F8.add(ev[0], ev[1]) != claim:
                 raise ValueError("pcs: cross-unit sumcheck round failed")
@@ -1297,6 +1485,7 @@ class GPCS:
         join = {}
         for c in classes:
             join.setdefault(NV - c, []).append(c)
+        check_fold_plan(NV, classes, FL, olv, join)
         tw_n = NV + 1
         prf = F8.one
         claim = V
@@ -1329,7 +1518,8 @@ class GPCS:
                 evs = tr.send(np.array(ev, dtype=np.int64))
             else:
                 evs = tr.send(None)
-                assert evs.shape == (3, DO)
+                if not (evs.shape == (3, DO)):
+                    raise ValueError("proof: message shape")
             ev = [F8.c(evs[k]) for k in range(3)]
             if F8.add(ev[0], ev[1]) != claim:
                 raise ValueError("pcs: basefold sumcheck round failed")
@@ -1362,11 +1552,14 @@ class GPCS:
             elif L in olv:
                 b = tr.send_bytes(None)
                 oracles[L] = np.frombuffer(b, dtype="<u4").reshape(-1, 8).astype(np.uint32)
+        if len(chal) != FL or sorted(oracles) != olv:   # (GP4) an oracle per even level, sent before the next fold
+            raise GPCSError("pcs: fold oracles / challenges differ from the plan (GP4)")
         if self.prover:
             M = tr.send(G8.to_host(T).T).T
         else:
             M = tr.send(None).T
-            assert M.shape == (DO, 1 << (NV - FL))
+            if not (M.shape == (DO, 1 << (NV - FL))):
+                raise ValueError("proof: message shape")
         if F8.mul(prf, F8.c(gops(DO).E.mle_eval(M, rr[:, FL:]) if FL < NV else M[:, 0])) != claim:
             raise ValueError("pcs: basefold final claim")
         if self.prover:
@@ -1396,7 +1589,10 @@ class GPCS:
             cap = vb["ocaps"][L]
             _expect(np.shape(vals) == (Q, DO, 4) and cap.shape == (_cap_rows(1 << (NV - 1 - L)), 8),
                     "pcs: oracle opening shape")
-            for qi in range(Q):
+            if mhash.poseidon():
+                if not mhash.paths(mhash.leaves(vals), pth, qs >> L, cap).all():
+                    raise ValueError("pcs: oracle merkle path")
+            for qi in range(Q if not mhash.poseidon() else 0):
                 li = int(qs[qi]) >> L
                 if not _check_path(leaf_digest_host(vals[qi]), pth[qi], li, cap):
                     raise ValueError("pcs: oracle merkle path")
@@ -1410,8 +1606,11 @@ class GPCS:
             vals = tr.record(None)
             _expect(np.shape(vals) == (Q, uc.ncols, 4), "pcs: leaf opening shape")
             sid = self._sid(name)
-            prev = hpart.get((sid, c), [None] * Q)
-            hpart[(sid, c)] = [leaf_digest_host(vals[qi], prev[qi]) for qi in range(Q)]
+            if mhash.poseidon():
+                hpart[(sid, c)] = mhash.leaves(vals, hpart.get((sid, c)))
+            else:
+                prev = hpart.get((sid, c), [None] * Q)
+                hpart[(sid, c)] = [leaf_digest_host(vals[qi], prev[qi]) for qi in range(Q)]
             if last[k]:
                 for tid in self._set_trees(sid):
                     tc = self._tree_c(tid)
@@ -1419,44 +1618,61 @@ class GPCS:
                     pth = _paths_msg(tr.record_bytes(None), Q, 1 << (tc - 1))
                     cap = self.caps[tid]
                     _expect(cap.shape == (_cap_rows(1 << (tc - 1)), 8), "pcs: cap size")
-                    for qi in range(Q):
+                    if mhash.poseidon():
+                        dig = {cc: hpart.get((sid, cc)) for cc in mixed}
+                        if not mhash.paths(dig[tc], pth, qs >> (NV - tc), cap, tc, dig).all():
+                            raise ValueError(f"pcs: merkle path {name}/{tc}")
+                    for qi in range(Q if not mhash.poseidon() else 0):
                         li = int(qs[qi]) >> (NV - tc)
                         if not _check_mixed([hpart[(sid, cc)][qi] if (sid, cc) in hpart else None
                                              for cc in range(tc + 1)], tc, mixed, pth[qi], li, cap):
                             raise ValueError(f"pcs: merkle path {name}/{tc}")
                 for cc in self._set_classes(sid):
                     hpart.pop((sid, cc), None)
-            inj[c] = (inj[c] + _combine_leaves(uc.coef, vals)) % P
-        tw = rs.twiddles(NV + 1)
-        Menc = rs.encode_ref(M, NV - FL + 1)            # (8, 2^(NV-FL+1))
-        inv2 = (P + 1) // 2
-        for qi in range(Q):
-            q = int(qs[qi])
-            base, held = 4 * q, [F8.zero] * 4
-            for c in join.get(0, []):
-                held = [F8.add(h, F8.c(inj[c][qi, :, s])) for s, h in enumerate(held)]
-            for L in range(FL):
-                nh = []
-                for t in range(len(held) // 2):
-                    a, b = held[2 * t], held[2 * t + 1]
-                    s = base // 2 + t
-                    f0 = F8.smul(F8.add(a, b), inv2)
-                    f1 = F8.smul(F8.sub(a, b), pow(2 * int(tw[L][s]) % P, P - 2, P))
-                    nh.append(F8.add(f0, F8.mul(chal[L], F8.sub(f1, f0))))
-                held, base = nh, base // 2
-                Ln = L + 1
-                if Ln in olv:
-                    ov = odata[Ln][qi]
-                    ob = 4 * (q >> Ln)
-                    if F8.c(ov[:, base - ob]) != held[0]:
-                        raise ValueError("pcs: fold consistency")
-                    held, base = [F8.c(ov[:, s]) for s in range(4)], ob
-                for c in join.get(Ln, []):
-                    cb = 4 * (q >> Ln)
-                    held = [F8.add(h, F8.c(inj[c][qi, :, base - cb + s])) for s, h in enumerate(held)]
-            for s, h in enumerate(held):
-                if F8.c(Menc[:, base + s]) != h:
-                    raise ValueError("pcs: final codeword consistency")
+            inj[c] = _acc_leaves(inj[c], uc.coef, vals)
+        _fold_checks(F8, qs, NV, FL, olv, join, chal, M, odata, inj)
+
+
+def _fold_checks(F8, qs, NV, FL, olv, join, chal, M, odata, inj):
+    """BaseFold query checks: fold each query's opened symbols (with the injected classes) down the
+    levels against the oracle openings and the final codeword."""
+    Q = len(qs)
+    check_fold_plan(NV, sorted(inj), FL, olv, join)     # (GP3) every class added by L_f, no oracle at L_f
+    tw = rs.twiddles(NV + 1)
+    Menc = rs.encode_ref(M, NV - FL + 1)            # (8, 2^(NV-FL+1))
+    inv2 = (P + 1) // 2
+    for qi in range(Q):
+        q = int(qs[qi])
+        base, held = 4 * q, [F8.zero] * 4
+        for c in join.get(0, []):
+            held = [F8.add(h, F8.c(inj[c][qi, :, s])) for s, h in enumerate(held)]
+        for L in range(FL):
+            nh = []
+            for t in range(len(held) // 2):
+                a, b = held[2 * t], held[2 * t + 1]
+                s = base // 2 + t
+                f0 = F8.smul(F8.add(a, b), inv2)
+                f1 = F8.smul(F8.sub(a, b), pow(2 * int(tw[L][s]) % P, P - 2, P))
+                nh.append(F8.add(f0, F8.mul(chal[L], F8.sub(f1, f0))))
+            held, base = nh, base // 2
+            Ln = L + 1
+            if Ln in olv:
+                ov = odata[Ln][qi]
+                ob = 4 * (q >> Ln)
+                if F8.c(ov[:, base - ob]) != held[0]:
+                    raise ValueError("pcs: fold consistency")
+                held, base = [F8.c(ov[:, s]) for s in range(4)], ob
+            for c in join.get(Ln, []):
+                cb = 4 * (q >> Ln)
+                held = [F8.add(h, F8.c(inj[c][qi, :, base - cb + s])) for s, h in enumerate(held)]
+        for s, h in enumerate(held):
+            if F8.c(Menc[:, base + s]) != h:
+                raise ValueError("pcs: final codeword consistency")
+
+
+def _acc_leaves(acc, coef, vals):
+    """acc (Q, 8, 4) + _combine_leaves(coef, vals)."""
+    return (acc + _combine_leaves(coef, vals)) % P
 
 
 def _expect(cond, msg):

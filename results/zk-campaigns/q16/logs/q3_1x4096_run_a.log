@@ -1,0 +1,64 @@
+load structure 41s
+    [build] Poseidon2: 8.4s, RSS 15.6 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 5.33s, sources 1.55s, levels (cached) 0.62s, upload 1.94s, kernel 0.16s
+    [build] node values: 9.6s, RSS 34.8 GiB
+    [build] algebra: 0.7s, RSS 37.7 GiB
+    [build] assemble: 9.3s, RSS 52.9 GiB
+  build from the per-shape skeleton 28s, 75 domains, 15.2G cells
+  statement map 3.7s
+layer 1: build 32s, peak RSS 59 GiB
+    [build] Poseidon2: 5.7s, RSS 59.0 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.31s, levels (cached) 0.00s, upload 0.53s, kernel 0.14s
+    [build] node values: 1.0s, RSS 59.0 GiB
+    [build] algebra: 0.3s, RSS 59.0 GiB
+    [build] assemble: 2.4s, RSS 59.0 GiB
+  build from the per-shape skeleton 9s, 75 domains, 15.2G cells
+layer 1: build (fixed columns resident) 9s, peak RSS 61 GiB
+layer 1: public input and aux 0.0s
+/home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+layer 1: setup (computed) 2.3s
+layer 1: prove 22s, proof 9.30 MiB (64,563 messages)
+layer 1: prove (warm) 21.0s
+layer 2: record 51s: 14,567,397 algebra ops, public input 4 values, peak RSS 61 GiB
+layer 2: build 32s, 295,259 permutations, 23 domains, 0.82G cells
+  [outprep] saved layer2.prep 4.6s
+    [build] node values on the GPU (per-shape inputs): shape arrays 2.35s, sources 0.29s, levels (saved) 0.24s, upload 0.14s, kernel 0.57s
+    [fill] Poseidon2 0.3s, node values 3.6s, algebra 0.4s, capture (once per shape) 7.6s, domains 0.4s
+  [outprep] captured the skeleton layer2.prep.skel 12.6s
+layer 2: setup (computed) 0.1s
+layer 2: prove 3s, proof 1.43 MiB (25,426 messages)
+layer 2: prove (warm) 2.9s
+layer 3 (zero knowledge, client 0): record + build 11s
+  [outprep] saved layer3.zk0.prep 0.4s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.13s, sources 0.02s, levels (saved) 0.01s, upload 0.01s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.2s, algebra 0.0s, capture (once per shape) 0.8s, domains 0.0s
+  [outprep] captured the skeleton layer3.zk0.prep.skel 1.1s
+layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 41, 'W': 86, 'H': 25}
+layer 3 (zero knowledge, client 0): prove 2.3s, proof 819 KiB (133 messages)
+layer 3 (zero knowledge, client 0): prove (warm) 2.2s, proof 819 KiB (133 messages)
+final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.91s: True
+  client 0's key: 103 KiB, digest 013f7b1bcb2b0d3840d005969a24d2bffa09cf6dd287fe124f472e1005c07fa7
+	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=/home/moonmath/zkbench/q16/prep/q3_1x4096 ZK_OUTPREP=/home/moonmath/zkbench/q16/outprep/q3_1x4096 ZK_L1STORE=/home/moonmath/zkbench/q16/store python -m scripts.outer_cached /home/moonmath/zkbench/q16/chains/q3_1x4096 /home/moonmath/zkbench/q16/cache/cache_q3_1x4096.pkl /home/moonmath/zkbench/q16/out/q3_1x4096_a 3 zk"
+	User time (seconds): 332.86
+	System time (seconds): 50.47
+	Percent of CPU this job got: 139%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:35.08
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 64107724
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7986453
+	Voluntary context switches: 2849
+	Involuntary context switches: 2814
+	Swaps: 0
+	File system inputs: 192
+	File system outputs: 21853512
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -13,7 +13,7 @@ opening runs at the end (Ctx.finish).  The IOP runs in F_q (D = 4)."""
 import os
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from .fe import fe
 from .ext import gops
 from . import sumcheck as sc
@@ -23,6 +23,14 @@ from . import logup
 from . import tables
 from .sumcheck import Tab
 
+
+
+def _fev(F, v):
+    """v as a field value for a comparison the recursive verifier records: the traced value itself (a plain copy,
+    tuple(int(x) for x in v), is linked by value to the newest node of that value, e.g. the compared message's
+    own, and the recorded assertion compares that node with itself: 2026-11-21 audit, S1), or F.c of an array
+    (a device dot product), resolved before the other operand."""
+    return v if isinstance(v, tuple) else F.c(v)
 
 class TInfo:
     def __init__(self, name, K, c, group):
@@ -210,6 +218,13 @@ class Ctx:
                 raise ValueError(f"domain {dom.name}: dynamic lookup {l} without a constant tag")
             self.dsum[sid] = self.F.add(self.dsum.get(sid, self.F.zero), self.F.mul(pq[0], self.F.inv(pq[1])))
 
+    def check_done(self):
+        """Verifier, at the end: every claim on a committed tensor was opened (none left unchecked)."""
+        left = [n for n, v in self.claims.items() if v] + [n for n, v in self.wclaims.items() if v] + \
+            [str(k) for k, v in self.virt.items() if v]
+        if left:
+            raise ValueError(f"claims never opened: {left[:5]}{' ...' if len(left) > 5 else ''}")
+
     def check_sets(self):
         """Verifier: dynamic sets sum to zero; chunk sizes; every assigned lookup proved."""
         for sid, s in self.dsum.items():
@@ -292,7 +307,7 @@ class Ctx:
             vals = self.tr.send(None).T
             assert vals.shape == (self.D, K)
         tot = self.blockcomb(pt[:, c:], vals)
-        if value is not None and tuple(int(x) for x in tot) != self.F.c(value):
+        if value is not None and _fev(self.F, tot) != self.F.c(value):
             raise ValueError(f"point claim on {name}: block values do not match")
         self.claim(name, pt[:, :c], vals)
         return tot
@@ -417,7 +432,7 @@ class Ctx:
         rho, red = sc.verify(tr, self.E, n, d, claim, eq_r=eq_r, K=K, label=label)
         fin = [tr.send(None).T for _ in shapes]
         ev = sc.eval_prog(self.E, prog, fin, bw) if prog is not None else sc.eval_terms(self.E, terms, fin, bw)
-        if not np.array_equal(red % P, ev % P):
+        if not np.array_equal(fred(red), fred(ev)):
             raise ValueError(f"sumcheck {label!r} failed")
         return rho, fin
 

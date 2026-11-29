@@ -18,7 +18,7 @@ then over the expert index bits against the one-hot of each slot's expert (claim
 weights and on the slots' index bits)."""
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from . import tables as tb
 from . import model as mdl
 from .poly import Poly, lparam
@@ -355,7 +355,7 @@ class MoEProof:
             for b in range(vals.shape[1]):
                 if b % Kde == 0:
                     d[b // Kde] = vals[:, b]
-                elif not ctx.P and not np.array_equal(np.asarray(vals[:, b]) % P, np.asarray(vals[:, b - b % Kde]) % P):
+                elif not ctx.P and not np.array_equal(fred(np.asarray(vals[:, b])), fred(np.asarray(vals[:, b - b % Kde]))):
                     raise ValueError(f"{name}: per-slot column differs across blocks")
             route(pt, d)
         return f
@@ -694,7 +694,7 @@ class MoEProof:
             for b in range(vals.shape[1]):
                 if b % Kde == 0:
                     ctx.claim(q + "om", rho[:, cbe:], {b // Kde: vals[:, b]})
-                elif not ctx.P and not np.array_equal(np.asarray(vals[:, b]) % P, np.asarray(vals[:, b - b % Kde]) % P):
+                elif not ctx.P and not np.array_equal(fred(np.asarray(vals[:, b])), fred(np.asarray(vals[:, b - b % Kde]))):
                     raise ValueError("omega blocks")
         return f
 

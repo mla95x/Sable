@@ -1,0 +1,2 @@
+shard 0/8 of Qwen3-32B: 165 items vs items 0, 8, ... of the full run (165): preds EQUAL, texts EQUAL; shard acc 0.896969696969697
+CONTROL EQUAL

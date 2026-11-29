@@ -1,0 +1,6 @@
+2026-11-27 13:29:52 waiting for q16 to reach q3_1x16384
+2026-11-27 23:45:56 queue q3_4x4096: fingerprint 1aa1b96dfb7d4d43 l1digest 06bf2c292ff3d892 layer1 887cb44e2d8aecdf layer2 5ca631b80482b79e peaks record 111 prep 135 run_a 117 GiB
+2026-11-27 23:45:57 check_4k.sh run_a (branch mem b991020) start
+2026-11-28 00:51:29 mem   q3_4x4096: fingerprint 1aa1b96dfb7d4d43 l1digest 06bf2c292ff3d892 layer1 887cb44e2d8aecdf layer2 5ca631b80482b79e peaks record 93 prep 94 run_a 84 GiB
+2026-11-28 00:56:53 merged 69f4162, pushed; tiny sanity True
+2026-11-28 00:56:53 MEM_MERGED: queue released for q3_1x16384

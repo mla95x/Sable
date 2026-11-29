@@ -1,0 +1,86 @@
+15:58:18 F_O loaded from /home/moonmath/zkbench/fo/sable_qwen3_32b_FO_qks.pt in 25s
+15:58:35 proofcheck q3_1x4096.pkl: B=1 S=4096 ngen=16: argmax of F_O = proved targets: True (16/16) 16.7s
+16:00:24 proofcheck q3_1x16384.pkl: B=1 S=16384 ngen=16: argmax of F_O = proved targets: True (16/16) 109.1s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+16:00:26 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 2s
+16:00:41 fo wiki_4096 window 1/72: nll 7831.6002 (1.91248/token, ppl 6.7698) top1 0.5685 15.1s peak GPU 43.9 GiB
+16:00:57 fo wiki_4096 window 2/72: nll 9202.9577 (2.24736/token, ppl 9.4628) top1 0.5153 16.0s peak GPU 43.9 GiB
+16:01:14 fo wiki_4096 window 3/72: nll 7058.2035 (1.72362/token, ppl 5.6048) top1 0.6220 16.9s peak GPU 43.9 GiB
+16:01:31 fo wiki_4096 window 4/72: nll 6165.6105 (1.50564/token, ppl 4.5071) top1 0.6364 16.8s peak GPU 43.9 GiB
+16:01:47 fo wiki_4096 window 5/72: nll 8359.7942 (2.04146/token, ppl 7.7019) top1 0.5377 16.1s peak GPU 43.9 GiB
+16:02:04 fo wiki_4096 window 6/72: nll 8430.8931 (2.05883/token, ppl 7.8368) top1 0.5382 16.6s peak GPU 43.9 GiB
+16:02:20 fo wiki_4096 window 7/72: nll 8601.3927 (2.10046/token, ppl 8.1699) top1 0.5275 16.0s peak GPU 43.9 GiB
+16:02:34 fo wiki_4096 window 8/72: nll 8814.2605 (2.15244/token, ppl 8.6059) top1 0.5216 14.4s peak GPU 43.9 GiB
+16:02:50 fo wiki_4096 window 9/72: nll 9334.4564 (2.27948/token, ppl 9.7716) top1 0.4974 15.5s peak GPU 43.9 GiB
+16:03:05 fo wiki_4096 window 10/72: nll 7195.2513 (1.75708/token, ppl 5.7955) top1 0.6151 15.6s peak GPU 43.9 GiB
+16:03:21 fo wiki_4096 window 11/72: nll 8357.4221 (2.04088/token, ppl 7.6974) top1 0.5433 15.2s peak GPU 43.9 GiB
+16:03:37 fo wiki_4096 window 12/72: nll 8294.8602 (2.02561/token, ppl 7.5807) top1 0.5490 15.9s peak GPU 43.9 GiB
+16:03:52 fo wiki_4096 window 13/72: nll 8718.2175 (2.12899/token, ppl 8.4064) top1 0.5453 15.6s peak GPU 43.9 GiB
+16:04:07 fo wiki_4096 window 14/72: nll 9709.1492 (2.37098/token, ppl 10.7078) top1 0.5189 14.7s peak GPU 43.9 GiB
+16:04:23 fo wiki_4096 window 15/72: nll 8363.4779 (2.04236/token, ppl 7.7088) top1 0.5595 16.5s peak GPU 43.9 GiB
+16:04:40 fo wiki_4096 window 16/72: nll 6931.0923 (1.69257/token, ppl 5.4335) top1 0.6147 16.4s peak GPU 43.9 GiB
+16:04:56 fo wiki_4096 window 17/72: nll 7006.6970 (1.71104/token, ppl 5.5347) top1 0.6039 16.1s peak GPU 43.9 GiB
+16:05:13 fo wiki_4096 window 18/72: nll 7470.4793 (1.82429/token, ppl 6.1984) top1 0.5963 16.6s peak GPU 43.9 GiB
+16:05:29 fo wiki_4096 window 19/72: nll 5905.1593 (1.44204/token, ppl 4.2293) top1 0.6557 16.6s peak GPU 43.9 GiB
+16:05:46 fo wiki_4096 window 20/72: nll 5852.5554 (1.42920/token, ppl 4.1753) top1 0.6330 16.7s peak GPU 43.9 GiB
+16:06:03 fo wiki_4096 window 21/72: nll 7252.1281 (1.77097/token, ppl 5.8766) top1 0.5893 16.9s peak GPU 43.9 GiB
+16:06:20 fo wiki_4096 window 22/72: nll 10105.6032 (2.46779/token, ppl 11.7964) top1 0.4811 17.2s peak GPU 43.9 GiB
+16:06:36 fo wiki_4096 window 23/72: nll 9515.5980 (2.32371/token, ppl 10.2135) top1 0.5109 15.9s peak GPU 43.9 GiB
+16:06:53 fo wiki_4096 window 24/72: nll 9106.0020 (2.22369/token, ppl 9.2413) top1 0.5155 17.0s peak GPU 43.9 GiB
+16:07:10 fo wiki_4096 window 25/72: nll 8518.3004 (2.08017/token, ppl 8.0058) top1 0.5458 16.8s peak GPU 43.9 GiB
+16:07:25 fo wiki_4096 window 26/72: nll 8235.6062 (2.01114/token, ppl 7.4718) top1 0.5543 15.2s peak GPU 43.9 GiB
+16:07:40 fo wiki_4096 window 27/72: nll 6979.0382 (1.70428/token, ppl 5.4974) top1 0.6054 14.9s peak GPU 43.9 GiB
+16:07:55 fo wiki_4096 window 28/72: nll 6821.9472 (1.66592/token, ppl 5.2905) top1 0.6042 14.9s peak GPU 43.9 GiB
+16:08:10 fo wiki_4096 window 29/72: nll 5927.9896 (1.44762/token, ppl 4.2530) top1 0.6405 15.3s peak GPU 43.9 GiB
+16:08:26 fo wiki_4096 window 30/72: nll 7341.7398 (1.79285/token, ppl 6.0066) top1 0.6024 16.1s peak GPU 43.9 GiB
+16:08:42 fo wiki_4096 window 31/72: nll 8734.5285 (2.13297/token, ppl 8.4399) top1 0.5377 15.6s peak GPU 43.9 GiB
+16:08:58 fo wiki_4096 window 32/72: nll 9604.4192 (2.34540/token, ppl 10.4375) top1 0.4991 16.3s peak GPU 43.9 GiB
+16:09:15 fo wiki_4096 window 33/72: nll 7458.1186 (1.82127/token, ppl 6.1797) top1 0.6007 17.1s peak GPU 43.9 GiB
+16:09:31 fo wiki_4096 window 34/72: nll 8138.0323 (1.98731/token, ppl 7.2959) top1 0.5541 16.1s peak GPU 43.9 GiB
+16:09:48 fo wiki_4096 window 35/72: nll 7734.4634 (1.88876/token, ppl 6.6112) top1 0.5692 16.9s peak GPU 43.9 GiB
+16:10:05 fo wiki_4096 window 36/72: nll 7120.4573 (1.73882/token, ppl 5.6906) top1 0.6266 17.1s peak GPU 43.9 GiB
+16:10:22 fo wiki_4096 window 37/72: nll 9378.3928 (2.29021/token, ppl 9.8770) top1 0.5194 16.2s peak GPU 43.9 GiB
+16:10:38 fo wiki_4096 window 38/72: nll 8078.0802 (1.97267/token, ppl 7.1898) top1 0.5604 16.6s peak GPU 43.9 GiB
+16:10:55 fo wiki_4096 window 39/72: nll 8143.7205 (1.98870/token, ppl 7.3060) top1 0.5370 17.3s peak GPU 43.9 GiB
+16:11:12 fo wiki_4096 window 40/72: nll 8484.8339 (2.07200/token, ppl 7.9407) top1 0.5263 16.7s peak GPU 43.9 GiB
+16:11:28 fo wiki_4096 window 41/72: nll 8398.5804 (2.05094/token, ppl 7.7752) top1 0.5485 16.4s peak GPU 43.9 GiB
+16:11:45 fo wiki_4096 window 42/72: nll 6828.2773 (1.66747/token, ppl 5.2987) top1 0.6190 16.7s peak GPU 43.9 GiB
+16:12:01 fo wiki_4096 window 43/72: nll 7818.8468 (1.90936/token, ppl 6.7488) top1 0.5683 15.8s peak GPU 43.9 GiB
+16:12:16 fo wiki_4096 window 44/72: nll 7281.5861 (1.77817/token, ppl 5.9190) top1 0.5783 14.8s peak GPU 43.9 GiB
+16:12:30 fo wiki_4096 window 45/72: nll 8552.5089 (2.08852/token, ppl 8.0730) top1 0.5236 14.2s peak GPU 43.9 GiB
+16:12:44 fo wiki_4096 window 46/72: nll 10172.7111 (2.48418/token, ppl 11.9913) top1 0.4882 13.5s peak GPU 43.9 GiB
+16:12:59 fo wiki_4096 window 47/72: nll 10627.5489 (2.59525/token, ppl 13.3999) top1 0.4708 15.2s peak GPU 43.9 GiB
+16:13:15 fo wiki_4096 window 48/72: nll 10327.5341 (2.52199/token, ppl 12.4533) top1 0.4728 16.0s peak GPU 43.9 GiB
+16:13:31 fo wiki_4096 window 49/72: nll 9464.9926 (2.31135/token, ppl 10.0881) top1 0.5009 16.3s peak GPU 43.9 GiB
+16:13:47 fo wiki_4096 window 50/72: nll 8675.0596 (2.11845/token, ppl 8.3182) top1 0.5258 16.0s peak GPU 43.9 GiB
+16:14:01 fo wiki_4096 window 51/72: nll 7587.1765 (1.85279/token, ppl 6.3776) top1 0.5832 14.5s peak GPU 43.9 GiB
+16:14:18 fo wiki_4096 window 52/72: nll 8351.7096 (2.03949/token, ppl 7.6867) top1 0.5475 16.2s peak GPU 43.9 GiB
+16:14:36 fo wiki_4096 window 53/72: nll 8534.7304 (2.08418/token, ppl 8.0380) top1 0.5380 18.1s peak GPU 43.9 GiB
+16:14:54 fo wiki_4096 window 54/72: nll 8623.8669 (2.10595/token, ppl 8.2149) top1 0.5443 18.0s peak GPU 43.9 GiB
+16:15:12 fo wiki_4096 window 55/72: nll 7846.3234 (1.91607/token, ppl 6.7942) top1 0.5524 18.4s peak GPU 43.9 GiB
+16:15:30 fo wiki_4096 window 56/72: nll 7530.8467 (1.83903/token, ppl 6.2905) top1 0.5810 18.3s peak GPU 43.9 GiB
+16:15:49 fo wiki_4096 window 57/72: nll 7400.2202 (1.80714/token, ppl 6.0930) top1 0.5912 18.4s peak GPU 43.9 GiB
+16:16:07 fo wiki_4096 window 58/72: nll 9118.5042 (2.22674/token, ppl 9.2696) top1 0.5302 18.3s peak GPU 43.9 GiB
+16:16:26 fo wiki_4096 window 59/72: nll 8829.1837 (2.15609/token, ppl 8.6373) top1 0.5314 18.3s peak GPU 43.9 GiB
+16:16:44 fo wiki_4096 window 60/72: nll 8180.0914 (1.99758/token, ppl 7.3712) top1 0.5697 18.3s peak GPU 43.9 GiB
+16:17:03 fo wiki_4096 window 61/72: nll 8096.5775 (1.97719/token, ppl 7.2224) top1 0.5656 18.7s peak GPU 43.9 GiB
+16:17:21 fo wiki_4096 window 62/72: nll 7279.0178 (1.77754/token, ppl 5.9153) top1 0.5973 18.2s peak GPU 43.9 GiB
+16:17:39 fo wiki_4096 window 63/72: nll 8253.5763 (2.01553/token, ppl 7.5047) top1 0.5744 18.0s peak GPU 43.9 GiB
+16:17:57 fo wiki_4096 window 64/72: nll 7961.7202 (1.94425/token, ppl 6.9884) top1 0.5722 18.7s peak GPU 43.9 GiB
+16:18:16 fo wiki_4096 window 65/72: nll 7714.7265 (1.88394/token, ppl 6.5794) top1 0.5741 18.3s peak GPU 43.9 GiB
+16:18:34 fo wiki_4096 window 66/72: nll 8080.8318 (1.97334/token, ppl 7.1947) top1 0.5866 18.6s peak GPU 43.9 GiB
+16:18:53 fo wiki_4096 window 67/72: nll 7619.9971 (1.86081/token, ppl 6.4289) top1 0.5853 18.3s peak GPU 43.9 GiB
+16:19:11 fo wiki_4096 window 68/72: nll 8764.1764 (2.14021/token, ppl 8.5013) top1 0.5502 18.2s peak GPU 43.9 GiB
+16:19:29 fo wiki_4096 window 69/72: nll 6218.7573 (1.51862/token, ppl 4.5659) top1 0.6474 18.5s peak GPU 43.9 GiB
+16:19:48 fo wiki_4096 window 70/72: nll 8252.8300 (2.01534/token, ppl 7.5033) top1 0.5658 18.2s peak GPU 43.9 GiB
+16:20:04 fo wiki_4096 window 71/72: nll 9102.9481 (2.22294/token, ppl 9.2345) top1 0.5333 16.5s peak GPU 43.9 GiB
+16:20:20 fo wiki_4096 window 72/72: nll 8524.8881 (2.08178/token, ppl 8.0187) top1 0.5455 16.0s peak GPU 43.9 GiB
+16:20:20 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 7.304904037793746, "se_ppl": 0.21943626076618028, "seconds": 1193.5605149269104}
+16:20:22 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 1s
+16:22:12 fo wiki_16384 window 1/18: nll 28551.4606 (1.74275/token, ppl 5.7130) top1 0.5990 110.8s peak GPU 64.2 GiB
+16:24:03 fo wiki_16384 window 2/18: nll 32872.2325 (2.00648/token, ppl 7.4371) top1 0.5397 110.6s peak GPU 64.2 GiB
+16:25:51 fo wiki_16384 window 3/18: nll 32549.3532 (1.98678/token, ppl 7.2920) top1 0.5566 108.3s peak GPU 64.2 GiB
+16:27:42 fo wiki_16384 window 4/18: nll 33023.1475 (2.01570/token, ppl 7.5059) top1 0.5615 110.8s peak GPU 64.2 GiB
+16:29:33 fo wiki_16384 window 5/18: nll 25359.2555 (1.54790/token, ppl 4.7016) top1 0.6250 111.4s peak GPU 64.2 GiB
+16:31:23 fo wiki_16384 window 6/18: nll 34795.1478 (2.12386/token, ppl 8.3633) top1 0.5316 109.3s peak GPU 64.2 GiB
+16:33:12 fo wiki_16384 window 7/18: nll 29400.0508 (1.79455/token, ppl 6.0167) top1 0.5842 109.5s peak GPU 64.2 GiB

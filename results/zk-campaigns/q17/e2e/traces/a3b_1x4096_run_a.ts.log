@@ -1,0 +1,64 @@
+1795872256.094 load structure 2s
+1795872262.257     [build] Poseidon2: 6.2s, RSS 5.2 GiB
+1795872264.911     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 1.02s, levels (cached) 0.30s, upload 1.21s, kernel 0.11s
+1795872264.911     [build] node values: 2.7s, RSS 10.2 GiB
+1795872265.394     [build] algebra: 0.5s, RSS 12.0 GiB
+1795872270.565     [build] assemble: 5.2s, RSS 20.4 GiB
+1795872270.565   build from the per-shape skeleton 14s, 47 domains, 10.1G cells
+1795872271.476   statement map 0.9s
+1795872271.476 layer 1: build 15s, peak RSS 23 GiB
+1795872276.228     [build] Poseidon2: 4.5s, RSS 23.5 GiB
+1795872276.877     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.23s, levels (cached) 0.00s, upload 0.33s, kernel 0.08s
+1795872276.877     [build] node values: 0.6s, RSS 23.5 GiB
+1795872277.100     [build] algebra: 0.2s, RSS 23.6 GiB
+1795872278.354     [build] assemble: 1.3s, RSS 23.6 GiB
+1795872278.355   build from the per-shape skeleton 7s, 47 domains, 10.1G cells
+1795872278.356 layer 1: build (fixed columns resident) 7s, peak RSS 25 GiB
+1795872278.794 layer 1: public input and aux 0.0s
+1795872278.796 /home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+1795872278.796   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+1795872280.174 layer 1: setup (computed) 1.4s
+1795872293.697 layer 1: prove 14s, proof 7.30 MiB (46,151 messages)
+1795872306.659 layer 1: prove (warm) 13.0s
+1795872353.296 layer 2: record 43s: 12,622,440 algebra ops, public input 4 values, peak RSS 25 GiB
+1795872369.706 layer 2: build 16s, 205,318 permutations, 23 domains, 0.63G cells
+1795872372.625   [outprep] saved layer2.prep 2.9s
+1795872375.867     [build] node values on the GPU (per-shape inputs): shape arrays 1.67s, sources 0.33s, levels (saved) 0.22s, upload 0.19s, kernel 0.63s
+1795872379.303     [fill] Poseidon2 0.2s, node values 3.1s, algebra 0.3s, capture (once per shape) 2.7s, domains 0.4s
+1795872379.594   [outprep] captured the skeleton layer2.prep.skel 7.0s
+1795872379.927 layer 2: setup (computed) 0.1s
+1795872382.811 layer 2: prove 3s, proof 1.36 MiB (24,383 messages)
+1795872385.348 layer 2: prove (warm) 2.5s
+1795872395.695 layer 3 (zero knowledge, client 0): record + build 10s
+1795872395.930   [outprep] saved layer3.zk0.prep 0.2s
+1795872396.156     [build] node values on the GPU (per-shape inputs): shape arrays 0.10s, sources 0.03s, levels (saved) 0.01s, upload 0.01s, kernel 0.00s
+1795872396.660     [fill] Poseidon2 0.1s, node values 0.2s, algebra 0.0s, capture (once per shape) 0.4s, domains 0.0s
+1795872396.677   [outprep] captured the skeleton layer3.zk0.prep.skel 0.7s
+1795872397.093 layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 41, 'W': 86, 'H': 25}
+1795872399.657 layer 3 (zero knowledge, client 0): prove 2.6s, proof 819 KiB (133 messages)
+1795872401.934 layer 3 (zero knowledge, client 0): prove (warm) 2.3s, proof 819 KiB (133 messages)
+1795872403.131 final verify, client 0 (zero-knowledge layer 3 + its commitments) 1.00s: True
+1795872403.131   client 0's key: 103 KiB, digest ab796a86383ed31cd64b130c893dbf0e28e961112b7e880ef280f3a3690549c5
+1795872404.991 	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/a3b_1x4096 ZK_OUTPREP=/home/moonmath/zkbench/q17/e2e/outprep/a3b_1x4096 ZK_L1STORE=/home/moonmath/zkbench/q17/e2e/store/a3b_1x4096 python -m scripts.outer_cached /home/moonmath/zkbench/q16/chains/a3b_1x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_a3b_1x4096.pkl /home/moonmath/zkbench/q17/e2e/runs/a3b_1x4096_a 3 zk"
+1795872404.991 	User time (seconds): 223.55
+1795872404.991 	System time (seconds): 22.91
+1795872404.991 	Percent of CPU this job got: 153%
+1795872404.991 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:40.67
+1795872404.991 	Average shared text size (kbytes): 0
+1795872404.991 	Average unshared data size (kbytes): 0
+1795872404.991 	Average stack size (kbytes): 0
+1795872404.991 	Average total size (kbytes): 0
+1795872404.991 	Maximum resident set size (kbytes): 25862344
+1795872404.991 	Average resident set size (kbytes): 0
+1795872404.991 	Major (requiring I/O) page faults: 0
+1795872404.991 	Minor (reclaiming a frame) page faults: 2824218
+1795872404.991 	Voluntary context switches: 1801
+1795872404.991 	Involuntary context switches: 1517
+1795872404.992 	Swaps: 0
+1795872404.992 	File system inputs: 42384
+1795872404.992 	File system outputs: 14313904
+1795872404.992 	Socket messages sent: 0
+1795872404.992 	Socket messages received: 0
+1795872404.992 	Signals delivered: 0
+1795872404.992 	Page size (bytes): 4096
+1795872404.992 	Exit status: 0

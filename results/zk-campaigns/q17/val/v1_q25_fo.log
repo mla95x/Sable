@@ -1,0 +1,37 @@
+11:41:33 F_O loaded from /home/moonmath/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 65s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+11:41:36 wiki S=2048: 145 windows ({'tokens': 298938}), tokenized in 3s
+11:41:43 fo wiki_2048 window 1/2: nll 2567.6805 (1.25436/token, ppl 3.5056) top1 0.7206 7.2s peak GPU 43.8 GiB
+11:41:49 fo wiki_2048 window 2/2: nll 1426.0976 (0.69668/token, ppl 2.0071) top1 0.8241 6.3s peak GPU 43.8 GiB
+11:41:49 RESULT fo wiki_2048 {"windows": 2, "undefined": [], "tokens": 4094, "ppl": 2.65254571387055, "se_ppl": 0.7396435805316082, "seconds": 13.49979305267334}
+11:41:51 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 2s
+11:42:03 fo wiki_4096 window 1/2: nll 3790.1523 (0.92556/token, ppl 2.5233) top1 0.7746 12.4s peak GPU 43.9 GiB
+11:42:15 fo wiki_4096 window 2/2: nll 5656.5426 (1.38133/token, ppl 3.9802) top1 0.6781 12.0s peak GPU 43.9 GiB
+11:42:15 RESULT fo wiki_4096 {"windows": 2, "undefined": [], "tokens": 8190, "ppl": 3.169084060452851, "se_ppl": 0.7221914040095792, "seconds": 24.43554711341858}
+11:42:17 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 2s
+11:43:31 fo wiki_16384 window 1/1: nll 19027.6575 (1.16143/token, ppl 3.1945) top1 0.7084 73.7s peak GPU 63.8 GiB
+11:43:31 RESULT fo wiki_16384 {"windows": 1, "undefined": [], "tokens": 16383, "ppl": 3.194488354910223, "se_ppl": null, "seconds": 73.74425792694092}
+11:43:43 proofcheck q25_1x4096.pkl: B=1 S=4096 ngen=16: argmax of F_O = proved targets: True (16/16) 12.0s
+	Command being timed: "python -m q17scripts.ppl_long fo /home/moonmath/zkbench/q17/val/p1/q25/fo wiki:2048:2 wiki:4096:2 wiki:16384:1 check:/home/moonmath/zkbench/q16/chains/q25_1x4096.pkl"
+	User time (seconds): 137.75
+	System time (seconds): 28.37
+	Percent of CPU this job got: 83%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:20.02
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 35240612
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9
+	Minor (reclaiming a frame) page faults: 9104396
+	Voluntary context switches: 19653
+	Involuntary context switches: 741
+	Swaps: 0
+	File system inputs: 38737592
+	File system outputs: 736
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

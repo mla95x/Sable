@@ -22,7 +22,7 @@ import os
 import time
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from . import kern
 from .kern import ptr, i64, h2d
 from .fe import fe
@@ -37,6 +37,8 @@ NTHREADS = 256
 SC_MINB = int(os.environ.get("ZK_SC_MINB", "1"))
 NOVIEW = 62
 LOOP_MONOS = int(os.environ.get("ZK_LOOP_MONOS", "48"))
+# programs with more monomials run in an interpreted round kernel (_gen_interp)
+INTERP_MONOS = int(os.environ.get("ZK_INTERP_MONOS", "600"))
 
 
 class Tab:
@@ -316,6 +318,107 @@ def _gen_grouped(L, ld, prog, kinds, vary, npts, use_w):
     L.append("  }")
     L.append(f"  block_reduce_store<{npts}>(acc, out, (B3S*)trst, trmsg, trr);")
     L.append("}")
+    return "\n".join(L)
+
+
+def _gen_interp(L, ld, prog, kinds, vary, npts, use_w):
+    """Very long programs (per-row domains of hash permutations: thousands of monomials, which take
+    NVRTC from minutes to hours as straight-line code).  Each table is loaded (and folded) once into
+    local arrays; the polys (monomial lists) and expr (a stack program) are data, read by one small
+    interpreter loop, so the code grows only with the number of tables."""
+    used = sorted(set(k for p in prog.polys for m in p.t for k in m))
+    slot = {k: i for i, k in enumerate(used)}
+    nu = max(1, len(used))
+    # polys: per poly its monomial count, then per monomial: coef, degree, table slots
+    pc = []
+    for p in prog.polys:
+        pc.append(len(p.t))
+        for mono, c in p.t.items():
+            pc += [int(c) % P, len(mono)] + [slot[k] for k in mono]
+    # expr: (op, arg) pairs; op 0 poly, 1 ext coef, 2 base constant, 3 base coef, 4 +, 5 -, 6 *
+    ops, depth = [], [0, 0]
+
+    def emit(e):
+        if e[0] in ("p", "c", "k", "kc"):
+            ops.extend([{"p": 0, "c": 1, "k": 2, "kc": 3}[e[0]], int(e[1]) % P if e[0] == "k" else int(e[1])])
+            depth[0] += 1
+            depth[1] = max(depth[1], depth[0])
+            return
+        emit(e[1])
+        emit(e[2])
+        ops.extend([{"+": 4, "-": 5, "*": 6}[e[0]], 0])
+        depth[0] -= 1
+    emit(prog.expr)
+
+    def arr(nm, v):
+        return f"__device__ const uint32_t {nm}[{max(1, len(v))}] = {{{', '.join(map(str, v or [0]))}}};"
+    # tables with the same load code (kind and fold state) load in one loop over their argument slots
+    import re
+    nt = len(kinds)
+    cats = {}
+    for k in range(nt):
+        pat = re.compile(r"\b(Tn|On|vb|vs|sa|sb|sc|mk|T|O|e|a|b|i)" + str(k) + r"\b")
+        key = ("\n".join(pat.sub(r"\1_", t) for t in ld[k]), kinds[k] == FULL, vary[k])
+        cats.setdefault(key, []).append(k)
+    decl = L[1:2] + L[2 + 6 * nt:]         # the table arguments are read in the loops
+    L = L[:1] + [arr("IP_POLY", pc), arr("IP_OPS", ops)]
+    for c, ks in enumerate(cats.values()):
+        L += [arr(f"IP_T{c}", ks), arr(f"IP_S{c}", [slot.get(k, nu) for k in ks])]
+    L += decl
+    if use_w:
+        L.append("    EF w = mul(ef_load(EL, x & lomask, ELn), ef_load(EH, x >> lo_bits, EHn));")
+    L.append(f"    EF VA[{nu + 1}], VD[{nu + 1}], PV[{max(1, len(prog.polys))}], ST[{max(1, depth[1])}];")
+    for c, ((body, full, vy), ks) in enumerate(cats.items()):
+        L += ["    #pragma unroll 1",
+              f"    for (int j_ = 0; j_ < {len(ks)}; j_++) {{",
+              f"    const int k_ = IP_T{c}[j_], s_ = IP_S{c}[j_];",
+              "    const uint32_t* __restrict__ T_ = (const uint32_t*)A.v[6 * k_];",
+              "    int64_t Tn_ = (int64_t)A.v[6 * k_ + 1];"]
+        if full:
+            L += ["    uint32_t* __restrict__ O_ = (uint32_t*)A.v[6 * k_ + 2];",
+                  "    int64_t On_ = (int64_t)A.v[6 * k_ + 3];",
+                  "    int vb_ = (int)A.v[6 * k_ + 4];",
+                  "    int64_t vs_ = (int64_t)A.v[6 * k_ + 5];"]
+        else:
+            L += ["    int sa_ = (int)A.v[6 * k_ + 2], sb_ = (int)A.v[6 * k_ + 3], sc_ = (int)A.v[6 * k_ + 4];",
+                  "    int64_t mk_ = (int64_t)A.v[6 * k_ + 5];"]
+        L += [body,
+              "    VA[s_] = tox(a_);",
+              "    VD[s_] = " + ("tox(subx(b_, a_));" if vy else "ef_zero();"),
+              "    }"]
+    L += ["    #pragma unroll 1",
+          f"    for (int pi = 0; pi < {npts}; pi++) {{",
+          f"      EF V[{nu}];",
+          f"      for (int s = 0; s < {nu}; s++) V[s] = add(VA[s], xpv(VD[s], pi));",
+          "      int q = 0;",
+          f"      for (int i = 0; i < {len(prog.polys)}; i++) {{",
+          "        EF pa = ef_zero();",
+          "        int nm = IP_POLY[q++];",
+          "        for (int m = 0; m < nm; m++) {",
+          "          EF t = ef_base(IP_POLY[q++]);",
+          "          int dg = IP_POLY[q++];",
+          "          for (int g = 0; g < dg; g++) t = mul(t, V[IP_POLY[q++]]);",
+          "          pa = add(pa, t);",
+          "        }",
+          "        PV[i] = pa;",
+          "      }",
+          "      int sp = 0;",
+          f"      for (int o = 0; o < {len(ops)}; o += 2) {{",
+          "        uint32_t op = IP_OPS[o], g = IP_OPS[o + 1];",
+          "        if (op == 0) ST[sp++] = PV[g];",
+          "        else if (op == 1) ST[sp++] = ef_c(coef + g * EXT_D);",   # (not cf: see _cf_mode)
+          "        else if (op == 2) ST[sp++] = ef_base(g);",
+          "        else if (op == 3) ST[sp++] = ef_base(coef[g * EXT_D]);",
+          "        else {",
+          "          EF b_ = ST[--sp], a_ = ST[sp - 1];",
+          "          ST[sp - 1] = op == 4 ? add(a_, b_) : op == 5 ? sub(a_, b_) : mul(a_, b_);",
+          "        }",
+          "      }",
+          f"      acc[pi] = add(acc[pi], {'mul(w, ST[0])' if use_w else 'ST[0]'});",
+          "    }",
+          "  }",
+          f"  block_reduce_store<{npts}>(acc, out, (B3S*)trst, trmsg, trr);",
+          "}"]
     return "\n".join(L)
 
 
@@ -609,6 +712,8 @@ def _gen_kernel(name, terms, kinds, state, npts, use_w, prog=None, flat=False):
             L.append(f"    auto v{k}_{p} = addx(v{k}_{p - 1}, d{k});")
     if use_w:
         L.append("    EF w = mul(ef_load(EL, x & lomask, ELn), ef_load(EH, x >> lo_bits, EHn));")
+    if prog is not None and sum(len(p.t) for p in prog.polys) > INTERP_MONOS:
+        return _gen_interp(L[:hdr], ld, prog, kinds, vary, npts, use_w)
     if prog is not None and sum(len(p.t) for p in prog.polys) > LOOP_MONOS and not os.environ.get("ZK_SCOLD"):
         return _gen_grouped(L[:hdr], ld, prog, kinds, vary, npts, use_w)
     if prog is not None and sum(len(p.t) for p in prog.polys) > LOOP_MONOS:
@@ -723,13 +828,68 @@ def _cf_mode(src):
     return re.sub(r"\bcf\[([^\]]+)\]", lambda g: f"ef_c({base} + ({g.group(1)}) * EXT_D)", src)
 
 
-def _get_kernel(D, terms_struct, kinds, state, npts, use_w, prog=None, small=False, flat=False):
+_SCACHE = {}
+
+
+def _kernel_src(D, terms_struct, kinds, state, npts, use_w, prog=None, small=False, flat=False):
+    """(key, source, fast) of a round kernel."""
     key = (D, terms_struct if prog is None else prog.key(), tuple(kinds), tuple(state), npts, use_w, small, flat)
-    if key not in _KCACHE:
+    if key not in _SCACHE:
         terms = [(None, list(r)) for r in terms_struct] if prog is None else None
         src = _cf_mode(_gen_kernel("sc_round", terms, kinds, state, npts, use_w, prog, flat))
-        mod = kern.compile_module(_HDR + src, D, fast=small and len(src) > LONG_SRC)
-        _KCACHE[key] = mod.get_function("sc_round")
+        _SCACHE[key] = (_HDR + src, small and len(src) > LONG_SRC)
+    return key, _SCACHE[key]
+
+
+PREFETCH = os.environ.get("ZK_PREFETCH", "1") != "0"
+
+
+def _prefetch_rounds(D, n, K, tables, cur, fidx, nonfull, fst, terms_struct, kinds, npts, use_w, prog, nlk, tail_ok):
+    """Every round kernel of this sumcheck (the states of _prove's round loop, from the table structure alone),
+    handed to kern.prefetch so that the ones not built yet compile in parallel.  A mismatch with the loop only
+    builds an unused kernel: the loop still gets its kernels through _get_kernel."""
+    state = [None] * len(tables)
+    dim = {k: cur[k].dim() for k in nonfull}
+    small = (K << max(n - 1, 0)) <= SMALL_PAIRS
+    seen, items = set(), []
+    for j in range(n):
+        m = n - j - 1
+        ph = min(j, 3)
+        if fidx and j <= 3:
+            for i, k in enumerate(fidx):
+                state[k] = fst[ph][i]
+        nfs = []
+        for k in nonfull:
+            t = tables[k]
+            ty = "b" if dim[k] == 1 else "e"
+            if t.kind == ROW:
+                st_ = ("vary", ty) if j >= t.c else ("const", ty)
+            else:
+                st_ = ("vary", ty) if j < t.c else ("const", ty)
+            state[k] = st_
+            nfs.append(st_)
+        if tail_ok and (K << m) <= TAIL_PAIRS:
+            break
+        flat = nlk > 1 and (K << m) <= FLAT_PAIRS
+        fk = (ph, tuple(nfs), flat)
+        if fk not in seen:
+            seen.add(fk)
+            key, (src, fast) = _kernel_src(D, terms_struct, kinds, state, npts, use_w, prog, small, flat)
+            if key not in _KCACHE:
+                items.append((src, D, fast))
+        for k in nonfull:
+            t = tables[k]
+            if (t.kind == COL and j < t.c) or (t.kind == ROW and j >= t.c):
+                dim[k] = 2
+    if len(items) >= 2:
+        kern.prefetch(items)
+
+
+def _get_kernel(D, terms_struct, kinds, state, npts, use_w, prog=None, small=False, flat=False):
+    key, (src, fast) = _kernel_src(D, terms_struct, kinds, state, npts, use_w, prog, small, flat)
+    if key not in _KCACHE:
+        _KCACHE[key] = kern.compile_module(src, D, fast=fast).get_function("sc_round")
+        _SCACHE.pop(key, None)
     return _KCACHE[key]
 
 
@@ -1177,6 +1337,9 @@ def _prove(tr, D, n, tables, terms, claim, eq_r=None, K=1, bw=None, label=b"sc",
     fcache = {}
     base = 6 * nt
     tail_ok = gtr and not TRACK and on_round is None and TAIL_PAIRS > 0 and nt > 0
+    if PREFETCH:
+        _prefetch_rounds(D, n, K, tables, cur, fidx, nonfull, fst if fidx else None, terms_struct, kinds, npts,
+                         use_w, prog, nlk, tail_ok)
     tail_fb = None
     for j in range(n):
         m = n - j - 1
@@ -1435,17 +1598,21 @@ def verify(tr, E, n, d, claim, eq_r=None, K=1, label=b"sc", on_round=None):
         return vcore.sc_verify(tr, E.D, n, d, claim, eq_r, K, label)
     F = fe(E.D)
     tr.absorb(label + b"|" + n.to_bytes(2, "little") + d.to_bytes(2, "little") + K.to_bytes(4, "little"))
-    claim_p = np.asarray(claim, dtype=np.int64) % P
+    # the claim itself (an int64 array: its provenance is kept) or np.array of a traced value (registered); asarray % P
+    # was a plain copy, which a zero-round sumcheck returned as its reduced claim (2026-11-21 audit, S1)
+    claim_p = fred(claim if isinstance(claim, np.ndarray) and claim.dtype == np.int64 else np.array(claim, dtype=np.int64))
     npts = max(d, 1)
-    rho = np.zeros((E.D, n), dtype=np.int64)
+    rs = []
     for j in range(n):
         msg = tr.send(None)
         assert msg.shape == (npts, E.D)
         rj_ch = tr.challenge(D=E.D)
-        rho[:, j] = rj_ch
+        rs.append(rj_ch)
         claim_p = _next_claim(F, claim_p, msg, None if eq_r is None else eq_r[:, j], rj_ch, d)
         if on_round is not None:
             on_round(j, rj_ch)
+    # stacked, not written into a zero array: a recorded verifier keeps the challenges' provenance
+    rho = np.stack(rs, axis=1) if rs else np.zeros((E.D, 0), dtype=np.int64)
     return rho, claim_p
 
 

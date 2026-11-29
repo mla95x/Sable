@@ -1,0 +1,297 @@
+loaded 57s
+C_W 4.5s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+wiki:0:3:verify: decode 1266s
+[run] commit done alloc=7.9 GiB
+[run] prove fin
+[run] prove layer 63 alloc=9.2 GiB
+[run] prove layer 62 alloc=22.1 GiB
+[run] prove layer 61 alloc=22.1 GiB
+[run] prove layer 60 alloc=21.6 GiB
+[run] prove layer 59 alloc=21.6 GiB
+[run] prove layer 58 alloc=21.6 GiB
+[run] prove layer 57 alloc=21.6 GiB
+[run] prove layer 56 alloc=21.6 GiB
+[run] prove layer 55 alloc=21.7 GiB
+[run] prove layer 54 alloc=21.7 GiB
+[run] prove layer 53 alloc=21.7 GiB
+[run] prove layer 52 alloc=21.7 GiB
+[run] prove layer 51 alloc=21.7 GiB
+[run] prove layer 50 alloc=21.7 GiB
+[run] prove layer 49 alloc=21.7 GiB
+[run] prove layer 48 alloc=21.7 GiB
+[run] prove layer 47 alloc=21.7 GiB
+[run] prove layer 46 alloc=21.7 GiB
+[run] prove layer 45 alloc=21.7 GiB
+[run] prove layer 44 alloc=21.7 GiB
+[run] prove layer 43 alloc=21.7 GiB
+[run] prove layer 42 alloc=21.7 GiB
+[run] prove layer 41 alloc=21.7 GiB
+[run] prove layer 40 alloc=21.7 GiB
+[run] prove layer 39 alloc=21.7 GiB
+[run] prove layer 38 alloc=21.7 GiB
+[run] prove layer 37 alloc=21.7 GiB
+[run] prove layer 36 alloc=21.7 GiB
+[run] prove layer 35 alloc=21.7 GiB
+[run] prove layer 34 alloc=21.7 GiB
+[run] prove layer 33 alloc=21.7 GiB
+[run] prove layer 32 alloc=21.7 GiB
+[run] prove layer 31 alloc=21.7 GiB
+[run] prove layer 30 alloc=21.8 GiB
+[run] prove layer 29 alloc=21.8 GiB
+[run] prove layer 28 alloc=21.8 GiB
+[run] prove layer 27 alloc=21.8 GiB
+[run] prove layer 26 alloc=21.8 GiB
+[run] prove layer 25 alloc=21.8 GiB
+[run] prove layer 24 alloc=21.8 GiB
+[run] prove layer 23 alloc=21.8 GiB
+[run] prove layer 22 alloc=21.8 GiB
+[run] prove layer 21 alloc=21.8 GiB
+[run] prove layer 20 alloc=21.8 GiB
+[run] prove layer 19 alloc=21.8 GiB
+[run] prove layer 18 alloc=21.8 GiB
+[run] prove layer 17 alloc=21.8 GiB
+[run] prove layer 16 alloc=21.8 GiB
+[run] prove layer 15 alloc=21.8 GiB
+[run] prove layer 14 alloc=21.8 GiB
+[run] prove layer 13 alloc=21.8 GiB
+[run] prove layer 12 alloc=21.8 GiB
+[run] prove layer 11 alloc=21.8 GiB
+[run] prove layer 10 alloc=21.8 GiB
+[run] prove layer 9 alloc=21.8 GiB
+[run] prove layer 8 alloc=21.8 GiB
+[run] prove layer 7 alloc=21.8 GiB
+[run] prove layer 6 alloc=21.8 GiB
+[run] prove layer 5 alloc=21.8 GiB
+[run] prove layer 4 alloc=21.8 GiB
+[run] prove layer 3 alloc=21.8 GiB
+[run] prove layer 2 alloc=21.8 GiB
+[run] prove layer 1 alloc=21.8 GiB
+[run] prove layer 0 alloc=21.8 GiB
+{"B": 4, "S": 4096, "kind": "wiki", "theta": 0, "warmup": true, "prove": 533.76, "mib": 334.31, "gpu_gib": 68.6, "host_gib": 140.85, "lookups": 555936482112, "chunks": 534, "times": {"setup.W": 0.09, "wit": 56.22, "cnt.mo": 2.56, "cnt.mlp": 13.27, "cnt.mi": 0.79, "cnt.ao": 5.62, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 8.11, "cnt.in": 4.24, "count": 34.59, "commit": 5.67, "grind": 0.34, "fin": 0.41, "mo": 20.04, "mlp": 40.29, "mi": 15.35, "ao": 37.01, "a.tdom": 48.83, "a.rowmax": 2.66, "a.accred": 5.22, "a.nd": 19.52, "a.open": 25.52, "att": 148.52, "in": 64.75, "open.W": 6.37, "seg": 33.57, "embed": 0.77, "table": 5.18, "pcs": 47.47}}
+{"B": 4, "S": 4096, "kind": "wiki", "theta": 0, "verify_gpu": 118.3}
+[run] commit done alloc=6.7 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.0 GiB
+[run] prove layer 62 alloc=20.9 GiB
+[run] prove layer 61 alloc=21.1 GiB
+[run] prove layer 60 alloc=20.9 GiB
+[run] prove layer 59 alloc=20.9 GiB
+[run] prove layer 58 alloc=20.9 GiB
+[run] prove layer 57 alloc=20.9 GiB
+[run] prove layer 56 alloc=20.9 GiB
+[run] prove layer 55 alloc=20.9 GiB
+[run] prove layer 54 alloc=20.9 GiB
+[run] prove layer 53 alloc=20.9 GiB
+[run] prove layer 52 alloc=20.9 GiB
+[run] prove layer 51 alloc=20.9 GiB
+[run] prove layer 50 alloc=20.9 GiB
+[run] prove layer 49 alloc=20.9 GiB
+[run] prove layer 48 alloc=20.9 GiB
+[run] prove layer 47 alloc=20.9 GiB
+[run] prove layer 46 alloc=20.9 GiB
+[run] prove layer 45 alloc=20.9 GiB
+[run] prove layer 44 alloc=20.9 GiB
+[run] prove layer 43 alloc=20.9 GiB
+[run] prove layer 42 alloc=20.9 GiB
+[run] prove layer 41 alloc=20.9 GiB
+[run] prove layer 40 alloc=20.9 GiB
+[run] prove layer 39 alloc=20.9 GiB
+[run] prove layer 38 alloc=20.9 GiB
+[run] prove layer 37 alloc=20.9 GiB
+[run] prove layer 36 alloc=20.9 GiB
+[run] prove layer 35 alloc=20.9 GiB
+[run] prove layer 34 alloc=20.9 GiB
+[run] prove layer 33 alloc=20.9 GiB
+[run] prove layer 32 alloc=21.0 GiB
+[run] prove layer 31 alloc=21.0 GiB
+[run] prove layer 30 alloc=21.0 GiB
+[run] prove layer 29 alloc=21.0 GiB
+[run] prove layer 28 alloc=21.0 GiB
+[run] prove layer 27 alloc=21.0 GiB
+[run] prove layer 26 alloc=21.0 GiB
+[run] prove layer 25 alloc=21.0 GiB
+[run] prove layer 24 alloc=21.0 GiB
+[run] prove layer 23 alloc=21.0 GiB
+[run] prove layer 22 alloc=21.0 GiB
+[run] prove layer 21 alloc=21.0 GiB
+[run] prove layer 20 alloc=21.0 GiB
+[run] prove layer 19 alloc=21.0 GiB
+[run] prove layer 18 alloc=21.0 GiB
+[run] prove layer 17 alloc=21.0 GiB
+[run] prove layer 16 alloc=21.0 GiB
+[run] prove layer 15 alloc=21.0 GiB
+[run] prove layer 14 alloc=21.0 GiB
+[run] prove layer 13 alloc=21.0 GiB
+[run] prove layer 12 alloc=21.0 GiB
+[run] prove layer 11 alloc=21.0 GiB
+[run] prove layer 10 alloc=21.0 GiB
+[run] prove layer 9 alloc=21.0 GiB
+[run] prove layer 8 alloc=21.0 GiB
+[run] prove layer 7 alloc=21.0 GiB
+[run] prove layer 6 alloc=21.0 GiB
+[run] prove layer 5 alloc=21.0 GiB
+[run] prove layer 4 alloc=21.1 GiB
+[run] prove layer 3 alloc=21.1 GiB
+[run] prove layer 2 alloc=21.1 GiB
+[run] prove layer 1 alloc=21.1 GiB
+[run] prove layer 0 alloc=20.6 GiB
+{"B": 4, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 379.94, "mib": 334.31, "gpu_gib": 67.58, "host_gib": 141.8, "lookups": 555936482112, "chunks": 534, "times": {"setup.W": 4.2, "wit": 76.86, "cnt.mo": 2.21, "cnt.mlp": 11.21, "cnt.mi": 0.71, "cnt.ao": 4.86, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 4.98, "cnt.in": 1.88, "count": 25.86, "commit": 6.46, "grind": 0.33, "fin": 0.16, "mo": 17.85, "mlp": 37.57, "mi": 10.16, "ao": 25.37, "a.tdom": 23.7, "a.rowmax": 1.28, "a.accred": 2.42, "a.nd": 17.4, "a.open": 11.79, "att": 79.74, "in": 43.36, "open.W": 3.79, "seg": 5.49, "embed": 0.67, "table": 5.19, "pcs": 40.67}}
+[run] commit done alloc=6.7 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.0 GiB
+[run] prove layer 62 alloc=20.9 GiB
+[run] prove layer 61 alloc=21.1 GiB
+[run] prove layer 60 alloc=20.9 GiB
+[run] prove layer 59 alloc=20.9 GiB
+[run] prove layer 58 alloc=20.9 GiB
+[run] prove layer 57 alloc=20.9 GiB
+[run] prove layer 56 alloc=20.9 GiB
+[run] prove layer 55 alloc=20.9 GiB
+[run] prove layer 54 alloc=20.9 GiB
+[run] prove layer 53 alloc=20.9 GiB
+[run] prove layer 52 alloc=20.9 GiB
+[run] prove layer 51 alloc=20.9 GiB
+[run] prove layer 50 alloc=20.9 GiB
+[run] prove layer 49 alloc=20.9 GiB
+[run] prove layer 48 alloc=20.9 GiB
+[run] prove layer 47 alloc=20.9 GiB
+[run] prove layer 46 alloc=20.9 GiB
+[run] prove layer 45 alloc=20.9 GiB
+[run] prove layer 44 alloc=20.9 GiB
+[run] prove layer 43 alloc=20.9 GiB
+[run] prove layer 42 alloc=20.9 GiB
+[run] prove layer 41 alloc=20.9 GiB
+[run] prove layer 40 alloc=20.9 GiB
+[run] prove layer 39 alloc=20.9 GiB
+[run] prove layer 38 alloc=20.9 GiB
+[run] prove layer 37 alloc=20.9 GiB
+[run] prove layer 36 alloc=20.9 GiB
+[run] prove layer 35 alloc=20.9 GiB
+[run] prove layer 34 alloc=20.9 GiB
+[run] prove layer 33 alloc=20.9 GiB
+[run] prove layer 32 alloc=21.0 GiB
+[run] prove layer 31 alloc=21.0 GiB
+[run] prove layer 30 alloc=21.0 GiB
+[run] prove layer 29 alloc=21.0 GiB
+[run] prove layer 28 alloc=21.0 GiB
+[run] prove layer 27 alloc=21.0 GiB
+[run] prove layer 26 alloc=21.0 GiB
+[run] prove layer 25 alloc=21.0 GiB
+[run] prove layer 24 alloc=21.0 GiB
+[run] prove layer 23 alloc=21.0 GiB
+[run] prove layer 22 alloc=21.0 GiB
+[run] prove layer 21 alloc=21.0 GiB
+[run] prove layer 20 alloc=21.0 GiB
+[run] prove layer 19 alloc=21.0 GiB
+[run] prove layer 18 alloc=21.0 GiB
+[run] prove layer 17 alloc=21.0 GiB
+[run] prove layer 16 alloc=21.0 GiB
+[run] prove layer 15 alloc=21.0 GiB
+[run] prove layer 14 alloc=21.0 GiB
+[run] prove layer 13 alloc=21.0 GiB
+[run] prove layer 12 alloc=21.0 GiB
+[run] prove layer 11 alloc=21.0 GiB
+[run] prove layer 10 alloc=21.0 GiB
+[run] prove layer 9 alloc=21.0 GiB
+[run] prove layer 8 alloc=21.0 GiB
+[run] prove layer 7 alloc=21.0 GiB
+[run] prove layer 6 alloc=21.0 GiB
+[run] prove layer 5 alloc=21.0 GiB
+[run] prove layer 4 alloc=21.1 GiB
+[run] prove layer 3 alloc=21.1 GiB
+[run] prove layer 2 alloc=21.1 GiB
+[run] prove layer 1 alloc=21.1 GiB
+[run] prove layer 0 alloc=20.6 GiB
+{"B": 4, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 380.35, "mib": 334.31, "gpu_gib": 67.58, "host_gib": 141.35, "lookups": 555936482112, "chunks": 534, "times": {"setup.W": 4.15, "wit": 76.79, "cnt.mo": 2.21, "cnt.mlp": 11.04, "cnt.mi": 0.67, "cnt.ao": 4.78, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 5.06, "cnt.in": 1.84, "count": 25.61, "commit": 6.44, "grind": 0.33, "fin": 0.16, "mo": 17.65, "mlp": 38.11, "mi": 10.04, "ao": 25.58, "a.tdom": 23.79, "a.rowmax": 1.27, "a.accred": 2.41, "a.nd": 17.18, "a.open": 11.9, "att": 80.32, "in": 43.07, "open.W": 3.81, "seg": 5.43, "embed": 0.72, "table": 5.16, "pcs": 40.68}}
+[run] commit done alloc=6.7 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.0 GiB
+[run] prove layer 62 alloc=20.9 GiB
+[run] prove layer 61 alloc=21.1 GiB
+[run] prove layer 60 alloc=20.9 GiB
+[run] prove layer 59 alloc=20.9 GiB
+[run] prove layer 58 alloc=20.9 GiB
+[run] prove layer 57 alloc=20.9 GiB
+[run] prove layer 56 alloc=20.9 GiB
+[run] prove layer 55 alloc=20.9 GiB
+[run] prove layer 54 alloc=20.9 GiB
+[run] prove layer 53 alloc=20.9 GiB
+[run] prove layer 52 alloc=20.9 GiB
+[run] prove layer 51 alloc=20.9 GiB
+[run] prove layer 50 alloc=20.9 GiB
+[run] prove layer 49 alloc=20.9 GiB
+[run] prove layer 48 alloc=20.9 GiB
+[run] prove layer 47 alloc=20.9 GiB
+[run] prove layer 46 alloc=20.9 GiB
+[run] prove layer 45 alloc=20.9 GiB
+[run] prove layer 44 alloc=20.9 GiB
+[run] prove layer 43 alloc=20.9 GiB
+[run] prove layer 42 alloc=20.9 GiB
+[run] prove layer 41 alloc=20.9 GiB
+[run] prove layer 40 alloc=20.9 GiB
+[run] prove layer 39 alloc=20.9 GiB
+[run] prove layer 38 alloc=20.9 GiB
+[run] prove layer 37 alloc=20.9 GiB
+[run] prove layer 36 alloc=20.9 GiB
+[run] prove layer 35 alloc=20.9 GiB
+[run] prove layer 34 alloc=20.9 GiB
+[run] prove layer 33 alloc=20.9 GiB
+[run] prove layer 32 alloc=21.0 GiB
+[run] prove layer 31 alloc=21.0 GiB
+[run] prove layer 30 alloc=21.0 GiB
+[run] prove layer 29 alloc=21.0 GiB
+[run] prove layer 28 alloc=21.0 GiB
+[run] prove layer 27 alloc=21.0 GiB
+[run] prove layer 26 alloc=21.0 GiB
+[run] prove layer 25 alloc=21.0 GiB
+[run] prove layer 24 alloc=21.0 GiB
+[run] prove layer 23 alloc=21.0 GiB
+[run] prove layer 22 alloc=21.0 GiB
+[run] prove layer 21 alloc=21.0 GiB
+[run] prove layer 20 alloc=21.0 GiB
+[run] prove layer 19 alloc=21.0 GiB
+[run] prove layer 18 alloc=21.0 GiB
+[run] prove layer 17 alloc=21.0 GiB
+[run] prove layer 16 alloc=21.0 GiB
+[run] prove layer 15 alloc=21.0 GiB
+[run] prove layer 14 alloc=21.0 GiB
+[run] prove layer 13 alloc=21.0 GiB
+[run] prove layer 12 alloc=21.0 GiB
+[run] prove layer 11 alloc=21.0 GiB
+[run] prove layer 10 alloc=21.0 GiB
+[run] prove layer 9 alloc=21.0 GiB
+[run] prove layer 8 alloc=21.0 GiB
+[run] prove layer 7 alloc=21.0 GiB
+[run] prove layer 6 alloc=21.0 GiB
+[run] prove layer 5 alloc=21.0 GiB
+[run] prove layer 4 alloc=21.1 GiB
+[run] prove layer 3 alloc=21.1 GiB
+[run] prove layer 2 alloc=21.1 GiB
+[run] prove layer 1 alloc=21.1 GiB
+[run] prove layer 0 alloc=20.6 GiB
+{"B": 4, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 382.6, "mib": 334.31, "gpu_gib": 67.58, "host_gib": 141.38, "lookups": 555936482112, "chunks": 534, "times": {"setup.W": 4.15, "wit": 76.81, "cnt.mo": 2.2, "cnt.mlp": 11.21, "cnt.mi": 0.7, "cnt.ao": 4.79, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 5.05, "cnt.in": 1.85, "count": 25.82, "commit": 6.48, "grind": 0.33, "fin": 0.16, "mo": 18.19, "mlp": 37.72, "mi": 10.04, "ao": 25.55, "a.tdom": 25.18, "a.rowmax": 1.34, "a.accred": 2.54, "a.nd": 16.38, "a.open": 12.49, "att": 82.03, "in": 43.01, "open.W": 3.72, "seg": 5.54, "embed": 0.74, "table": 5.14, "pcs": 40.8}}
+done
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_p2.jsonl BENCH_SAVE=/home/moonmath/zkbench/q16/chains/q3_4x4096 python -m scripts.bench_e2e 4 4096 wiki:0:3:verify"
+	User time (seconds): 2786.62
+	System time (seconds): 449.66
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 52:39.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 148249656
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 46809827
+	Voluntary context switches: 53775
+	Involuntary context switches: 25067
+	Swaps: 0
+	File system inputs: 15256232
+	File system outputs: 765264
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

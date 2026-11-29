@@ -1,0 +1,59 @@
+1795879469.815 load structure 3s
+1795879478.793     [build] Poseidon2: 9.0s, RSS 8.9 GiB
+1795879488.677     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 2.72s, levels (cached) 0.93s, upload 5.77s, kernel 0.43s
+1795879488.679     [build] node values: 9.9s, RSS 27.3 GiB
+1795879490.353     [build] algebra: 1.7s, RSS 34.9 GiB
+1795879501.847     [build] assemble: 11.5s, RSS 53.7 GiB
+1795879501.847   build from the per-shape skeleton 32s, 98 domains, 22.3G cells
+1795879501.864   statement map 0.0s
+1795879501.864 layer 1: build 32s, peak RSS 56 GiB
+1795879508.867     [build] Poseidon2: 6.7s, RSS 53.7 GiB
+1795879511.609     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.60s, levels (cached) 0.00s, upload 1.71s, kernel 0.40s
+1795879511.612     [build] node values: 2.7s, RSS 56.0 GiB
+1795879512.356     [build] algebra: 0.7s, RSS 56.0 GiB
+1795879515.349     [build] assemble: 3.0s, RSS 56.0 GiB
+1795879515.349   build from the per-shape skeleton 13s, 98 domains, 22.3G cells
+1795879515.353 layer 1: build (fixed columns resident) 13s, peak RSS 59 GiB
+1795879515.994 layer 1: public input and aux 0.0s
+1795879515.994 layer 1: setup (kept) 0.0s
+1795879516.042 /home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+1795879516.042   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+1795879542.278 layer 1: prove 26s, proof 20.38 MiB (95,957 messages)
+1795879567.699 layer 1: prove (warm) 25.4s
+1795879578.202     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.27s, levels (cached) 0.20s, upload 0.70s, kernel 2.15s
+1795879581.109     [fill] Poseidon2 0.5s, node values 3.4s, algebra 1.5s, domains 1.4s
+1795879582.158 layer 2: build from the per-shape preparation (GPU) 8.4s, 430,661 permutations, 23 domains, 1.89G cells
+1795879582.321 layer 2: setup (kept) 0.0s
+1795879586.689 layer 2: prove 4s, proof 1.77 MiB (25,800 messages)
+1795879590.930 layer 2: prove (warm) 4.2s
+1795879591.248     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.01s, levels (cached) 0.00s, upload 0.01s, kernel 0.00s
+1795879591.373     [fill] Poseidon2 0.1s, node values 0.0s, algebra 0.0s, domains 0.1s
+1795879591.441 layer 3 (zero knowledge, client 0): build from the per-shape preparation (GPU) 0.3s, 79,787 permutations, 23 domains, 0.14G cells
+1795879591.769 layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 42, 'W': 87, 'H': 26}
+1795879594.119 layer 3 (zero knowledge, client 0): prove 2.3s, proof 823 KiB (133 messages)
+1795879596.368 layer 3 (zero knowledge, client 0): prove (warm) 2.2s, proof 823 KiB (133 messages)
+1795879597.498 final verify, client 0 (zero-knowledge layer 3 + its commitments) 1.00s: True
+1795879597.498   client 0's key: 103 KiB, digest 6ed3e83bca56932f5edd8f22215d9419ec22901f712e33d720429633f42e1cba
+1795879599.864 	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/a3b_1x16384 ZK_OUTPREP=/home/moonmath/zkbench/q17/e2e/outprep/a3b_1x16384 ZK_L1STORE=/home/moonmath/zkbench/q17/e2e/store/a3b_1x16384 python -m scripts.outer_cached /home/moonmath/zkbench/q16/chains/a3b_1x16384 /home/moonmath/zkbench/q17/e2e/cache/cache_a3b_1x16384.pkl /home/moonmath/zkbench/q17/e2e/runs/a3b_1x16384_d 3 zk"
+1795879599.864 	User time (seconds): 216.95
+1795879599.864 	System time (seconds): 39.70
+1795879599.864 	Percent of CPU this job got: 178%
+1795879599.864 	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:23.72
+1795879599.864 	Average shared text size (kbytes): 0
+1795879599.864 	Average unshared data size (kbytes): 0
+1795879599.864 	Average stack size (kbytes): 0
+1795879599.864 	Average total size (kbytes): 0
+1795879599.864 	Maximum resident set size (kbytes): 61602064
+1795879599.864 	Average resident set size (kbytes): 0
+1795879599.864 	Major (requiring I/O) page faults: 0
+1795879599.865 	Minor (reclaiming a frame) page faults: 5299215
+1795879599.865 	Voluntary context switches: 1964
+1795879599.865 	Involuntary context switches: 1597
+1795879599.865 	Swaps: 0
+1795879599.865 	File system inputs: 48
+1795879599.865 	File system outputs: 12325384
+1795879599.865 	Socket messages sent: 0
+1795879599.865 	Socket messages received: 0
+1795879599.865 	Signals delivered: 0
+1795879599.865 	Page size (bytes): 4096
+1795879599.865 	Exit status: 0

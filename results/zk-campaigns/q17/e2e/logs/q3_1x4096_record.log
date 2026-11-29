@@ -1,0 +1,29 @@
+trace 941s, RSS 61 GiB
+structure fingerprint 4620e3f42d6c68bf
+assignment message sha256 531b590ddbdf2511
+tracer state freed, RSS 20 GiB (22 GiB before returning the free heap)
+plans 313s: 7,712,149 permutations, 186,700,549 algebra ops, peak RSS 63 GiB
+saved 41s, 33.1 GiB
+	Command being timed: "env ZK_WD_SILENT=10800 python -m scripts.layer1_cached record /home/moonmath/zkbench/q16/chains/q3_1x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_q3_1x4096.pkl"
+	User time (seconds): 1288.33
+	System time (seconds): 92.72
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:51.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 66480736
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 23952200
+	Voluntary context switches: 7620
+	Involuntary context switches: 9066
+	Swaps: 0
+	File system inputs: 6647648
+	File system outputs: 69517152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

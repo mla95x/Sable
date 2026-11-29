@@ -1,0 +1,109 @@
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s]Generating train split:  13%|█▎        | 1000/7473 [00:00<00:00, 7191.69 examples/s]Generating train split: 100%|██████████| 7473/7473 [00:00<00:00, 51230.22 examples/s]
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1319/1319 [00:00<00:00, 221371.17 examples/s]
+  gsm8k 16/1319 acc=0.8750 48s 47.3 gen tok/s, F_O undefined on 0
+  gsm8k 32/1319 acc=0.9375 65s 75.8 gen tok/s, F_O undefined on 0
+  gsm8k 48/1319 acc=0.9583 82s 90.2 gen tok/s, F_O undefined on 0
+  gsm8k 64/1319 acc=0.9531 99s 100.5 gen tok/s, F_O undefined on 0
+  gsm8k 80/1319 acc=0.9500 116s 116.3 gen tok/s, F_O undefined on 0
+  gsm8k 96/1319 acc=0.9375 134s 121.8 gen tok/s, F_O undefined on 0
+  gsm8k 112/1319 acc=0.9375 151s 124.1 gen tok/s, F_O undefined on 0
+  gsm8k 128/1319 acc=0.9375 168s 128.7 gen tok/s, F_O undefined on 0
+  gsm8k 144/1319 acc=0.9375 185s 130.6 gen tok/s, F_O undefined on 0
+  gsm8k 160/1319 acc=0.9375 202s 132.7 gen tok/s, F_O undefined on 0
+  gsm8k 176/1319 acc=0.9432 219s 133.1 gen tok/s, F_O undefined on 0
+  gsm8k 192/1319 acc=0.9427 236s 135.8 gen tok/s, F_O undefined on 0
+  gsm8k 208/1319 acc=0.9423 253s 138.7 gen tok/s, F_O undefined on 0
+  gsm8k 224/1319 acc=0.9330 271s 141.0 gen tok/s, F_O undefined on 0
+  gsm8k 240/1319 acc=0.9375 288s 142.6 gen tok/s, F_O undefined on 0
+  gsm8k 256/1319 acc=0.9375 305s 143.7 gen tok/s, F_O undefined on 0
+  gsm8k 272/1319 acc=0.9412 322s 144.3 gen tok/s, F_O undefined on 0
+  gsm8k 288/1319 acc=0.9410 339s 144.4 gen tok/s, F_O undefined on 0
+  gsm8k 304/1319 acc=0.9408 356s 146.2 gen tok/s, F_O undefined on 0
+  gsm8k 320/1319 acc=0.9437 373s 146.0 gen tok/s, F_O undefined on 0
+  gsm8k 336/1319 acc=0.9435 390s 146.6 gen tok/s, F_O undefined on 0
+  gsm8k 352/1319 acc=0.9403 407s 146.9 gen tok/s, F_O undefined on 0
+  gsm8k 368/1319 acc=0.9321 425s 148.2 gen tok/s, F_O undefined on 0
+  gsm8k 384/1319 acc=0.9271 442s 147.6 gen tok/s, F_O undefined on 0
+  gsm8k 400/1319 acc=0.9300 459s 147.8 gen tok/s, F_O undefined on 0
+  gsm8k 416/1319 acc=0.9279 476s 148.4 gen tok/s, F_O undefined on 0
+  gsm8k 432/1319 acc=0.9306 493s 147.8 gen tok/s, F_O undefined on 0
+  gsm8k 448/1319 acc=0.9330 510s 147.7 gen tok/s, F_O undefined on 0
+  gsm8k 464/1319 acc=0.9310 527s 148.6 gen tok/s, F_O undefined on 0
+  gsm8k 480/1319 acc=0.9313 544s 148.9 gen tok/s, F_O undefined on 0
+  gsm8k 496/1319 acc=0.9294 561s 150.0 gen tok/s, F_O undefined on 0
+  gsm8k 512/1319 acc=0.9277 578s 150.0 gen tok/s, F_O undefined on 0
+  gsm8k 528/1319 acc=0.9280 596s 150.1 gen tok/s, F_O undefined on 0
+  gsm8k 544/1319 acc=0.9283 613s 150.8 gen tok/s, F_O undefined on 0
+  gsm8k 560/1319 acc=0.9286 630s 151.3 gen tok/s, F_O undefined on 0
+  gsm8k 576/1319 acc=0.9306 647s 151.4 gen tok/s, F_O undefined on 0
+  gsm8k 592/1319 acc=0.9307 664s 152.1 gen tok/s, F_O undefined on 0
+  gsm8k 608/1319 acc=0.9326 681s 152.4 gen tok/s, F_O undefined on 0
+  gsm8k 624/1319 acc=0.9343 698s 152.1 gen tok/s, F_O undefined on 0
+  gsm8k 640/1319 acc=0.9281 715s 152.9 gen tok/s, F_O undefined on 0
+  gsm8k 656/1319 acc=0.9253 732s 152.9 gen tok/s, F_O undefined on 0
+  gsm8k 672/1319 acc=0.9256 749s 153.7 gen tok/s, F_O undefined on 0
+  gsm8k 688/1319 acc=0.9259 767s 153.9 gen tok/s, F_O undefined on 0
+  gsm8k 704/1319 acc=0.9276 784s 154.0 gen tok/s, F_O undefined on 0
+  gsm8k 720/1319 acc=0.9278 801s 154.4 gen tok/s, F_O undefined on 0
+  gsm8k 736/1319 acc=0.9266 818s 154.7 gen tok/s, F_O undefined on 0
+  gsm8k 752/1319 acc=0.9255 835s 155.4 gen tok/s, F_O undefined on 0
+  gsm8k 768/1319 acc=0.9258 852s 155.5 gen tok/s, F_O undefined on 0
+  gsm8k 784/1319 acc=0.9260 869s 156.0 gen tok/s, F_O undefined on 0
+  gsm8k 800/1319 acc=0.9213 886s 156.7 gen tok/s, F_O undefined on 0
+  gsm8k 816/1319 acc=0.9216 903s 157.6 gen tok/s, F_O undefined on 0
+  gsm8k 832/1319 acc=0.9231 920s 157.7 gen tok/s, F_O undefined on 0
+  gsm8k 848/1319 acc=0.9198 937s 158.0 gen tok/s, F_O undefined on 0
+  gsm8k 864/1319 acc=0.9213 955s 158.7 gen tok/s, F_O undefined on 0
+  gsm8k 880/1319 acc=0.9205 972s 159.3 gen tok/s, F_O undefined on 0
+  gsm8k 896/1319 acc=0.9196 989s 159.8 gen tok/s, F_O undefined on 0
+  gsm8k 912/1319 acc=0.9211 1006s 160.3 gen tok/s, F_O undefined on 0
+  gsm8k 928/1319 acc=0.9192 1023s 160.9 gen tok/s, F_O undefined on 0
+  gsm8k 944/1319 acc=0.9174 1040s 161.2 gen tok/s, F_O undefined on 0
+  gsm8k 960/1319 acc=0.9177 1057s 161.3 gen tok/s, F_O undefined on 0
+  gsm8k 976/1319 acc=0.9170 1074s 161.3 gen tok/s, F_O undefined on 0
+  gsm8k 992/1319 acc=0.9153 1091s 162.0 gen tok/s, F_O undefined on 0
+  gsm8k 1008/1319 acc=0.9127 1109s 162.6 gen tok/s, F_O undefined on 0
+  gsm8k 1024/1319 acc=0.9131 1126s 163.1 gen tok/s, F_O undefined on 0
+  gsm8k 1040/1319 acc=0.9106 1143s 163.6 gen tok/s, F_O undefined on 0
+  gsm8k 1056/1319 acc=0.9081 1160s 163.7 gen tok/s, F_O undefined on 0
+  gsm8k 1072/1319 acc=0.9076 1177s 164.0 gen tok/s, F_O undefined on 0
+  gsm8k 1088/1319 acc=0.9044 1194s 164.1 gen tok/s, F_O undefined on 0
+  gsm8k 1104/1319 acc=0.9031 1211s 164.7 gen tok/s, F_O undefined on 0
+  gsm8k 1120/1319 acc=0.9000 1228s 165.3 gen tok/s, F_O undefined on 0
+  gsm8k 1136/1319 acc=0.8988 1245s 165.7 gen tok/s, F_O undefined on 0
+  gsm8k 1152/1319 acc=0.8984 1263s 166.1 gen tok/s, F_O undefined on 0
+  gsm8k 1168/1319 acc=0.8973 1280s 166.4 gen tok/s, F_O undefined on 0
+  gsm8k 1184/1319 acc=0.8961 1297s 166.7 gen tok/s, F_O undefined on 0
+  gsm8k 1200/1319 acc=0.8933 1314s 167.2 gen tok/s, F_O undefined on 0
+  gsm8k 1216/1319 acc=0.8923 1331s 167.7 gen tok/s, F_O undefined on 0
+  gsm8k 1232/1319 acc=0.8929 1348s 167.8 gen tok/s, F_O undefined on 0
+  gsm8k 1248/1319 acc=0.8902 1365s 168.5 gen tok/s, F_O undefined on 0
+  gsm8k 1264/1319 acc=0.8900 1383s 168.9 gen tok/s, F_O undefined on 0
+  gsm8k 1280/1319 acc=0.8859 1400s 169.1 gen tok/s, F_O undefined on 0
+  gsm8k 1296/1319 acc=0.8843 1417s 169.5 gen tok/s, F_O undefined on 0
+  gsm8k 1312/1319 acc=0.8819 1442s 169.1 gen tok/s, F_O undefined on 0
+  gsm8k 1319/1319 acc=0.8802 1460s 168.1 gen tok/s, F_O undefined on 0
+RESULT {"n": 1319, "acc": 0.8802122820318423, "seconds": 1459.8380453586578, "gen_tokens": 245384, "undefined": 0, "undefined_ids": [], "acc_defined": 0.8802122820318423, "variant": "fo", "task": "gsm8k", "limit": null}
+	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/acc python -m scripts.acc fo gsm8k"
+	User time (seconds): 981.40
+	System time (seconds): 541.43
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 26:18.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 35237744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2833
+	Minor (reclaiming a frame) page faults: 10649534
+	Voluntary context switches: 54234
+	Involuntary context switches: 11127
+	Swaps: 0
+	File system inputs: 70762400
+	File system outputs: 121608
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

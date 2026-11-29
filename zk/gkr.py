@@ -14,7 +14,7 @@ layer ends in one claim per table, at a point (x, b)."""
 import os
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from . import kern
 from .kern import ptr, i64, i32
 from .ext import gops, _grid, NT
@@ -94,7 +94,7 @@ def leaf_kernel(D, n, cols, lookups, pair=False):
         if q is None:
             return None
         if not q.vars():
-            return ("K",)
+            return ("K", bool(q.t))         # zero tuple entries are left out of the kernel
         return (_has_k(q),) + tuple(sorted((m, c) for m, c in q.t.items() if m != ()))
     key = (D, n, pair, tuple((t.kind, t.c, t.shared) for t in cols),
            tuple((pk(t), tuple(pk(v) for v in vs), pk(nm)) for t, vs, nm in lookups))
@@ -308,9 +308,9 @@ def lerp_v(a, b, t):
     K is small, and a device round trip per column costs a synchronization)."""
     from .field import Ext
     E = Ext(a.shape[0])
-    a = np.asarray(a, dtype=np.int64) % P
+    a = np.asarray(a, dtype=np.int64)          # no copy: the Ext ops reduce (and views keep provenance)
     tt = np.asarray(t, dtype=np.int64).reshape(-1, 1) % P
-    return E.add(a, E.mul(tt, E.sub(np.asarray(b, dtype=np.int64) % P, a)))
+    return E.add(a, E.mul(tt, E.sub(np.asarray(b, dtype=np.int64), a)))
 
 
 def _lerp(F, a, b, t):
@@ -324,6 +324,45 @@ def pad_q(G, K, rb):
         return np.zeros(G.D, dtype=np.int64)
     e = G.eq_table(rb)
     return G.sum(e[:, K:].contiguous())
+
+
+def prefix_eq(x, K, y=None):
+    """sum_{b < K} eq(x, b) eq(y, b) over b in {0,1}^k (bit i of b = column i), or sum_{b < K} eq(x, b) if
+    y is None; x, y (D, k), 0 < K <= 2^k.  The verifier's K-term block-weight sums (block_weights then
+    mle_vec, pad_q) in O(k) fe ops: split b < K by the highest bit j where b leaves K's prefix (K_j = 1,
+    b_j = 0), sum_j prod_{i > j} w_i(K_i) w_j(0) prod_{i < j} (w_i(0) + w_i(1)), w_i(c) = eq(x_i, c) eq(y_i, c).
+    An fe value (traced: a node), so the layer-1 circuit has O(k) ops here instead of O(K)."""
+    D, k = x.shape
+    F = fe(D)
+    assert 0 < K <= 1 << k, (K, k)
+    xs = [F.c(x[:, i]) for i in range(k)]
+    if y is None:
+        w1, w0, T = xs, [F.sub(F.one, a) for a in xs], None          # w0 + w1 = 1
+    else:
+        ys = [F.c(y[:, i]) for i in range(k)]
+        w1 = [F.mul(a, b) for a, b in zip(xs, ys)]
+        w0 = [F.mul(F.sub(F.one, a), F.sub(F.one, b)) for a, b in zip(xs, ys)]
+        T = [F.add(a, b) for a, b in zip(w0, w1)]
+
+    def mul(a, b):                                                   # None = 1
+        return b if a is None else a if b is None else F.mul(a, b)
+    if K == 1 << k:
+        r = None
+        for t in T or []:
+            r = mul(r, t)
+        return F.one if r is None else r
+    lo = [None]                                                      # lo[j] = prod_{i < j} T_i
+    for i in range(k - 1):
+        lo.append(mul(lo[-1], T[i]) if T else None)
+    res = hi = None
+    for j in reversed(range(k)):
+        if K >> j & 1:
+            t = mul(mul(hi, w0[j]), lo[j])
+            res = t if res is None else F.add(res, t)
+            hi = mul(hi, w1[j])
+        else:
+            hi = mul(hi, w0[j])
+    return res
 
 
 def block_weights(G, rb, K, dev=False):
@@ -532,24 +571,24 @@ def verify_upper(tr, E, n, K, L, label=b"gkr"):
         terms = _layer_terms(F, L, lam, a)
         rho, red = sc.verify(tr, E, j, 2 if j else 0, claim, eq_r=r if j else None, label=label + b"-top")
         fin, t, cp, cq = _recv(tr, F, D, L)
-        if not np.array_equal(red % P, sc.eval_terms(E, terms, fin)):
+        if not np.array_equal(fred(red), sc.eval_terms(E, terms, fin)):
             raise ValueError("gkr top layer check failed")
         r = np.concatenate([rho, t.reshape(D, 1)], axis=1)
     rb = r
-    pq = pad_q(G, K, rb)
-    cq = [(np.asarray(c) - pq) % P for c in cq]
+    if (1 << lk) != K:                       # padded roots: q - sum_{b >= K} eq(rb, b) = q - 1 + prefix_eq
+        pq = F.sub(F.one, prefix_eq(rb, K))
+        cq = [F.sub(F.c(c), pq) for c in cq]
     ri = np.zeros((D, 0), dtype=np.int64)
     for k in range(n - 1):
         a = [F.c(x) for x in tr.challenge(L).T]
         lam = F.c(tr.challenge())
         claim = _claim(F, cp, cq, a, lam)
         terms = _layer_terms(F, L, lam, a)
-        bw = block_weights(G, rb, K)
         rho, red = sc.verify_blocks(tr, E, k, 2 if k else 0, claim, K, [False] * (4 * L), eq_r=ri if k else None,
                                     label=label, terms=terms)
         fin, t, cp, cq = _recv(tr, F, D, L)
-        bwv = sc.mle_vec(G, bw, rho[:, k:]) if K > 1 else bw[:, 0]
-        if F.c(red) != F.mul(F.c(bwv), F.c(sc.eval_terms(E, terms, fin))):
+        bwv = prefix_eq(rb, K, rho[:, k:]) if K > 1 else F.one       # sum_{b < K} eq(rb, b) eq(rho_b, b)
+        if F.c(red) != F.mul(bwv, F.c(sc.eval_terms(E, terms, fin))):
             raise ValueError("gkr layer check failed")
         ri = np.concatenate([rho[:, :k], t.reshape(D, 1)], axis=1)
         rb = rho[:, k:]

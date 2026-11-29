@@ -1,6 +1,8 @@
 """Scalar extension-field arithmetic on Python ints (fast for single values).
 
 Elements are tuples of D ints in the tower order used by field.py."""
+import numpy as np
+
 P = (1 << 31) - (1 << 24) + 1
 
 
@@ -152,6 +154,11 @@ def fe(D):
     if D not in _FE:
         _FE[D] = FE(D)
     return _FE[D]
+
+
+def canon(a):
+    """Canonical int64 copy of a field array (values mod p)."""
+    return np.asarray(a, dtype=np.int64) % P
 
 
 def emb(a):

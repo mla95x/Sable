@@ -1,0 +1,64 @@
+1795871796.528 load structure 3s (recorded statement is this proof's: True)
+1795871869.584     [build] Poseidon2: 73.1s, RSS 7.2 GiB
+1795871968.842     [build] node values on the GPU (per-shape inputs): shape arrays 92.47s, sources 3.41s, levels (saved) 1.85s, upload 1.18s, kernel 0.34s
+1795871968.972     [build] node values: 99.4s, RSS 13.9 GiB
+1795872057.999     [build] algebra: 89.0s, RSS 20.4 GiB
+1795872076.627   [prep] capturing p2perm0 (19s)
+1795872082.117   [prep] capturing p2perm1 (24s)
+1795872082.159   [prep] capturing p2perm2 (24s)
+1795872082.196   [prep] capturing p2perm3 (24s)
+1795872082.231   [prep] capturing p2perm4 (24s)
+1795872082.266   [prep] capturing p2perm5 (24s)
+1795872084.815   [prep] capturing p2const (27s)
+1795872084.900   [prep] capturing p2pub (27s)
+1795872085.047   [prep] capturing p2elem (27s)
+1795872104.021   [prep] capturing p2words (46s)
+1795872106.091   [prep] capturing p2limb (48s)
+1795872107.628   [prep] capturing p2chal (50s)
+1795872107.761   [prep] capturing p2dec (50s)
+1795872107.803   [prep] capturing p2root (50s)
+1795872107.812   [prep] capturing p2table (50s)
+1795872108.960   [prep] capturing alglin (51s)
+1795872142.780   [prep] capturing algmul4 (85s)
+1795872144.166   [prep] capturing algmul8 (86s)
+1795872145.193   [prep] capturing algbmul (87s)
+1795872147.286   [prep] capturing alginv (89s)
+1795872190.279   [prep] capturing algsrc (132s)
+1795872203.188   [prep] capturing algsel (145s)
+1795872204.737   [prep] capturing algrelay (147s)
+1795872204.808   [prep] capturing algassert (147s)
+1795872204.814   [prep] captured 24 domains, 242 fixed columns (8.2 GiB) in 147s
+1795872204.814     [build] capture (once per shape): 146.8s, RSS 26.4 GiB
+1795872206.155     [build] assemble: 1.3s, RSS 26.4 GiB
+1795872206.156   build from the per-shape skeleton 410s, 47 domains, 10.1G cells
+1795872206.157 build 410s, peak RSS 28 GiB
+1795872206.841 /home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+1795872206.841   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+1795872208.703 setup (verification key, once per shape) 2s
+1795872222.303 layer-1 prove 14s, proof 4.7 MiB (46,148 messages)
+1795872222.324 layer-1 transcript sha256 e1c6c70b109df8a0
+1795872226.656 layer-1 verify 2.9s: True
+1795872239.717 layer-1 prove (warm) 13s
+1795872240.888 	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/a3b_1x4096 python -m scripts.layer1_cached prove /home/moonmath/zkbench/q16/chains/a3b_1x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_a3b_1x4096.pkl /home/moonmath/zkbench/q17/e2e/store/a3b_1x4096"
+1795872240.888 	User time (seconds): 192.78
+1795872240.888 	System time (seconds): 65.78
+1795872240.888 	Percent of CPU this job got: 56%
+1795872240.888 	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:36.70
+1795872240.888 	Average shared text size (kbytes): 0
+1795872240.888 	Average unshared data size (kbytes): 0
+1795872240.888 	Average stack size (kbytes): 0
+1795872240.888 	Average total size (kbytes): 0
+1795872240.888 	Maximum resident set size (kbytes): 29217296
+1795872240.888 	Average resident set size (kbytes): 0
+1795872240.888 	Major (requiring I/O) page faults: 7441
+1795872240.888 	Minor (reclaiming a frame) page faults: 2874287
+1795872240.888 	Voluntary context switches: 103183
+1795872240.888 	Involuntary context switches: 1280
+1795872240.888 	Swaps: 0
+1795872240.888 	File system inputs: 36973912
+1795872240.888 	File system outputs: 47320800
+1795872240.888 	Socket messages sent: 0
+1795872240.888 	Socket messages received: 0
+1795872240.888 	Signals delivered: 0
+1795872240.888 	Page size (bytes): 4096
+1795872240.888 	Exit status: 0

@@ -10,7 +10,7 @@ ending in claims m~_i(pt) for every chunk.  Multiplicities stay on the host
 as uint8 with a sparse list of entries >= 255."""
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from .fe import fe
 from .ext import gops
 from . import gkr
@@ -178,7 +178,8 @@ def table_side(ctx, tcols, chunks, S, tmle):
             tv = tr.send(tv.T).T
         else:
             tv = tr.send(None).T
-            assert tv.shape == (D, tb.NV + 1)
+            if not (tv.shape == (D, tb.NV + 1)):
+                raise ValueError("proof: message shape")
         for j in range(tv.shape[1]):
             ctx.claim(f"tab{j}", pt, {0: tv[:, j]})
         tvs.append(tv)
@@ -191,7 +192,7 @@ def table_side(ctx, tcols, chunks, S, tmle):
                 qv = F.sub(qv, F.mul(F.c(bp), F.c(tv[:, j])))
             qf.append(np.array(qv, dtype=np.int64).reshape(D, 1))
         # finals [M0, M1, Q0, Q1] with the numerator sign folded into the terms
-        if not np.array_equal(red % P, sc.eval_terms(G.E, terms, [fm[0], fm[1], qf[0], qf[1]])):
+        if not np.array_equal(fred(red), sc.eval_terms(G.E, terms, [fm[0], fm[1], qf[0], qf[1]])):
             raise ValueError("LogUp: table leaf sumcheck failed")
     t = tr.challenge()
     pt = np.concatenate([rho, t.reshape(D, 1)], axis=1)
@@ -203,7 +204,8 @@ def table_side(ctx, tcols, chunks, S, tmle):
         tr.send(mv.T)
     else:
         mv = tr.send(None).T
-        assert mv.shape == (D, ncnk)
+        if not (mv.shape == (D, ncnk)):
+            raise ValueError("proof: message shape")
         s = F.zero
         for i in range(ncnk):
             s = F.add(s, F.mul(F.c(gam[:, i]), F.c(mv[:, i])))

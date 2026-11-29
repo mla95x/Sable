@@ -1,0 +1,44 @@
+01:51:44 F_O loaded from /home/moonmath/zkbench/fo/sable_qwen3_30b_a3b_FO_qks.pt in 72s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+01:51:50 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 7s
+01:51:51 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 8.038391682462821, "se_ppl": 0.24753112471934197, "seconds": 981.3064367771149}
+01:51:52 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 1s
+01:52:40 fo wiki_16384 window 4/18: nll 34425.4810 (2.10129/token, ppl 8.1767) top1 0.5681 47.8s peak GPU 39.3 GiB
+01:53:28 fo wiki_16384 window 5/18: nll 27043.7633 (1.65072/token, ppl 5.2107) top1 0.6176 48.5s peak GPU 39.3 GiB
+01:54:17 fo wiki_16384 window 6/18: nll 36574.9905 (2.23250/token, ppl 9.3231) top1 0.5305 49.0s peak GPU 39.3 GiB
+01:55:06 fo wiki_16384 window 7/18: nll 30806.3634 (1.88039/token, ppl 6.5560) top1 0.5819 49.0s peak GPU 39.3 GiB
+01:55:56 fo wiki_16384 window 8/18: nll 32097.3703 (1.95919/token, ppl 7.0936) top1 0.5757 49.6s peak GPU 39.3 GiB
+01:56:46 fo wiki_16384 window 9/18: nll 30815.8100 (1.88096/token, ppl 6.5598) top1 0.5909 49.6s peak GPU 39.3 GiB
+01:57:35 fo wiki_16384 window 10/18: nll 34491.5591 (2.10533/token, ppl 8.2098) top1 0.5464 49.2s peak GPU 39.3 GiB
+01:58:23 fo wiki_16384 window 11/18: nll 30229.7681 (1.84519/token, ppl 6.3293) top1 0.5928 48.7s peak GPU 39.3 GiB
+01:59:12 fo wiki_16384 window 12/18: nll 39131.2276 (2.38853/token, ppl 10.8974) top1 0.5036 48.2s peak GPU 39.3 GiB
+02:00:00 fo wiki_16384 window 13/18: nll 34790.8722 (2.12360/token, ppl 8.3611) top1 0.5417 48.8s peak GPU 39.3 GiB
+02:00:49 fo wiki_16384 window 14/18: nll 33694.4029 (2.05667/token, ppl 7.8199) top1 0.5598 48.6s peak GPU 39.3 GiB
+02:01:35 fo wiki_16384 window 15/18: nll 33743.2263 (2.05965/token, ppl 7.8432) top1 0.5652 45.7s peak GPU 39.3 GiB
+02:02:22 fo wiki_16384 window 16/18: nll 31994.4650 (1.95291/token, ppl 7.0491) top1 0.5845 47.6s peak GPU 39.3 GiB
+02:03:11 fo wiki_16384 window 17/18: nll 33366.0392 (2.03663/token, ppl 7.6647) top1 0.5746 48.6s peak GPU 39.3 GiB
+02:03:59 fo wiki_16384 window 18/18: nll 32600.2865 (1.98989/token, ppl 7.3147) top1 0.5833 47.6s peak GPU 39.3 GiB
+02:03:59 RESULT fo wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 7.527604189946862, "se_ppl": 0.29545737963000085, "seconds": 868.2474846839905}
+	Command being timed: "python -m q17scripts.ppl_long fo /home/moonmath/zkbench/q17/ppl/a3b/fo wiki:4096 wiki:16384"
+	User time (seconds): 739.93
+	System time (seconds): 25.78
+	Percent of CPU this job got: 92%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:48.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 31668060
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1481
+	Minor (reclaiming a frame) page faults: 7936058
+	Voluntary context switches: 38093
+	Involuntary context switches: 6260
+	Swaps: 0
+	File system inputs: 62193992
+	File system outputs: 4272
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

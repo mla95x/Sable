@@ -1,0 +1,49 @@
+  mmlu 16/480 acc=0.8125 9s
+  mmlu 32/480 acc=0.7500 18s
+  mmlu 48/480 acc=0.7083 27s
+  mmlu 64/480 acc=0.7188 37s
+  mmlu 80/480 acc=0.7375 46s
+  mmlu 96/480 acc=0.7708 56s
+  mmlu 112/480 acc=0.7679 65s
+  mmlu 128/480 acc=0.7578 74s
+  mmlu 144/480 acc=0.7778 84s
+  mmlu 160/480 acc=0.7750 93s
+  mmlu 176/480 acc=0.7670 101s
+  mmlu 192/480 acc=0.7656 109s
+  mmlu 208/480 acc=0.7692 118s
+  mmlu 224/480 acc=0.7679 127s
+  mmlu 240/480 acc=0.7708 141s
+  mmlu 256/480 acc=0.7852 156s
+  mmlu 272/480 acc=0.7831 171s
+  mmlu 288/480 acc=0.7778 186s
+  mmlu 304/480 acc=0.7796 203s
+  mmlu 320/480 acc=0.7750 219s
+  mmlu 336/480 acc=0.7738 235s
+  mmlu 352/480 acc=0.7756 251s
+  mmlu 368/480 acc=0.7826 266s
+  mmlu 384/480 acc=0.7839 282s
+  mmlu 400/480 acc=0.7875 298s
+Command terminated by signal 15
+	Command being timed: "python -m scripts.acc fo mmlu 480"
+	User time (seconds): 307.63
+	System time (seconds): 22.33
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:37.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 35264692
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 8905393
+	Voluntary context switches: 7119
+	Involuntary context switches: 1899
+	Swaps: 0
+	File system inputs: 6453392
+	File system outputs: 528
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

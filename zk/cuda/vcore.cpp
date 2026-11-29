@@ -92,24 +92,30 @@ static void absorb_words(B3S* st, const int64_t* w, int64_t len) {
   for (int64_t i = 0; i < len; i++) { uint32_t v = (uint32_t)canon(w[i]); memcpy(&b[4 * i], &v, 4); }
   tr_absorb(st, b.data(), (uint64_t)b.size());
 }
-// Transcript.challenge_base(k): rejection sampling of 31-bit words, any k
+// Transcript.challenge_base(k): one squeeze of chal_words(k) 31-bit words, values >= p rejected; a
+// shortfall fails the verification
 static void chal_k(B3S* st, int k, uint32_t* vals) {
+#ifdef TR_P2
+  tr_challenge(st, k, vals);
+#else
   static const uint8_t sq[7] = {'s', 'q', 'u', 'e', 'e', 'z', 'e'};
   int got = 0;
-  std::vector<uint8_t> buf;
-  while (got < k) {
-    int nb = 4 * (k - got + 4);
-    buf.resize(nb);
-    b3s_digest(st, buf.data(), nb);
-    b3s_update(st, sq, 7);
-    b3s_update(st, buf.data(), nb < 32 ? nb : 32);         // the first min(32, nb) output bytes
-    for (int i = 0; i < nb / 4 && got < k; i++) {
-      uint32_t w;
-      memcpy(&w, &buf[4 * i], 4);
-      w &= 0x7FFFFFFFu;
-      if (w < MP) vals[got++] = w;
-    }
+  const int nb = 4 * (k + 8 + (k + 15) / 16);
+  std::vector<uint8_t> buf(nb);
+  b3s_digest(st, buf.data(), nb);
+  b3s_update(st, sq, 7);
+  b3s_update(st, buf.data(), 32);                           // the first 32 output bytes
+  for (int i = 0; i < nb / 4 && got < k; i++) {
+    uint32_t w;
+    memcpy(&w, &buf[4 * i], 4);
+    w &= 0x7FFFFFFFu;
+    if (w < MP) vals[got++] = w;
   }
+  if (got < k) {
+    ERR = 2;
+    for (; got < k; got++) vals[got] = 0;
+  }
+#endif
 }
 static X chal(B3S* st) {
   uint32_t v[8]; chal_k(st, GD, v);
@@ -183,6 +189,78 @@ static std::vector<X> eq_tab(const std::vector<X>& r) {   // eq(r, x) for x < 2^
 }
 
 extern "C" {
+
+// The recursive verifier's algebra (zk/recur/alg.evaluate): node values val (n, 8), with the const and
+// src nodes filled by the caller; kind 2 emb, 3 add, 4 sub, 5 neg, 6 smul (scalar sc), 7 mul, 8 inv,
+// 9 bmul (F8 node a times the base node b), 10 sacc (sc a + b, a < 0: 0), 11 spick (b, b < 0: 0), any other
+// kind left as given; D per node.
+void vc_eval_dag(int64_t n, const int8_t* kind, const int8_t* Dn, const int64_t* a, const int64_t* b,
+                 const int64_t* sc, int64_t* val) {
+  for (int64_t i = 0; i < n; i++) {
+    int k = kind[i];
+    if (k < 2 || k > 11) continue;
+    GD = Dn[i];
+    X x = zero(), y = zero(), r = zero();
+    if (a[i] >= 0 && k != 11)
+      for (int j = 0; j < 8; j++) x.v[j] = (u64)val[8 * a[i] + j];
+    if ((k == 3 || k == 4 || k == 7 || k == 10 || k == 11) && b[i] >= 0)
+      for (int j = 0; j < 8; j++) y.v[j] = (u64)val[8 * b[i] + j];
+    switch (k) {
+      case 2: r = x; for (int j = 4; j < 8; j++) r.v[j] = 0; break;
+      case 3: r = add(x, y); break;
+      case 4: r = sub(x, y); break;
+      case 5: r = sub(zero(), x); break;
+      case 6: r = smul(x, (u64)sc[i]); break;
+      case 7: r = mul(x, y); break;
+      case 8: r = inv(x); break;
+      case 9: r = smul(x, (u64)val[8 * b[i]]); break;
+      case 10: r = add(smul(x, (u64)sc[i]), y); break;
+      case 11: r = y; break;
+    }
+    for (int j = 0; j < 8; j++) val[8 * i + j] = (int64_t)r.v[j];
+  }
+}
+
+// The recursive verifier's transcript replay (zk/recur/trx.replay): stream bytes vals (len L, relayed
+// output bytes filled in place from the digests as they are computed); per output digest o: T[o]
+// absorbing blocks before it, the pending block vals[a[o]:b[o]], nb[o] output bytes; relays (pos, digest,
+// byte) sorted by pos.  Outputs: cin (n_abs, 8) the input chaining value of every absorbing block,
+// ocv (n_out, 8) the chaining value of every output, dig (sum nb) the digests.
+#ifndef TR_P2
+void vc_trx_replay(uint8_t* vals, int64_t L, int64_t n_out, const int64_t* T, const int64_t* a, const int64_t* b,
+                   const int64_t* nb, int64_t n_rel, const int64_t* rel, uint32_t* cin, uint32_t* ocv, uint8_t* dig) {
+  uint32_t cv[8];
+  b3s_iv(cv);
+  int64_t t = 0, r = 0, off = 0;
+  std::vector<int64_t> doff(n_out);
+  for (int64_t o = 0; o < n_out; o++) {
+    while (r < n_rel && rel[3 * r] < b[o]) {
+      vals[rel[3 * r]] = dig[doff[rel[3 * r + 1]] + rel[3 * r + 2]];
+      r++;
+    }
+    while (t < T[o]) {
+      uint32_t w[16], out[16];
+      b3s_words(vals + 64 * t, w);
+      memcpy(cin + 8 * t, cv, 32);
+      b3s_compress(cv, w, (uint64_t)t, 64, 0u, out);
+      memcpy(cv, out, 32);
+      t++;
+    }
+    memcpy(ocv + 8 * o, cv, 32);
+    uint8_t pend[64] = {0};
+    memcpy(pend, vals + a[o], b[o] - a[o]);
+    uint32_t w[16];
+    b3s_words(pend, w);
+    doff[o] = off;
+    for (int64_t j = 0; 64 * j < nb[o]; j++) {
+      uint32_t out[16];
+      b3s_compress(cv, w, (uint64_t)j, (uint32_t)(b[o] - a[o]), B3S_CHUNK_END | B3S_ROOT, out);
+      for (int i = 0; i < 64 && 64 * j + i < nb[o]; i++) dig[off + 64 * j + i] = (uint8_t)(out[i >> 2] >> (8 * (i & 3)));
+    }
+    off += nb[o];
+  }
+}
+#endif
 
 // eq(r, x) for x < 2^k (x LSB = r_0): r (D, k) row-major numpy layout, out (D, 2^k)
 void vc_eq_table(int D, int k, const int64_t* r, int64_t* out) {

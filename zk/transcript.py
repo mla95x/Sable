@@ -1,19 +1,26 @@
 """Fiat-Shamir transcript (BLAKE3 compression function in sequential mode, zk/cuda/b3s.h), field
-elements by rejection sampling."""
+elements by rejection sampling; with ZK_HASH=poseidon2 (zk/mhash.py) a Poseidon2 duplex sponge
+(zk/cuda/p2s.cuh) whose challenges are squeezed field elements.  A transcript can name its hash
+(hash="blake3" / "poseidon2") instead of taking the process's: such a transcript runs on the host only
+(the device kernels are built for the process's hash)."""
 import re
 import numpy as np
 import blake3
 import torch
 from .field import P
-from .b3s import Hasher
+from .b3s import Hasher, P2Sponge
+from .mhash import TR_P2
 
 
 class Transcript:
     """Prover mode records every sent message; verifier mode replays them."""
 
-    def __init__(self, label: bytes, D: int, msgs=None):
+    def __init__(self, label: bytes, D: int, msgs=None, hash=None):
+        assert hash in (None, "blake3", "poseidon2"), hash
         self.D = D
-        self._h = Hasher(b"LLM-SUMCHECK-v6-O|" + label)
+        self.label = bytes(label)
+        self.p2 = TR_P2 if hash is None else hash == "poseidon2"
+        self._h = (P2Sponge if self.p2 else Hasher)(b"LLM-SUMCHECK-v7-O|" + label)
         self._pending = []           # prover: byte messages whose data is still being copied
         self.dev = None              # prover: device session (begin_device), see DevTr
         self.n_absorbed = 0
@@ -37,6 +44,8 @@ class Transcript:
         challenges come back as lazy device arrays (lazy.Lz) until an operation needs the host
         state (grinding, query sampling) or end_device()."""
         from .devtr import DevTr
+        if self.p2 != TR_P2:             # the device kernels run the process's hash: stay on the host
+            return
         if self.dev is None and not self.verifier:
             self.flush()
             self.dev = DevTr(self, session=True)
@@ -56,6 +65,28 @@ class Transcript:
         for fn in pend:
             self.send_bytes(fn())
 
+    def _pop(self, field):
+        """Verifier: the next message, a field array (integer dtype, canonical entries in [0, P)) or bytes;
+        a missing or ill-typed message rejects the proof (a value read as x + P would make it malleable)."""
+        if self.pos >= len(self.msgs):
+            raise ValueError("proof: a message is missing")
+        m = self.msgs[self.pos]
+        self.pos += 1
+        if field:
+            if not (isinstance(m, np.ndarray) and m.dtype.kind in "iu"):
+                raise ValueError("proof: a field-array message expected")
+            if m.size and (int(m.min()) < 0 or int(m.max()) >= P):
+                raise ValueError("proof: a field element outside [0, P)")
+        elif not isinstance(m, (bytes, bytearray)):
+            raise ValueError("proof: a byte message expected")
+        return m
+
+    def end_verify(self):
+        """Verifier, after the last read: no unread message, so a proof has exactly one accepted encoding
+        (glm53-zk 09a329c; this branch's transcripts have no forks)."""
+        if self.pos != len(self.msgs):
+            raise ValueError(f"proof: {len(self.msgs) - self.pos} unread messages")
+
     def send(self, arr):
         """Prover: record + absorb a field array.  Verifier: pop + absorb."""
         if self._pending:
@@ -68,8 +99,7 @@ class Transcript:
                 return Lz(d)
             return arr if isinstance(arr, Lz) else np.asarray(arr, dtype=np.int64) % P
         if self.verifier:
-            arr = self.msgs[self.pos]
-            self.pos += 1
+            arr = self._pop(True)
         else:
             arr = np.asarray(arr, dtype=np.int64) % P
             self.msgs.append(arr)
@@ -83,9 +113,7 @@ class Transcript:
         verifier would hash the whole opening data a second time)."""
         assert self._pending == [] and self.dev is None
         if self.verifier:
-            arr = self.msgs[self.pos]
-            self.pos += 1
-            return arr
+            return self._pop(True)
         arr = np.asarray(arr, dtype=np.int64) % P
         self.msgs.append(arr)
         self.sent_bytes += 4 * arr.size
@@ -95,9 +123,7 @@ class Transcript:
         """A byte message recorded without absorbing (see record)."""
         assert self._pending == [] and self.dev is None
         if self.verifier:
-            b = self.msgs[self.pos]
-            self.pos += 1
-            return b
+            return self._pop(False)
         self.msgs.append(b)
         self.sent_bytes += len(b)
         return b
@@ -109,8 +135,7 @@ class Transcript:
             self.dev.send_bytes(b)
             return b
         if self.verifier:
-            b = self.msgs[self.pos]
-            self.pos += 1
+            b = self._pop(False)
         else:
             self.msgs.append(b)
         self.sent_bytes += len(b)
@@ -121,6 +146,7 @@ class Transcript:
     # device kernels absorb/squeeze, and the sent messages are recorded afterwards.
     def to_device(self):
         from .kern import h2d
+        assert self.p2 == TR_P2, "the device kernels run the process's transcript hash"
         return h2d(self.h.st)
 
     def from_device(self, st, msgs):
@@ -137,8 +163,11 @@ class Transcript:
             self.dev.absorb(data)
             self.n_absorbed += len(data)
             return
-        self.h.update(len(data).to_bytes(8, "little"))
-        self.h.update(data)
+        if self.p2:
+            self.h.absorb(data)
+        else:
+            self.h.update(len(data).to_bytes(8, "little"))
+            self.h.update(data)
         self.n_absorbed += len(data)
 
     def absorb_ext(self, a):
@@ -160,11 +189,13 @@ class Transcript:
             if self._pending:
                 self.flush()
             return Lz(self.dev.challenge(None, D=k))
-        vals = []
-        while len(vals) < k:
-            buf = self._squeeze(4 * (k - len(vals) + 4))
-            w = np.frombuffer(buf, dtype="<u4").astype(np.int64) & 0x7FFFFFFF
-            vals.extend(int(v) for v in w if v < P)
+        if self.p2:
+            return self.h.challenge(k)
+        buf = self._squeeze(4 * chal_words(k))
+        w = np.frombuffer(buf, dtype="<u4").astype(np.int64) & 0x7FFFFFFF
+        vals = [int(v) for v in w if v < P]
+        if len(vals) < k:
+            raise ValueError("transcript: challenge shortfall (prove again with another salt)")
         return np.array(vals[:k], dtype=np.int64)
 
     def challenge(self, k=None, D=None):
@@ -184,6 +215,8 @@ class Transcript:
         return self.challenge_base(D * k).reshape(k, D).T.copy()
 
     def challenge_bits(self, nbits, k):
+        if self.p2:
+            return self.h.bits(nbits, k)
         buf = self._squeeze(8 * k)
         w = np.frombuffer(buf, dtype="<u8")
         return (w & np.uint64((1 << nbits) - 1)).astype(np.int64)
@@ -191,6 +224,12 @@ class Transcript:
     def grind_bytes(self, bits):
         """Proof of work on the GPU: the smallest nonce with H(state || nonce) < 2^(64-bits), sent
         (and absorbed) as 8 bytes."""
+        if self.p2:
+            from . import devtr
+            nonce = devtr.p2_grind(self.h.st, bits) if bits else 0
+            assert self.h.copy().grind_ok(nonce, bits)
+            self.send_bytes(int(nonce).to_bytes(8, "little"))
+            return nonce
         from .gpu import module
         base = self.h.copy().digest()
         bt = torch.from_numpy(np.frombuffer(base, dtype="<i4").copy()).cuda()
@@ -200,9 +239,16 @@ class Transcript:
         return nonce
 
     def verify_grind_bytes(self, bits):
+        # the nonce is exactly 8 bytes, as grind_bytes sends it: a longer message (zero or arbitrary high bytes)
+        # passed the work check but absorbed differently, a free re-draw of the challenges after it (2026-11-22
+        # audit; layers 1 and 2 enforce the 8 bytes in-circuit, p2rec)
+        if self.p2:
+            st = self.h.copy()
+            b = self.send_bytes(None)
+            return isinstance(b, (bytes, bytearray)) and len(b) == 8 and st.grind_ok(int.from_bytes(b, "little"), bits)
         base = self.h.copy().digest()
-        nonce = int.from_bytes(self.send_bytes(None), "little")
-        return self.check_grind(base, nonce, bits)
+        b = self.send_bytes(None)
+        return isinstance(b, (bytes, bytearray)) and len(b) == 8 and self.check_grind(base, int.from_bytes(b, "little"), bits)
 
     @staticmethod
     def check_grind(base_digest, nonce, bits):
@@ -211,6 +257,14 @@ class Transcript:
 
 
 _LAYER_PREFIX = re.compile(rb"(^|\|)\d+\.")
+
+
+def chal_words(k):
+    """31-bit words squeezed for k base challenges (one squeeze, values >= p rejected): the slack makes
+    a shortfall (fewer than k values below p) at most about 2^-44 likely for every k, so the draw has a
+    fixed shape (the recursive verifier needs one); on a shortfall the verifier rejects and the prover
+    starts again with another salt."""
+    return k + 8 + (k + 15) // 16
 
 
 def label_name(name):

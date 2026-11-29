@@ -1,0 +1,60 @@
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s]Loading weights:   1%|          | 4/531 [00:00<01:40,  5.23it/s]Loading weights:   1%|          | 5/531 [00:02<06:00,  1.46it/s]Loading weights:   3%|▎         | 15/531 [00:03<01:52,  4.59it/s]Loading weights:   3%|▎         | 16/531 [00:06<04:02,  2.13it/s]Loading weights:   5%|▍         | 26/531 [00:07<01:56,  4.34it/s]Loading weights:   5%|▌         | 27/531 [00:11<04:46,  1.76it/s]Loading weights:   7%|▋         | 37/531 [00:12<02:26,  3.38it/s]Loading weights:   7%|▋         | 38/531 [00:18<05:51,  1.40it/s]Loading weights:   9%|▉         | 48/531 [00:19<03:21,  2.40it/s]Loading weights:   9%|▉         | 49/531 [00:21<04:01,  2.00it/s]Loading weights:  11%|█         | 56/531 [00:22<02:45,  2.87it/s]Loading weights:  11%|█         | 59/531 [00:22<02:29,  3.15it/s]Loading weights:  11%|█▏        | 60/531 [00:24<03:32,  2.21it/s]Loading weights:  12%|█▏        | 65/531 [00:24<02:19,  3.34it/s]Loading weights:  13%|█▎        | 70/531 [00:26<02:37,  2.93it/s]Loading weights:  13%|█▎        | 71/531 [00:32<06:05,  1.26it/s]Loading weights:  15%|█▌        | 81/531 [00:34<03:20,  2.24it/s]Loading weights:  15%|█▌        | 82/531 [00:37<05:16,  1.42it/s]Loading weights:  17%|█▋        | 92/531 [00:40<03:20,  2.19it/s]Loading weights:  18%|█▊        | 93/531 [00:41<03:50,  1.90it/s]Loading weights:  19%|█▉        | 103/531 [00:42<02:05,  3.41it/s]Loading weights:  20%|█▉        | 104/531 [00:44<02:48,  2.54it/s]Loading weights:  21%|██▏       | 114/531 [00:44<01:40,  4.14it/s]Loading weights:  22%|██▏       | 115/531 [00:46<02:22,  2.91it/s]Loading weights:  24%|██▎       | 125/531 [00:47<01:28,  4.61it/s]Loading weights:  24%|██▎       | 126/531 [00:49<02:09,  3.12it/s]Loading weights:  26%|██▌       | 136/531 [00:50<01:20,  4.88it/s]Loading weights:  26%|██▌       | 137/531 [00:51<02:01,  3.23it/s]Loading weights:  28%|██▊       | 147/531 [00:52<01:16,  5.03it/s]Loading weights:  28%|██▊       | 148/531 [00:54<01:57,  3.25it/s]Loading weights:  30%|██▉       | 158/531 [00:55<01:12,  5.13it/s]Loading weights:  30%|██▉       | 159/531 [00:57<01:59,  3.11it/s]Loading weights:  32%|███▏      | 169/531 [00:57<01:08,  5.29it/s]Loading weights:  32%|███▏      | 171/531 [01:00<01:45,  3.42it/s]Loading weights:  34%|███▍      | 180/531 [01:00<01:06,  5.26it/s]Loading weights:  34%|███▍      | 182/531 [01:02<01:36,  3.60it/s]Loading weights:  36%|███▌      | 191/531 [01:03<01:06,  5.14it/s]Loading weights:  36%|███▌      | 192/531 [01:05<01:43,  3.26it/s]Loading weights:  38%|███▊      | 202/531 [01:05<01:03,  5.19it/s]Loading weights:  38%|███▊      | 203/531 [01:07<01:40,  3.26it/s]Loading weights:  40%|████      | 213/531 [01:08<01:00,  5.22it/s]Loading weights:  40%|████      | 214/531 [01:10<01:34,  3.36it/s]Loading weights:  42%|████▏     | 224/531 [01:11<00:59,  5.19it/s]Loading weights:  42%|████▏     | 225/531 [01:12<01:32,  3.29it/s]Loading weights:  44%|████▍     | 235/531 [01:13<00:56,  5.23it/s]Loading weights:  44%|████▍     | 236/531 [01:15<01:28,  3.32it/s]Loading weights:  46%|████▋     | 246/531 [01:16<00:54,  5.25it/s]Loading weights:  47%|████▋     | 247/531 [01:18<01:23,  3.39it/s]Loading weights:  48%|████▊     | 257/531 [01:18<00:52,  5.20it/s]Loading weights:  49%|████▊     | 258/531 [01:20<01:20,  3.38it/s]Loading weights:  50%|█████     | 268/531 [01:21<00:50,  5.19it/s]Loading weights:  51%|█████     | 269/531 [01:23<01:17,  3.36it/s]Loading weights:  53%|█████▎    | 279/531 [01:24<00:48,  5.18it/s]Loading weights:  53%|█████▎    | 280/531 [01:26<01:16,  3.28it/s]Loading weights:  55%|█████▍    | 290/531 [01:26<00:46,  5.22it/s]Loading weights:  55%|█████▍    | 291/531 [01:28<01:11,  3.38it/s]Loading weights:  57%|█████▋    | 301/531 [01:29<00:44,  5.19it/s]Loading weights:  57%|█████▋    | 302/531 [01:31<01:10,  3.23it/s]Loading weights:  59%|█████▉    | 312/531 [01:32<00:41,  5.25it/s]Loading weights:  59%|█████▉    | 313/531 [01:33<01:04,  3.38it/s]Loading weights:  61%|██████    | 323/531 [01:34<00:39,  5.21it/s]Loading weights:  61%|██████    | 324/531 [01:36<01:01,  3.37it/s]Loading weights:  63%|██████▎   | 334/531 [01:37<00:37,  5.20it/s]Loading weights:  63%|██████▎   | 335/531 [01:39<00:59,  3.27it/s]Loading weights:  65%|██████▍   | 345/531 [01:39<00:35,  5.23it/s]Loading weights:  65%|██████▌   | 346/531 [01:41<00:55,  3.35it/s]Loading weights:  67%|██████▋   | 356/531 [01:42<00:33,  5.16it/s]Loading weights:  67%|██████▋   | 357/531 [01:44<00:53,  3.25it/s]Loading weights:  69%|██████▉   | 367/531 [01:45<00:31,  5.21it/s]Loading weights:  69%|██████▉   | 368/531 [01:46<00:48,  3.38it/s]Loading weights:  71%|███████   | 378/531 [01:47<00:29,  5.19it/s]Loading weights:  71%|███████▏  | 379/531 [01:49<00:46,  3.26it/s]Loading weights:  73%|███████▎  | 389/531 [01:50<00:27,  5.23it/s]Loading weights:  73%|███████▎  | 390/531 [01:52<00:41,  3.39it/s]Loading weights:  75%|███████▌  | 400/531 [01:53<00:25,  5.19it/s]Loading weights:  76%|███████▌  | 401/531 [01:54<00:38,  3.36it/s]Loading weights:  77%|███████▋  | 411/531 [01:55<00:23,  5.18it/s]Loading weights:  78%|███████▊  | 412/531 [01:57<00:36,  3.25it/s]Loading weights:  79%|███████▉  | 422/531 [01:58<00:20,  5.23it/s]Loading weights:  80%|███████▉  | 423/531 [02:00<00:31,  3.40it/s]Loading weights:  82%|████████▏ | 433/531 [02:00<00:18,  5.20it/s]Loading weights:  82%|████████▏ | 434/531 [02:02<00:29,  3.27it/s]Loading weights:  84%|████████▎ | 444/531 [02:03<00:16,  5.24it/s]Loading weights:  84%|████████▍ | 445/531 [02:05<00:25,  3.39it/s]Loading weights:  86%|████████▌ | 455/531 [02:06<00:14,  5.21it/s]Loading weights:  86%|████████▌ | 456/531 [02:07<00:22,  3.34it/s]Loading weights:  88%|████████▊ | 466/531 [02:08<00:12,  5.22it/s]Loading weights:  88%|████████▊ | 467/531 [02:10<00:18,  3.38it/s]Loading weights:  90%|████████▉ | 477/531 [02:11<00:10,  5.19it/s]Loading weights:  90%|█████████ | 478/531 [02:13<00:15,  3.36it/s]Loading weights:  92%|█████████▏| 488/531 [02:13<00:08,  5.18it/s]Loading weights:  92%|█████████▏| 489/531 [02:15<00:12,  3.30it/s]Loading weights:  94%|█████████▍| 499/531 [02:16<00:06,  5.20it/s]Loading weights:  94%|█████████▍| 500/531 [02:18<00:09,  3.36it/s]Loading weights:  96%|█████████▌| 510/531 [02:19<00:04,  5.15it/s]Loading weights:  96%|█████████▌| 511/531 [02:21<00:06,  3.33it/s]Loading weights:  98%|█████████▊| 521/531 [02:21<00:01,  5.17it/s]Loading weights:  98%|█████████▊| 522/531 [02:23<00:02,  3.23it/s]Loading weights: 100%|██████████| 531/531 [02:23<00:00,  3.69it/s]
+22:08:38 BF16 loaded from /home/moonmath/.cache/huggingface/hub/models--Qwen--Qwen3-30B-A3B/snapshots/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39 in 192s, attention sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (136936 > 131072). Running this sequence through the model will result in indexing errors
+22:09:05 pg19 S=16384: 92 windows ({'file': '/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/c5e39bf32e33f9111323aa68d7d9000d22722035/data/test-00000-of-00001-29a571947c0b5ccc.parquet', 'books': 100}), tokenized in 27s
+22:09:07 bf16 pg19_16384 window 1/32: nll 35100.6851 (2.14251/token, ppl 8.5208) top1 0.5466 2.0s peak GPU 60.7 GiB
+22:09:08 bf16 pg19_16384 window 2/32: nll 51019.4734 (3.11417/token, ppl 22.5148) top1 0.4113 1.1s peak GPU 60.7 GiB
+22:09:09 bf16 pg19_16384 window 3/32: nll 41167.0616 (2.51279/token, ppl 12.3393) top1 0.4895 1.1s peak GPU 60.7 GiB
+22:09:10 bf16 pg19_16384 window 4/32: nll 49688.9098 (3.03296/token, ppl 20.7585) top1 0.4208 1.1s peak GPU 60.7 GiB
+22:09:12 bf16 pg19_16384 window 5/32: nll 37090.5782 (2.26397/token, ppl 9.6212) top1 0.4940 1.1s peak GPU 60.7 GiB
+22:09:13 bf16 pg19_16384 window 6/32: nll 37405.6738 (2.28320/token, ppl 9.8080) top1 0.5044 1.1s peak GPU 60.7 GiB
+22:09:14 bf16 pg19_16384 window 7/32: nll 41890.0364 (2.55692/token, ppl 12.8960) top1 0.4830 1.1s peak GPU 60.7 GiB
+22:09:15 bf16 pg19_16384 window 8/32: nll 41178.0565 (2.51346/token, ppl 12.3476) top1 0.4773 1.1s peak GPU 60.7 GiB
+22:09:16 bf16 pg19_16384 window 9/32: nll 28593.4014 (1.74531/token, ppl 5.7277) top1 0.5844 1.1s peak GPU 60.7 GiB
+22:09:17 bf16 pg19_16384 window 10/32: nll 43342.5602 (2.64558/token, ppl 14.0916) top1 0.4709 1.1s peak GPU 60.7 GiB
+22:09:18 bf16 pg19_16384 window 11/32: nll 40984.4674 (2.50165/token, ppl 12.2026) top1 0.4789 1.1s peak GPU 60.7 GiB
+22:09:19 bf16 pg19_16384 window 12/32: nll 39589.9348 (2.41653/token, ppl 11.2069) top1 0.5050 1.1s peak GPU 60.7 GiB
+22:09:21 bf16 pg19_16384 window 13/32: nll 41333.6893 (2.52296/token, ppl 12.4655) top1 0.4672 1.1s peak GPU 60.7 GiB
+22:09:22 bf16 pg19_16384 window 14/32: nll 37167.4377 (2.26866/token, ppl 9.6664) top1 0.5184 1.1s peak GPU 60.7 GiB
+22:09:23 bf16 pg19_16384 window 15/32: nll 39641.9406 (2.41970/token, ppl 11.2425) top1 0.4860 1.1s peak GPU 60.7 GiB
+22:09:24 bf16 pg19_16384 window 16/32: nll 39901.0150 (2.43551/token, ppl 11.4217) top1 0.4893 1.1s peak GPU 60.7 GiB
+22:09:25 bf16 pg19_16384 window 17/32: nll 39420.3277 (2.40617/token, ppl 11.0914) top1 0.4826 1.1s peak GPU 60.7 GiB
+22:09:26 bf16 pg19_16384 window 18/32: nll 40536.4324 (2.47430/token, ppl 11.8734) top1 0.4887 1.1s peak GPU 60.7 GiB
+22:09:27 bf16 pg19_16384 window 19/32: nll 30623.9326 (1.86925/token, ppl 6.4834) top1 0.6004 1.1s peak GPU 60.7 GiB
+22:09:28 bf16 pg19_16384 window 20/32: nll 41240.5675 (2.51728/token, ppl 12.3948) top1 0.4811 1.1s peak GPU 60.7 GiB
+22:09:30 bf16 pg19_16384 window 21/32: nll 39938.7191 (2.43781/token, ppl 11.4480) top1 0.4936 1.1s peak GPU 60.7 GiB
+22:09:31 bf16 pg19_16384 window 22/32: nll 39280.8451 (2.39766/token, ppl 10.9974) top1 0.5158 1.1s peak GPU 60.7 GiB
+22:09:32 bf16 pg19_16384 window 23/32: nll 31431.0175 (1.91851/token, ppl 6.8108) top1 0.5849 1.1s peak GPU 60.7 GiB
+22:09:33 bf16 pg19_16384 window 24/32: nll 43594.3839 (2.66095/token, ppl 14.3099) top1 0.4693 1.1s peak GPU 60.7 GiB
+22:09:34 bf16 pg19_16384 window 25/32: nll 32780.8430 (2.00091/token, ppl 7.3958) top1 0.5472 1.1s peak GPU 60.7 GiB
+22:09:35 bf16 pg19_16384 window 26/32: nll 42413.4325 (2.58887/token, ppl 13.3147) top1 0.4751 1.1s peak GPU 60.7 GiB
+22:09:36 bf16 pg19_16384 window 27/32: nll 40343.2276 (2.46251/token, ppl 11.7342) top1 0.4596 1.1s peak GPU 60.7 GiB
+22:09:38 bf16 pg19_16384 window 28/32: nll 39757.5775 (2.42676/token, ppl 11.3221) top1 0.5017 1.1s peak GPU 60.7 GiB
+22:09:39 bf16 pg19_16384 window 29/32: nll 38856.5493 (2.37176/token, ppl 10.7162) top1 0.5003 1.1s peak GPU 60.7 GiB
+22:09:40 bf16 pg19_16384 window 30/32: nll 35040.1823 (2.13881/token, ppl 8.4894) top1 0.5429 1.1s peak GPU 60.7 GiB
+22:09:41 bf16 pg19_16384 window 31/32: nll 36744.8169 (2.24286/token, ppl 9.4203) top1 0.5055 1.1s peak GPU 60.7 GiB
+22:09:42 bf16 pg19_16384 window 32/32: nll 32926.1098 (2.00977/token, ppl 7.4616) top1 0.5503 1.1s peak GPU 60.7 GiB
+22:09:42 RESULT bf16 pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 10.85229827801672, "se_ppl": 0.5591034757866663, "seconds": 36.856433153152466}
+	Command being timed: "python -m q17scripts.ppl_long bf16 /home/moonmath/zkbench/q17/ppl/a3b/bf16 pg19:16384:32"
+	User time (seconds): 459.12
+	System time (seconds): 190.84
+	Percent of CPU this job got: 241%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:29.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 114889184
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 223428
+	Minor (reclaiming a frame) page faults: 25560106
+	Voluntary context switches: 484642
+	Involuntary context switches: 2988
+	Swaps: 0
+	File system inputs: 119817272
+	File system outputs: 8752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

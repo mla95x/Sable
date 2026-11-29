@@ -1,0 +1,171 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   3%|▎         | 25/771 [00:00<00:03, 192.17it/s]Loading weights:   7%|▋         | 54/771 [00:00<00:02, 241.44it/s]Loading weights:  18%|█▊        | 141/771 [00:00<00:01, 486.99it/s]Loading weights:  25%|██▍       | 191/771 [00:00<00:02, 274.51it/s]Loading weights:  38%|███▊      | 292/771 [00:00<00:01, 420.18it/s]Loading weights:  45%|████▍     | 345/771 [00:01<00:01, 249.91it/s]Loading weights:  51%|█████     | 390/771 [00:01<00:01, 271.46it/s]Loading weights:  57%|█████▋    | 438/771 [00:01<00:01, 304.68it/s]Loading weights:  67%|██████▋   | 520/771 [00:01<00:00, 316.95it/s]Loading weights:  73%|███████▎  | 559/771 [00:01<00:00, 276.12it/s]Loading weights:  83%|████████▎ | 642/771 [00:01<00:00, 373.46it/s]Loading weights: 100%|██████████| 771/771 [00:02<00:00, 368.52it/s]
+  bf16 1/145 ppl=3.2314 2s
+  bf16 2/145 ppl=2.3059 3s
+  bf16 3/145 ppl=2.3390 3s
+  bf16 4/145 ppl=2.8791 4s
+  bf16 5/145 ppl=3.2575 4s
+  bf16 6/145 ppl=3.2994 4s
+  bf16 7/145 ppl=3.1605 5s
+  bf16 8/145 ppl=3.3140 5s
+  bf16 9/145 ppl=3.5033 6s
+  bf16 10/145 ppl=3.7454 6s
+  bf16 11/145 ppl=3.9284 6s
+  bf16 12/145 ppl=4.0999 7s
+  bf16 13/145 ppl=4.0873 7s
+  bf16 14/145 ppl=4.2305 8s
+  bf16 15/145 ppl=4.3153 8s
+  bf16 16/145 ppl=4.4087 8s
+  bf16 17/145 ppl=4.5452 9s
+  bf16 18/145 ppl=4.6121 9s
+  bf16 19/145 ppl=4.6851 10s
+  bf16 20/145 ppl=4.6421 10s
+  bf16 21/145 ppl=4.5459 11s
+  bf16 22/145 ppl=4.5162 11s
+  bf16 23/145 ppl=4.4724 11s
+  bf16 24/145 ppl=4.4167 12s
+  bf16 25/145 ppl=4.4043 12s
+  bf16 26/145 ppl=4.3569 13s
+  bf16 27/145 ppl=4.4406 13s
+  bf16 28/145 ppl=4.5698 13s
+  bf16 29/145 ppl=4.6407 14s
+  bf16 30/145 ppl=4.5625 14s
+  bf16 31/145 ppl=4.5140 15s
+  bf16 32/145 ppl=4.4846 15s
+  bf16 33/145 ppl=4.4418 15s
+  bf16 34/145 ppl=4.4744 16s
+  bf16 35/145 ppl=4.4895 16s
+  bf16 36/145 ppl=4.5164 17s
+  bf16 37/145 ppl=4.5051 17s
+  bf16 38/145 ppl=4.4809 17s
+  bf16 39/145 ppl=4.4647 18s
+  bf16 40/145 ppl=4.4314 18s
+  bf16 41/145 ppl=4.4181 19s
+  bf16 42/145 ppl=4.4464 19s
+  bf16 43/145 ppl=4.5036 20s
+  bf16 44/145 ppl=4.6024 20s
+  bf16 45/145 ppl=4.6591 20s
+  bf16 46/145 ppl=4.6535 21s
+  bf16 47/145 ppl=4.6464 21s
+  bf16 48/145 ppl=4.7036 22s
+  bf16 49/145 ppl=4.7547 22s
+  bf16 50/145 ppl=4.7737 22s
+  bf16 51/145 ppl=4.8227 23s
+  bf16 52/145 ppl=4.8409 23s
+  bf16 53/145 ppl=4.8460 24s
+  bf16 54/145 ppl=4.8478 24s
+  bf16 55/145 ppl=4.8420 24s
+  bf16 56/145 ppl=4.8474 25s
+  bf16 57/145 ppl=4.8308 25s
+  bf16 58/145 ppl=4.8110 26s
+  bf16 59/145 ppl=4.8140 26s
+  bf16 60/145 ppl=4.8151 27s
+  bf16 61/145 ppl=4.8319 27s
+  bf16 62/145 ppl=4.8570 27s
+  bf16 63/145 ppl=4.8907 28s
+  bf16 64/145 ppl=4.9370 28s
+  bf16 65/145 ppl=4.9345 29s
+  bf16 66/145 ppl=4.9402 29s
+  bf16 67/145 ppl=4.9635 29s
+  bf16 68/145 ppl=4.9755 30s
+  bf16 69/145 ppl=4.9840 30s
+  bf16 70/145 ppl=4.9957 31s
+  bf16 71/145 ppl=4.9882 31s
+  bf16 72/145 ppl=4.9924 32s
+  bf16 73/145 ppl=5.0233 32s
+  bf16 74/145 ppl=5.0590 32s
+  bf16 75/145 ppl=5.0737 33s
+  bf16 76/145 ppl=5.0770 33s
+  bf16 77/145 ppl=5.0853 34s
+  bf16 78/145 ppl=5.0881 34s
+  bf16 79/145 ppl=5.0875 34s
+  bf16 80/145 ppl=5.1085 35s
+  bf16 81/145 ppl=5.1074 35s
+  bf16 82/145 ppl=5.1156 36s
+  bf16 83/145 ppl=5.1087 36s
+  bf16 84/145 ppl=5.1017 36s
+  bf16 85/145 ppl=5.1020 37s
+  bf16 86/145 ppl=5.1061 37s
+  bf16 87/145 ppl=5.1053 38s
+  bf16 88/145 ppl=5.1052 38s
+  bf16 89/145 ppl=5.1232 39s
+  bf16 90/145 ppl=5.1288 39s
+  bf16 91/145 ppl=5.1354 39s
+  bf16 92/145 ppl=5.1880 40s
+  bf16 93/145 ppl=5.2392 40s
+  bf16 94/145 ppl=5.2670 41s
+  bf16 95/145 ppl=5.2977 41s
+  bf16 96/145 ppl=5.3298 41s
+  bf16 97/145 ppl=5.3474 42s
+  bf16 98/145 ppl=5.3787 42s
+  bf16 99/145 ppl=5.3836 43s
+  bf16 100/145 ppl=5.3949 43s
+  bf16 101/145 ppl=5.3735 44s
+  bf16 102/145 ppl=5.3186 44s
+  bf16 103/145 ppl=5.2561 44s
+  bf16 104/145 ppl=5.1899 45s
+  bf16 105/145 ppl=5.1293 45s
+  bf16 106/145 ppl=5.0778 46s
+  bf16 107/145 ppl=5.0745 46s
+  bf16 108/145 ppl=5.0832 46s
+  bf16 109/145 ppl=5.0829 47s
+  bf16 110/145 ppl=5.0876 47s
+  bf16 111/145 ppl=5.0890 48s
+  bf16 112/145 ppl=5.0849 48s
+  bf16 113/145 ppl=5.0812 49s
+  bf16 114/145 ppl=5.0829 49s
+  bf16 115/145 ppl=5.1015 49s
+  bf16 116/145 ppl=5.1098 50s
+  bf16 117/145 ppl=5.1241 50s
+  bf16 118/145 ppl=5.1294 51s
+  bf16 119/145 ppl=5.1375 51s
+  bf16 120/145 ppl=5.1457 51s
+  bf16 121/145 ppl=5.1595 52s
+  bf16 122/145 ppl=5.1626 52s
+  bf16 123/145 ppl=5.1614 53s
+  bf16 124/145 ppl=5.1612 53s
+  bf16 125/145 ppl=5.1690 54s
+  bf16 126/145 ppl=5.1820 54s
+  bf16 127/145 ppl=5.1901 54s
+  bf16 128/145 ppl=5.1975 55s
+  bf16 129/145 ppl=5.1991 55s
+  bf16 130/145 ppl=5.2036 56s
+  bf16 131/145 ppl=5.2063 56s
+  bf16 132/145 ppl=5.2115 56s
+  bf16 133/145 ppl=5.2015 57s
+  bf16 134/145 ppl=5.1930 57s
+  bf16 135/145 ppl=5.1939 58s
+  bf16 136/145 ppl=5.1945 58s
+  bf16 137/145 ppl=5.1854 58s
+  bf16 138/145 ppl=5.1766 59s
+  bf16 139/145 ppl=5.1720 59s
+  bf16 140/145 ppl=5.1866 60s
+  bf16 141/145 ppl=5.2063 60s
+  bf16 142/145 ppl=5.1959 61s
+  bf16 143/145 ppl=5.1615 61s
+  bf16 144/145 ppl=5.1353 61s
+  bf16 145/145 ppl=5.1508 62s
+RESULT {"name": "bf16", "windows": 145, "tokens": 296815, "ppl": 5.15080208309096, "top1": 0.619951821841888, "seconds": 61.820335388183594}
+	Command being timed: "python -m scripts.acc_attribution /home/moonmath/zkbench/acc/wiki bf16"
+	User time (seconds): 64.89
+	System time (seconds): 52.01
+	Percent of CPU this job got: 25%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:30.94
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5569340
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1078
+	Minor (reclaiming a frame) page faults: 1605792
+	Voluntary context switches: 179732
+	Involuntary context switches: 494
+	Swaps: 0
+	File system inputs: 128138440
+	File system outputs: 4824
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

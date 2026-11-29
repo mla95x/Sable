@@ -1,0 +1,56 @@
+loaded 52s
+C_W 4.4s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+wiki:0:3: decode 422s
+[run] commit done alloc=7.9 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.5 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=7.8 GiB
+[W1128 10:36:17.004956883 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": true, "prove": 1057.78, "mib": 183.07, "gpu_gib": 50.72, "host_gib": 120.44, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 0.09, "wit": 13.83, "cnt.mo": 1.93, "cnt.mlp": 5.24, "cnt.mi": 0.11, "cnt.ao": 5.86, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 4.55, "cnt.in": 1.94, "count": 19.65, "commit": 3.02, "grind": 0.32, "fin": 75.3, "mo": 216.17, "mlp": 7.3, "mi": 18.52, "ao": 63.41, "a.tdom": 78.62, "a.rowmax": 0.14, "a.accred": 0.2, "a.nd": 4.96, "a.open": 1.11, "att": 379.27, "in": 63.97, "open.W": 6.3, "seg": 1.32, "embed": 1.01, "table": 2.92, "pcs": 28.18}, "t_start": 1795861176.7, "sys": {"utime": 356.6, "stime": 131.06, "majflt": 55, "minflt": 17263635, "allocstall_normal": 99, "allocstall_movable": 0, "pgmajfault": 646, "pgscan_direct": 22493, "compact_stall": 159, "compact_fail": 123, "compact_success": 36, "thp_fault_alloc": 145, "thp_fault_fallback": 46}}
+[run] commit done alloc=6.2 GiB
+[run] prove fin
+[run] prove layer 63 alloc=6.8 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=6.5 GiB
+[W1128 10:39:47.817589944 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 181.75, "mib": 183.07, "gpu_gib": 49.08, "host_gib": 120.56, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 4.06, "wit": 20.7, "cnt.mo": 0.71, "cnt.mlp": 2.97, "cnt.mi": 0.03, "cnt.ao": 6.57, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 4.49, "cnt.in": 0.46, "count": 15.25, "commit": 4.16, "grind": 0.33, "fin": 0.32, "mo": 0.63, "mlp": 1.37, "mi": 0.58, "ao": 1.1, "a.tdom": 1.17, "a.rowmax": 0.13, "a.accred": 0.21, "a.nd": 0.5, "a.open": 1.17, "att": 4.74, "in": 1.49, "open.W": 0.17, "seg": 0.41, "embed": 0.23, "table": 2.11, "pcs": 20.12}, "t_start": 1795862234.4, "sys": {"utime": 120.23, "stime": 71.86, "majflt": 0, "minflt": 134948, "allocstall_normal": 0, "allocstall_movable": 0, "pgmajfault": 12, "pgscan_direct": 0, "compact_stall": 0, "compact_fail": 0, "compact_success": 0, "thp_fault_alloc": 42, "thp_fault_fallback": 30}}
+[run] commit done alloc=6.2 GiB
+[run] prove fin
+[run] prove layer 63 alloc=6.8 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=6.5 GiB
+[W1128 10:42:41.979686500 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 173.14, "mib": 183.07, "gpu_gib": 49.08, "host_gib": 119.77, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 4.06, "wit": 22.31, "cnt.mo": 0.7, "cnt.mlp": 3.16, "cnt.mi": 0.02, "cnt.ao": 5.97, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.98, "cnt.in": 0.29, "count": 12.13, "commit": 2.64, "grind": 0.33, "fin": 0.13, "mo": 0.39, "mlp": 1.02, "mi": 0.38, "ao": 0.67, "a.tdom": 0.61, "a.rowmax": 0.07, "a.accred": 0.1, "a.nd": 0.26, "a.open": 0.58, "att": 2.61, "in": 0.75, "open.W": 0.09, "seg": 0.22, "embed": 0.23, "table": 2.12, "pcs": 20.15}, "t_start": 1795862416.2, "sys": {"utime": 109.52, "stime": 72.06, "majflt": 0, "minflt": 109287, "allocstall_normal": 0, "allocstall_movable": 0, "pgmajfault": 4, "pgscan_direct": 0, "compact_stall": 0, "compact_fail": 0, "compact_success": 0, "thp_fault_alloc": 72, "thp_fault_fallback": 0}}
+[run] commit done alloc=6.2 GiB
+[run] prove fin
+[run] prove layer 63 alloc=6.8 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=6.5 GiB
+[W1128 10:45:34.158973476 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 172.94, "mib": 183.07, "gpu_gib": 49.08, "host_gib": 119.79, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 4.06, "wit": 22.36, "cnt.mo": 0.45, "cnt.mlp": 3.07, "cnt.mi": 0.02, "cnt.ao": 5.94, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.97, "cnt.in": 0.29, "count": 11.75, "commit": 2.62, "grind": 0.33, "fin": 0.39, "mo": 0.39, "mlp": 0.99, "mi": 0.38, "ao": 0.6, "a.tdom": 0.57, "a.rowmax": 0.06, "a.accred": 0.09, "a.nd": 0.24, "a.open": 0.54, "att": 2.27, "in": 0.77, "open.W": 0.09, "seg": 0.23, "embed": 0.31, "table": 2.13, "pcs": 20.24}, "t_start": 1795862589.3, "sys": {"utime": 110.63, "stime": 70.87, "majflt": 0, "minflt": 104774, "allocstall_normal": 0, "allocstall_movable": 0, "pgmajfault": 74, "pgscan_direct": 0, "compact_stall": 0, "compact_fail": 0, "compact_success": 0, "thp_fault_alloc": 73, "thp_fault_fallback": 0}}
+done
+	Command being timed: "env ZK_GRAPH=1 BENCH_SYS=1 BENCH_OUT=/home/moonmath/zkbench/timing/bench.jsonl python -m scripts.bench_e2e 2 4096 wiki:0:3"
+	User time (seconds): 2654.00
+	System time (seconds): 468.45
+	Percent of CPU this job got: 149%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 34:44.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 125610404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 280
+	Minor (reclaiming a frame) page faults: 54273578
+	Voluntary context switches: 70448
+	Involuntary context switches: 31550
+	Swaps: 0
+	File system inputs: 2613968
+	File system outputs: 487800
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

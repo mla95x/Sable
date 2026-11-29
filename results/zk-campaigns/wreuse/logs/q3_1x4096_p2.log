@@ -1,0 +1,12 @@
+loaded 95s
+C_W 4.5s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+wiki:0:0:verify: decode 306s
+[run] commit done alloc=7.8 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.1 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=7.7 GiB
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "warmup": true, "prove": 168.44, "mib": 182.97, "gpu_gib": 36.46, "host_gib": 82.96, "lookups": 138984120528, "chunks": 133, "times": {"setup.W": 0.1, "wit": 14.79, "cnt.mo": 0.81, "cnt.mlp": 1.1, "cnt.mi": 0.4, "cnt.ao": 3.93, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 2.34, "cnt.in": 1.59, "count": 10.18, "commit": 2.01, "grind": 0.33, "fin": 0.32, "mo": 0.54, "mlp": 0.7, "mi": 0.36, "ao": 1.11, "a.tdom": 0.96, "a.rowmax": 0.09, "a.accred": 0.15, "a.nd": 0.38, "a.open": 0.64, "att": 3.57, "in": 1.61, "open.W": 0.06, "seg": 0.99, "embed": 1.78, "table": 1.93, "pcs": 23.91}}
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "verify_gpu": 63.0}
+done

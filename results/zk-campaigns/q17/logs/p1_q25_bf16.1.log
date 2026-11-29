@@ -1,0 +1,120 @@
+Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   1%|          | 6/771 [00:00<00:29, 26.36it/s]Loading weights:  11%|█         | 84/771 [00:00<00:02, 314.60it/s]Loading weights:  19%|█▉        | 150/771 [00:00<00:01, 436.26it/s]Loading weights:  27%|██▋       | 206/771 [00:00<00:01, 330.96it/s]Loading weights:  33%|███▎      | 258/771 [00:00<00:01, 306.12it/s]Loading weights:  38%|███▊      | 296/771 [00:01<00:02, 229.05it/s]Loading weights:  44%|████▎     | 336/771 [00:01<00:01, 223.52it/s]Loading weights:  48%|████▊     | 370/771 [00:01<00:01, 218.32it/s]Loading weights:  51%|█████     | 395/771 [00:01<00:01, 193.98it/s]Loading weights:  54%|█████▍    | 417/771 [00:01<00:02, 172.21it/s]Loading weights:  62%|██████▏   | 478/771 [00:01<00:01, 255.62it/s]Loading weights:  68%|██████▊   | 527/771 [00:02<00:00, 305.53it/s]Loading weights:  77%|███████▋  | 595/771 [00:02<00:00, 347.76it/s]Loading weights: 100%|██████████| 771/771 [00:02<00:00, 340.31it/s]
+20:35:11 BF16 loaded from /home/moonmath/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 417s, attention sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+20:35:17 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 6s
+20:35:20 bf16 wiki_4096 window 1/72: nll 3201.0363 (0.78169/token, ppl 2.1852) top1 0.8186 2.8s peak GPU 63.4 GiB
+20:35:21 bf16 wiki_4096 window 2/72: nll 4903.9221 (1.19754/token, ppl 3.3120) top1 0.7153 0.8s peak GPU 63.4 GiB
+20:35:22 bf16 wiki_4096 window 3/72: nll 5843.0663 (1.42688/token, ppl 4.1657) top1 0.6606 0.8s peak GPU 63.4 GiB
+20:35:22 bf16 wiki_4096 window 4/72: nll 4716.1002 (1.15167/token, ppl 3.1635) top1 0.6999 0.8s peak GPU 63.4 GiB
+20:35:23 bf16 wiki_4096 window 5/72: nll 7108.8805 (1.73599/token, ppl 5.6745) top1 0.5839 0.8s peak GPU 63.4 GiB
+20:35:24 bf16 wiki_4096 window 6/72: nll 7312.0234 (1.78560/token, ppl 5.9631) top1 0.5724 0.8s peak GPU 63.4 GiB
+20:35:25 bf16 wiki_4096 window 7/72: nll 6414.8122 (1.56650/token, ppl 4.7898) top1 0.6161 0.8s peak GPU 63.4 GiB
+20:35:26 bf16 wiki_4096 window 8/72: nll 6939.6668 (1.69467/token, ppl 5.4448) top1 0.6000 0.8s peak GPU 63.4 GiB
+20:35:26 bf16 wiki_4096 window 9/72: nll 7439.8249 (1.81681/token, ppl 6.1522) top1 0.5629 0.8s peak GPU 63.4 GiB
+20:35:27 bf16 wiki_4096 window 10/72: nll 6000.8533 (1.46541/token, ppl 4.3293) top1 0.6735 0.8s peak GPU 63.4 GiB
+20:35:28 bf16 wiki_4096 window 11/72: nll 4557.7521 (1.11300/token, ppl 3.0435) top1 0.7172 0.8s peak GPU 63.4 GiB
+20:35:29 bf16 wiki_4096 window 12/72: nll 4541.3383 (1.10900/token, ppl 3.0313) top1 0.7099 0.8s peak GPU 63.4 GiB
+20:35:30 bf16 wiki_4096 window 13/72: nll 4841.6557 (1.18233/token, ppl 3.2620) top1 0.6918 0.8s peak GPU 63.4 GiB
+20:35:31 bf16 wiki_4096 window 14/72: nll 8486.9565 (2.07252/token, ppl 7.9448) top1 0.5502 0.8s peak GPU 63.4 GiB
+20:35:31 bf16 wiki_4096 window 15/72: nll 5939.4441 (1.45041/token, ppl 4.2649) top1 0.6601 0.8s peak GPU 63.4 GiB
+20:35:32 bf16 wiki_4096 window 16/72: nll 4843.2374 (1.18272/token, ppl 3.2632) top1 0.7057 0.8s peak GPU 63.4 GiB
+20:35:33 bf16 wiki_4096 window 17/72: nll 5777.2259 (1.41080/token, ppl 4.0992) top1 0.6464 0.8s peak GPU 63.4 GiB
+20:35:34 bf16 wiki_4096 window 18/72: nll 6320.8926 (1.54356/token, ppl 4.6812) top1 0.6425 0.8s peak GPU 63.4 GiB
+20:35:35 bf16 wiki_4096 window 19/72: nll 5323.5554 (1.30001/token, ppl 3.6693) top1 0.6828 0.8s peak GPU 63.4 GiB
+20:35:35 bf16 wiki_4096 window 20/72: nll 4933.8795 (1.20485/token, ppl 3.3363) top1 0.6650 0.8s peak GPU 63.4 GiB
+20:35:36 bf16 wiki_4096 window 21/72: nll 6212.8721 (1.51718/token, ppl 4.5594) top1 0.6344 0.8s peak GPU 63.4 GiB
+20:35:37 bf16 wiki_4096 window 22/72: nll 8814.1955 (2.15243/token, ppl 8.6057) top1 0.5214 0.8s peak GPU 63.4 GiB
+20:35:38 bf16 wiki_4096 window 23/72: nll 7065.7390 (1.72546/token, ppl 5.6151) top1 0.6081 0.8s peak GPU 63.4 GiB
+20:35:39 bf16 wiki_4096 window 24/72: nll 7056.6985 (1.72325/token, ppl 5.6027) top1 0.5976 0.8s peak GPU 63.4 GiB
+20:35:39 bf16 wiki_4096 window 25/72: nll 7512.1233 (1.83446/token, ppl 6.2618) top1 0.5797 0.8s peak GPU 63.4 GiB
+20:35:40 bf16 wiki_4096 window 26/72: nll 7395.3883 (1.80596/token, ppl 6.0858) top1 0.5834 0.8s peak GPU 63.4 GiB
+20:35:41 bf16 wiki_4096 window 27/72: nll 6325.0887 (1.54459/token, ppl 4.6860) top1 0.6349 0.8s peak GPU 63.4 GiB
+20:35:42 bf16 wiki_4096 window 28/72: nll 6162.5521 (1.50490/token, ppl 4.5037) top1 0.6220 0.8s peak GPU 63.4 GiB
+20:35:43 bf16 wiki_4096 window 29/72: nll 5196.0852 (1.26889/token, ppl 3.5569) top1 0.6637 0.8s peak GPU 63.4 GiB
+20:35:43 bf16 wiki_4096 window 30/72: nll 6382.9540 (1.55872/token, ppl 4.7527) top1 0.6295 0.8s peak GPU 63.4 GiB
+20:35:44 bf16 wiki_4096 window 31/72: nll 7180.0363 (1.75337/token, ppl 5.7740) top1 0.5895 0.8s peak GPU 63.4 GiB
+20:35:45 bf16 wiki_4096 window 32/72: nll 8160.0134 (1.99268/token, ppl 7.3351) top1 0.5389 0.8s peak GPU 63.4 GiB
+20:35:46 bf16 wiki_4096 window 33/72: nll 6409.5725 (1.56522/token, ppl 4.7837) top1 0.6308 0.8s peak GPU 63.4 GiB
+20:35:47 bf16 wiki_4096 window 34/72: nll 7316.8700 (1.78678/token, ppl 5.9702) top1 0.5773 0.8s peak GPU 63.4 GiB
+20:35:48 bf16 wiki_4096 window 35/72: nll 6944.1695 (1.69577/token, ppl 5.4508) top1 0.5875 0.8s peak GPU 63.4 GiB
+20:35:48 bf16 wiki_4096 window 36/72: nll 6288.0057 (1.53553/token, ppl 4.6438) top1 0.6589 0.8s peak GPU 63.4 GiB
+20:35:49 bf16 wiki_4096 window 37/72: nll 8237.2622 (2.01154/token, ppl 7.4748) top1 0.5512 0.8s peak GPU 63.4 GiB
+20:35:50 bf16 wiki_4096 window 38/72: nll 6924.9504 (1.69107/token, ppl 5.4253) top1 0.5966 0.8s peak GPU 63.4 GiB
+20:35:51 bf16 wiki_4096 window 39/72: nll 6791.4959 (1.65848/token, ppl 5.2513) top1 0.5902 0.8s peak GPU 63.4 GiB
+20:35:52 bf16 wiki_4096 window 40/72: nll 7040.4002 (1.71927/token, ppl 5.5804) top1 0.5961 0.8s peak GPU 63.4 GiB
+20:35:52 bf16 wiki_4096 window 41/72: nll 6607.9800 (1.61367/token, ppl 5.0212) top1 0.6139 0.8s peak GPU 63.4 GiB
+20:35:53 bf16 wiki_4096 window 42/72: nll 5838.5565 (1.42578/token, ppl 4.1611) top1 0.6562 0.8s peak GPU 63.4 GiB
+20:35:54 bf16 wiki_4096 window 43/72: nll 6555.9214 (1.60096/token, ppl 4.9578) top1 0.6149 0.8s peak GPU 63.4 GiB
+20:35:55 bf16 wiki_4096 window 44/72: nll 6367.5837 (1.55497/token, ppl 4.7349) top1 0.6039 0.8s peak GPU 63.4 GiB
+20:35:56 bf16 wiki_4096 window 45/72: nll 7286.5959 (1.77939/token, ppl 5.9262) top1 0.5690 0.8s peak GPU 63.4 GiB
+20:35:57 bf16 wiki_4096 window 46/72: nll 8567.2724 (2.09213/token, ppl 8.1022) top1 0.5277 0.8s peak GPU 63.4 GiB
+20:35:57 bf16 wiki_4096 window 47/72: nll 9411.4725 (2.29828/token, ppl 9.9571) top1 0.5096 0.8s peak GPU 63.4 GiB
+20:35:58 bf16 wiki_4096 window 48/72: nll 8871.8475 (2.16651/token, ppl 8.7277) top1 0.5214 0.8s peak GPU 63.4 GiB
+20:35:59 bf16 wiki_4096 window 49/72: nll 8394.3338 (2.04990/token, ppl 7.7671) top1 0.5443 0.8s peak GPU 63.4 GiB
+20:36:00 bf16 wiki_4096 window 50/72: nll 7168.9419 (1.75066/token, ppl 5.7584) top1 0.5814 0.8s peak GPU 63.4 GiB
+20:36:01 bf16 wiki_4096 window 51/72: nll 3516.8283 (0.85881/token, ppl 2.3604) top1 0.7978 0.8s peak GPU 63.4 GiB
+20:36:01 bf16 wiki_4096 window 52/72: nll 1288.3801 (0.31462/token, ppl 1.3697) top1 0.9219 0.8s peak GPU 63.4 GiB
+20:36:02 bf16 wiki_4096 window 53/72: nll 1560.2929 (0.38102/token, ppl 1.4638) top1 0.9077 0.8s peak GPU 63.4 GiB
+20:36:03 bf16 wiki_4096 window 54/72: nll 6729.5856 (1.64337/token, ppl 5.1726) top1 0.6203 0.8s peak GPU 63.4 GiB
+20:36:04 bf16 wiki_4096 window 55/72: nll 6670.5171 (1.62894/token, ppl 5.0985) top1 0.6027 0.8s peak GPU 63.4 GiB
+20:36:05 bf16 wiki_4096 window 56/72: nll 6365.5596 (1.55447/token, ppl 4.7326) top1 0.6212 0.8s peak GPU 63.4 GiB
+20:36:06 bf16 wiki_4096 window 57/72: nll 6133.4302 (1.49779/token, ppl 4.4718) top1 0.6427 0.8s peak GPU 63.4 GiB
+20:36:06 bf16 wiki_4096 window 58/72: nll 7597.5202 (1.85532/token, ppl 6.3937) top1 0.5919 0.8s peak GPU 63.4 GiB
+20:36:07 bf16 wiki_4096 window 59/72: nll 7342.3543 (1.79300/token, ppl 6.0075) top1 0.5756 0.8s peak GPU 63.4 GiB
+20:36:08 bf16 wiki_4096 window 60/72: nll 7192.2614 (1.75635/token, ppl 5.7913) top1 0.6000 0.8s peak GPU 63.4 GiB
+20:36:09 bf16 wiki_4096 window 61/72: nll 7186.0528 (1.75484/token, ppl 5.7825) top1 0.6066 0.8s peak GPU 63.4 GiB
+20:36:10 bf16 wiki_4096 window 62/72: nll 6429.1999 (1.57001/token, ppl 4.8067) top1 0.6300 0.8s peak GPU 63.4 GiB
+20:36:10 bf16 wiki_4096 window 63/72: nll 7295.9925 (1.78168/token, ppl 5.9398) top1 0.6127 0.8s peak GPU 63.4 GiB
+20:36:11 bf16 wiki_4096 window 64/72: nll 7106.5396 (1.73542/token, ppl 5.6713) top1 0.6020 0.8s peak GPU 63.4 GiB
+20:36:12 bf16 wiki_4096 window 65/72: nll 6696.4729 (1.63528/token, ppl 5.1309) top1 0.6007 0.8s peak GPU 63.4 GiB
+20:36:13 bf16 wiki_4096 window 66/72: nll 6907.7843 (1.68688/token, ppl 5.4026) top1 0.6261 0.8s peak GPU 63.4 GiB
+20:36:14 bf16 wiki_4096 window 67/72: nll 5451.8331 (1.33134/token, ppl 3.7861) top1 0.6674 0.8s peak GPU 63.4 GiB
+20:36:15 bf16 wiki_4096 window 68/72: nll 6558.9133 (1.60169/token, ppl 4.9614) top1 0.6354 0.8s peak GPU 63.4 GiB
+20:36:15 bf16 wiki_4096 window 69/72: nll 5409.2974 (1.32095/token, ppl 3.7470) top1 0.6794 0.8s peak GPU 63.4 GiB
+20:36:16 bf16 wiki_4096 window 70/72: nll 7028.1265 (1.71627/token, ppl 5.5637) top1 0.6149 0.8s peak GPU 63.4 GiB
+20:36:17 bf16 wiki_4096 window 71/72: nll 7073.1804 (1.72727/token, ppl 5.6253) top1 0.6107 0.8s peak GPU 63.4 GiB
+20:36:18 bf16 wiki_4096 window 72/72: nll 2907.9772 (0.71013/token, ppl 2.0343) top1 0.8125 0.8s peak GPU 63.4 GiB
+20:36:18 RESULT bf16 wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 4.765779611651312, "se_ppl": 0.2071103205648332, "seconds": 60.604079246520996}
+20:36:20 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 2s
+20:36:23 bf16 wiki_16384 window 1/18: nll 17162.8398 (1.04760/token, ppl 2.8508) top1 0.7396 3.7s peak GPU 68.2 GiB
+20:36:27 bf16 wiki_16384 window 2/18: nll 26641.6621 (1.62618/token, ppl 5.0844) top1 0.6019 3.7s peak GPU 68.2 GiB
+20:36:31 bf16 wiki_16384 window 3/18: nll 21496.1346 (1.31210/token, ppl 3.7140) top1 0.6759 3.7s peak GPU 68.2 GiB
+20:36:34 bf16 wiki_16384 window 4/18: nll 23045.0404 (1.40664/token, ppl 4.0822) top1 0.6601 3.7s peak GPU 68.2 GiB
+20:36:38 bf16 wiki_16384 window 5/18: nll 21528.0538 (1.31405/token, ppl 3.7212) top1 0.6651 3.7s peak GPU 68.2 GiB
+20:36:42 bf16 wiki_16384 window 6/18: nll 27995.7865 (1.70883/token, ppl 5.5225) top1 0.5997 3.7s peak GPU 68.2 GiB
+20:36:46 bf16 wiki_16384 window 7/18: nll 26189.7088 (1.59859/token, ppl 4.9461) top1 0.6162 3.7s peak GPU 68.2 GiB
+20:36:49 bf16 wiki_16384 window 8/18: nll 25641.0141 (1.56510/token, ppl 4.7831) top1 0.6145 3.7s peak GPU 68.2 GiB
+20:36:53 bf16 wiki_16384 window 9/18: nll 25625.3346 (1.56414/token, ppl 4.7786) top1 0.6258 3.7s peak GPU 68.2 GiB
+20:36:57 bf16 wiki_16384 window 10/18: nll 27906.7092 (1.70339/token, ppl 5.4926) top1 0.5914 3.7s peak GPU 68.2 GiB
+20:37:01 bf16 wiki_16384 window 11/18: nll 23899.5207 (1.45880/token, ppl 4.3008) top1 0.6357 3.7s peak GPU 68.2 GiB
+20:37:04 bf16 wiki_16384 window 12/18: nll 32688.3493 (1.99526/token, ppl 7.3541) top1 0.5427 3.7s peak GPU 68.2 GiB
+20:37:08 bf16 wiki_16384 window 13/18: nll 19369.9449 (1.18232/token, ppl 3.2619) top1 0.7217 3.7s peak GPU 68.2 GiB
+20:37:12 bf16 wiki_16384 window 14/18: nll 20385.0221 (1.24428/token, ppl 3.4704) top1 0.6969 3.7s peak GPU 68.2 GiB
+20:37:16 bf16 wiki_16384 window 15/18: nll 26908.7844 (1.64248/token, ppl 5.1680) top1 0.6142 3.7s peak GPU 68.2 GiB
+20:37:19 bf16 wiki_16384 window 16/18: nll 26774.1327 (1.63426/token, ppl 5.1257) top1 0.6227 3.7s peak GPU 68.2 GiB
+20:37:23 bf16 wiki_16384 window 17/18: nll 24716.1689 (1.50865/token, ppl 4.5206) top1 0.6402 3.7s peak GPU 68.2 GiB
+20:37:27 bf16 wiki_16384 window 18/18: nll 21281.3823 (1.29899/token, ppl 3.6656) top1 0.6901 3.7s peak GPU 68.2 GiB
+20:37:27 RESULT bf16 wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 4.435042600541393, "se_ppl": 0.2395020062005873, "seconds": 67.3926854133606}
+	Command being timed: "python -m q17scripts.ppl_long bf16 /home/moonmath/zkbench/q17/ppl/q25/bf16 wiki:4096 wiki:16384"
+	User time (seconds): 111.70
+	System time (seconds): 76.63
+	Percent of CPU this job got: 32%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:31.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5324060
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2367
+	Minor (reclaiming a frame) page faults: 1676592
+	Voluntary context switches: 187726
+	Involuntary context switches: 1133
+	Swaps: 0
+	File system inputs: 128731024
+	File system outputs: 10184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

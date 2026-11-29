@@ -1,0 +1,60 @@
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x4096_a
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x4096_b
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x4096_c
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x4096_d
+2026-11-28 13:16:11	q25_1x4096	cache 29G	prep 33G	outprep 4.4G
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x4096_a
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x4096_b
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x4096_c
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x4096_d
+2026-11-28 13:46:03	a3b_1x4096	cache 19G	prep 23G	outprep 3.9G
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x4096_a
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x4096_b
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x4096_c
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x4096_d
+2026-11-28 14:12:28	q3_1x4096	cache 34G	prep 40G	outprep 4.7G
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_2x4096_a
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_2x4096_b
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_2x4096_c
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_2x4096_d
+2026-11-28 14:51:31	q25_2x4096	cache 35G	prep 38G	outprep 6.9G
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x16384_a
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x16384_b
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x16384_c
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_1x16384_d
+2026-11-28 15:26:41	a3b_1x16384	cache 46G	prep 56G	outprep 12G
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_2x4096_a
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_2x4096_b
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_2x4096_c
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_2x4096_d
+2026-11-28 15:45:08	a3b_2x4096	cache 23G	prep 26G	outprep 6.3G
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_2x4096_a
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_2x4096_b
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_2x4096_c
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_2x4096_d
+2026-11-28 17:04:37	q3_2x4096	cache 42G	prep 49G	outprep 8.0G
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_4x4096_a
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_4x4096_b
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_4x4096_c
+2.1G	/home/moonmath/zkbench/q17/e2e/runs/a3b_4x4096_d
+2026-11-28 18:02:09	a3b_4x4096	cache 29G	prep 34G	outprep 12G
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_4x4096_a
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_4x4096_b
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_4x4096_c
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_4x4096_d
+2026-11-28 19:49:50	q3_4x4096	cache 60G	prep 75G	outprep 15G
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_4x4096_a
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_4x4096_b
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_4x4096_c
+4.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_4x4096_d
+2026-11-28 20:27:45	q25_4x4096	cache 51G	prep 65G	outprep 15G
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x16384_a
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x16384_b
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x16384_c
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q25_1x16384_d
+2026-11-29 01:49:58	q25_1x16384	cache 84G	prep 103G	outprep 14G
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x16384_a
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x16384_b
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x16384_c
+8.1G	/home/moonmath/zkbench/q17/e2e/runs/q3_1x16384_d
+2026-11-29 06:18:53	q3_1x16384	cache 106G	prep 135G	outprep 16G

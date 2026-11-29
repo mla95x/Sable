@@ -1,0 +1,59 @@
+21:38:42 F_O loaded from /home/moonmath/zkbench/fo/sable_qwen3_30b_a3b_FO_qks.pt in 70s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (136936 > 131072). Running this sequence through the model will result in indexing errors
+21:39:04 pg19 S=16384: 92 windows ({'file': '/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/c5e39bf32e33f9111323aa68d7d9000d22722035/data/test-00000-of-00001-29a571947c0b5ccc.parquet', 'books': 100}), tokenized in 22s
+21:39:53 fo pg19_16384 window 1/32: nll 36309.1559 (2.21627/token, ppl 9.1731) top1 0.5268 48.6s peak GPU 39.3 GiB
+21:40:41 fo pg19_16384 window 2/32: nll 52230.0771 (3.18807/token, ppl 24.2415) top1 0.3947 48.6s peak GPU 39.3 GiB
+21:41:31 fo pg19_16384 window 3/32: nll 41929.0413 (2.55930/token, ppl 12.9268) top1 0.4756 50.0s peak GPU 39.3 GiB
+21:42:19 fo pg19_16384 window 4/32: nll 51139.1164 (3.12147/token, ppl 22.6798) top1 0.4062 47.8s peak GPU 39.3 GiB
+21:43:07 fo pg19_16384 window 5/32: nll 37879.5226 (2.31212/token, ppl 10.0958) top1 0.4779 47.7s peak GPU 39.3 GiB
+21:43:56 fo pg19_16384 window 6/32: nll 37992.4479 (2.31902/token, ppl 10.1657) top1 0.4907 49.4s peak GPU 39.3 GiB
+21:44:45 fo pg19_16384 window 7/32: nll 43367.1734 (2.64708/token, ppl 14.1128) top1 0.4626 48.6s peak GPU 39.3 GiB
+21:45:33 fo pg19_16384 window 8/32: nll 42224.1410 (2.57731/token, ppl 13.1617) top1 0.4582 48.3s peak GPU 39.3 GiB
+21:46:23 fo pg19_16384 window 9/32: nll 29397.2088 (1.79437/token, ppl 6.0157) top1 0.5653 49.6s peak GPU 39.3 GiB
+21:47:12 fo pg19_16384 window 10/32: nll 44569.2579 (2.72046/token, ppl 15.1873) top1 0.4529 49.4s peak GPU 39.3 GiB
+21:48:02 fo pg19_16384 window 11/32: nll 42331.0875 (2.58384/token, ppl 13.2479) top1 0.4562 49.7s peak GPU 39.3 GiB
+21:48:52 fo pg19_16384 window 12/32: nll 40747.9067 (2.48721/token, ppl 12.0276) top1 0.4861 50.3s peak GPU 39.3 GiB
+21:49:42 fo pg19_16384 window 13/32: nll 42283.2589 (2.58092/token, ppl 13.2093) top1 0.4525 49.9s peak GPU 39.3 GiB
+21:50:32 fo pg19_16384 window 14/32: nll 38363.9508 (2.34169/token, ppl 10.3988) top1 0.4987 49.7s peak GPU 39.3 GiB
+21:51:22 fo pg19_16384 window 15/32: nll 40525.0425 (2.47360/token, ppl 11.8651) top1 0.4695 50.0s peak GPU 39.3 GiB
+21:52:11 fo pg19_16384 window 16/32: nll 41015.5014 (2.50354/token, ppl 12.2257) top1 0.4690 49.8s peak GPU 39.3 GiB
+21:53:00 fo pg19_16384 window 17/32: nll 40123.5648 (2.44910/token, ppl 11.5779) top1 0.4699 49.1s peak GPU 39.3 GiB
+21:53:50 fo pg19_16384 window 18/32: nll 41575.6027 (2.53773/token, ppl 12.6509) top1 0.4699 49.4s peak GPU 39.3 GiB
+21:54:38 fo pg19_16384 window 19/32: nll 31696.0275 (1.93469/token, ppl 6.9219) top1 0.5775 48.7s peak GPU 39.3 GiB
+21:55:27 fo pg19_16384 window 20/32: nll 41988.0160 (2.56290/token, ppl 12.9734) top1 0.4629 48.7s peak GPU 39.3 GiB
+21:56:17 fo pg19_16384 window 21/32: nll 41086.3098 (2.50786/token, ppl 12.2787) top1 0.4742 49.8s peak GPU 39.3 GiB
+21:57:05 fo pg19_16384 window 22/32: nll 40666.2577 (2.48222/token, ppl 11.9678) top1 0.4942 48.0s peak GPU 39.3 GiB
+21:57:53 fo pg19_16384 window 23/32: nll 32453.0228 (1.98090/token, ppl 7.2492) top1 0.5639 48.0s peak GPU 39.3 GiB
+21:58:41 fo pg19_16384 window 24/32: nll 44554.3183 (2.71955/token, ppl 15.1734) top1 0.4519 48.0s peak GPU 39.3 GiB
+21:59:30 fo pg19_16384 window 25/32: nll 33570.0410 (2.04908/token, ppl 7.7607) top1 0.5268 48.9s peak GPU 39.3 GiB
+22:00:18 fo pg19_16384 window 26/32: nll 44061.2587 (2.68945/token, ppl 14.7236) top1 0.4522 47.7s peak GPU 39.3 GiB
+22:01:05 fo pg19_16384 window 27/32: nll 41166.6928 (2.51277/token, ppl 12.3390) top1 0.4463 47.5s peak GPU 39.3 GiB
+22:01:55 fo pg19_16384 window 28/32: nll 40951.7369 (2.49965/token, ppl 12.1782) top1 0.4798 50.0s peak GPU 39.3 GiB
+22:02:42 fo pg19_16384 window 29/32: nll 39923.6877 (2.43690/token, ppl 11.4375) top1 0.4835 47.2s peak GPU 39.3 GiB
+22:03:30 fo pg19_16384 window 30/32: nll 36185.5218 (2.20872/token, ppl 9.1041) top1 0.5202 47.7s peak GPU 39.3 GiB
+22:04:18 fo pg19_16384 window 31/32: nll 37984.8033 (2.31855/token, ppl 10.1609) top1 0.4877 48.1s peak GPU 39.3 GiB
+22:05:07 fo pg19_16384 window 32/32: nll 33555.8857 (2.04821/token, ppl 7.7540) top1 0.5356 48.9s peak GPU 39.3 GiB
+22:05:07 RESULT fo pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 11.575520859678088, "se_ppl": 0.6097590904771597, "seconds": 1562.8833799362183}
+	Command being timed: "python -m q17scripts.ppl_long fo /home/moonmath/zkbench/q17/ppl/a3b/fo pg19:16384:32"
+	User time (seconds): 1594.09
+	System time (seconds): 26.14
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 27:40.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 31670796
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 42
+	Minor (reclaiming a frame) page faults: 8077982
+	Voluntary context switches: 39735
+	Involuntary context switches: 13163
+	Swaps: 0
+	File system inputs: 59571728
+	File system outputs: 8840
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

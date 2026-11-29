@@ -1,0 +1,52 @@
+%% tab:e2e (q17 runs b, c, d; main from q16)
+Qwen2.5-32B & \(1 \times 4\)K & \(109.5\) & \(8\) & \(18.2\) & \(2.8\) & \(2.8\) & \(2.6\) & \(35\) & \(34\text{--}35\) & \(144\) & \(1.32\) & \(144\) \\
+ & \(2 \times 4\)K & \(172.2\) & \(9\) & \(15.9\) & \(4.8\) & \(3.2\) & \(5.5\) & \(39\) & \(38\text{--}39\) & \(211\) & \(1.22\) & \(105\) \\
+ & \(4 \times 4\)K & \(284.9\) & \(13\) & \(31.0\) & \(9.9\) & \(4.2\) & \(10.9\) & \(69\) & \(67\text{--}70\) & \(354\) & \(1.24\) & \(88\) \\
+ & \(1 \times 16\)K & \(461.7\) & \(22\) & \(41.0\) & \(18.7\) & \(4.8\) & \(3.7\) & \(89\) & \(85\text{--}151\) & \(551\) & \(1.19\) & \(551\) \\
+\addlinespace
+Qwen3-32B & \(1 \times 4\)K & \(143.0\) & \(10\) & \(20.8\) & \(2.9\) & \(3.0\) & \(2.7\) & \(40\) & \(39\text{--}40\) & \(183\) & \(1.28\) & \(183\) \\
+ & \(2 \times 4\)K & \(214.4\) & \(12\) & \(24.9\) & \(5.1\) & \(3.0\) & \(5.4\) & \(50\) & \(49\text{--}51\) & \(264\) & \(1.23\) & \(132\) \\
+ & \(4 \times 4\)K & \(380.4\) & \(17\) & \(31.7\) & \(10.8\) & \(5.1\) & \(10.9\) & \(76\) & \(73\text{--}78\) & \(457\) & \(1.20\) & \(114\) \\
+ & \(1 \times 16\)K & \(712.6\) & \(29\) & \(59.5\) & \(20.0\) & \(5.0\) & \(4.3\) & \(125\) & \(113\text{--}180\) & \(837\) & \(1.17\) & \(837\) \\
+\addlinespace
+Qwen3-30B-A3B & \(1 \times 4\)K & \(98.9\) & \(6\) & \(13.1\) & \(2.3\) & \(2.6\) & \(2.5\) & \(27\) & \(26\text{--}27\) & \(126\) & \(1.27\) & \(126\) \\
+ & \(2 \times 4\)K & \(131.7\) & \(7\) & \(15.2\) & \(3.6\) & \(4.7\) & \(5.5\) & \(36\) & \(36\text{--}37\) & \(168\) & \(1.27\) & \(84\) \\
+ & \(4 \times 4\)K & \(198.2\) & \(9\) & \(16.5\) & \(7.8\) & \(4.4\) & \(10.9\) & \(49\) & \(48\text{--}49\) & \(247\) & \(1.25\) & \(62\) \\
+ & \(1 \times 16\)K & \(292.9\) & \(13\) & \(25.8\) & \(8.2\) & \(4.3\) & \(2.6\) & \(54\) & \(54\) & \(347\) & \(1.18\) & \(347\) \\
+
+recursion over main (x - 1): 17% to 32%
+per pair x: {'q25_1x4096': 1.315, 'q25_2x4096': 1.225, 'q25_4x4096': 1.242, 'q25_1x16384': 1.194, 'q3_1x4096': 1.276, 'q3_2x4096': 1.231, 'q3_4x4096': 1.201, 'q3_1x16384': 1.175, 'a3b_1x4096': 1.273, 'a3b_2x4096': 1.275, 'a3b_4x4096': 1.245, 'a3b_1x16384': 1.184}
+recursion medians: {'q25_1x4096': 34.5, 'q25_2x4096': 38.7, 'q25_4x4096': 69.0, 'q25_1x16384': 89.4, 'q3_1x4096': 39.5, 'q3_2x4096': 49.5, 'q3_4x4096': 76.3, 'q3_1x16384': 124.6, 'a3b_1x4096': 27.0, 'a3b_2x4096': 36.2, 'a3b_4x4096': 48.6, 'a3b_1x16384': 54.0}
+recursion ranges: {'q25_1x4096': (33.6, 34.5), 'q25_2x4096': (37.6, 38.7), 'q25_4x4096': (67.1, 70.3), 'q25_1x16384': (84.7, 151.1), 'q3_1x4096': (38.5, 39.6), 'q3_2x4096': (49.1, 51.0), 'q3_4x4096': (73.2, 78.4), 'q3_1x16384': (112.6, 179.7), 'a3b_1x4096': (26.3, 27.4), 'a3b_2x4096': (35.9, 36.9), 'a3b_4x4096': (48.2, 49.2), 'a3b_1x16384': (53.5, 54.1)}
+l2 build per run: {'q25_1x4096': [2.4, 2.8, 2.8], 'q25_2x4096': [5.0, 4.8, 4.8], 'q25_4x4096': [9.9, 9.3, 10.0], 'q25_1x16384': [72.4, 12.6, 18.7], 'q3_1x4096': [3.0, 2.9, 2.7], 'q3_2x4096': [5.4, 4.5, 5.1], 'q3_4x4096': [11.4, 10.8, 9.3], 'q3_1x16384': [78.7, 20.0, 16.4], 'a3b_1x4096': [2.2, 2.3, 2.4], 'a3b_2x4096': [3.6, 3.5, 3.8], 'a3b_4x4096': [7.8, 7.4, 7.9], 'a3b_1x16384': [8.2, 8.0, 8.4]}
+relative spread of recursion (max-min)/median: {'q25_1x4096': 0.026, 'q25_2x4096': 0.028, 'q25_4x4096': 0.046, 'q25_1x16384': 0.743, 'q3_1x4096': 0.028, 'q3_2x4096': 0.038, 'q3_4x4096': 0.068, 'q3_1x16384': 0.539, 'a3b_1x4096': 0.041, 'a3b_2x4096': 0.028, 'a3b_4x4096': 0.021, 'a3b_1x16384': 0.011}
+largest deviation of a run from the median: {'q25_1x4096': 0.026, 'q25_2x4096': 0.028, 'q25_4x4096': 0.028, 'q25_1x16384': 0.69, 'q3_1x4096': 0.025, 'q3_2x4096': 0.03, 'q3_4x4096': 0.041, 'q3_1x16384': 0.442, 'a3b_1x4096': 0.026, 'a3b_2x4096': 0.019, 'a3b_4x4096': 0.012, 'a3b_1x16384': 0.009}
+a3b_1x16384 run_b: l1 build 13.0 prove(warm) 25.8 | l2 build 8.2 prove(warm) 4.3 | final 2.7 | recursion 54.0 | wall 144.73 s, peak RSS 58.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 10 s, stime 7 s
+a3b_1x16384 run_c: l1 build 13.0 prove(warm) 26.1 | l2 build 8.0 prove(warm) 4.4 | final 2.6 | recursion 54.1 | wall 141.88 s, peak RSS 58.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 10 s, stime 6 s
+a3b_1x16384 run_d: l1 build 13.0 prove(warm) 25.4 | l2 build 8.4 prove(warm) 4.2 | final 2.5 | recursion 53.5 | wall 143.72 s, peak RSS 58.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 10 s, stime 7 s
+q25_1x16384 run_b: l1 build 26.0 prove(warm) 40.9 | l2 build 72.4 prove(warm) 4.8 | final 7.0 | recursion 151.1 | wall 493.17 s, peak RSS 100.3 GiB | l2 build interval: majflt 291, read 7.4 GiB, compact_stall 0, utime 17 s, stime 15 s
+q25_1x16384 run_c: l1 build 22.0 prove(warm) 41.6 | l2 build 12.6 prove(warm) 4.8 | final 3.7 | recursion 84.7 | wall 220.28 s, peak RSS 100.3 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 17 s, stime 14 s
+q25_1x16384 run_d: l1 build 22.0 prove(warm) 41.0 | l2 build 18.7 prove(warm) 4.8 | final 2.9 | recursion 89.4 | wall 244.29 s, peak RSS 100.3 GiB | l2 build interval: majflt 0, read 4.2 GiB, compact_stall 0, utime 17 s, stime 15 s
+q3_1x16384 run_b: l1 build 29.0 prove(warm) 59.5 | l2 build 78.7 prove(warm) 5.0 | final 7.5 | recursion 179.7 | wall 430.37 s, peak RSS 133.2 GiB | l2 build interval: majflt 350, read 8.6 GiB, compact_stall 0, utime 21 s, stime 21 s
+q3_1x16384 run_c: l1 build 36.0 prove(warm) 59.3 | l2 build 20.0 prove(warm) 5.0 | final 4.3 | recursion 124.6 | wall 452.48 s, peak RSS 133.2 GiB | l2 build interval: majflt 1, read 4.6 GiB, compact_stall 0, utime 18 s, stime 13 s
+q3_1x16384 run_d: l1 build 26.0 prove(warm) 60.6 | l2 build 16.4 prove(warm) 5.3 | final 4.3 | recursion 112.6 | wall 351.25 s, peak RSS 133.2 GiB | l2 build interval: majflt 0, read 0.1 GiB, compact_stall 0, utime 21 s, stime 16 s
+
+proofs % of main: 9.4 to 21.5
+l1b % of main: 4.1 to 7.3
+ob % of main: 2.2 to 4.5
+final layer per client (build + warm proof): 2.5 to 4.3 s
+final-layer warm proof: 2.1 to 2.7 s
+pipeline per batch: 126 to 837 s
+builds vs proofs (s): {'q25_1x4096': (11.0, 23.5), 'q25_2x4096': (14.4, 24.1), 'q25_4x4096': (24.3, 45.0), 'q25_1x16384': (41.1, 48.3), 'q3_1x4096': (13.2, 26.3), 'q3_2x4096': (17.7, 32.8), 'q3_4x4096': (29.1, 46.5), 'q3_1x16384': (51.1, 67.0), 'a3b_1x4096': (8.5, 17.9), 'a3b_2x4096': (11.0, 24.9), 'a3b_4x4096': (18.0, 30.6), 'a3b_1x16384': (21.5, 32.5)}
+q25: per-seq gain 4x4K/1x4K 1.63, 2x4K/1x4K 1.37; 1x4K without final layer 141 s
+q3: per-seq gain 4x4K/1x4K 1.60, 2x4K/1x4K 1.38; 1x4K without final layer 180 s
+a3b: per-seq gain 4x4K/1x4K 2.04, 2x4K/1x4K 1.50; 1x4K without final layer 123 s
+pipeline per sequence over FP8 serving time (3,300 positions/s): 50 to 169
+
+q25: baseline 141.4 s/seq; zk 4x4K 88.5 (factor 1.60), 2x4K 105.4 (factor 1.34); final layer at 1x4K 2.60 s
+q3: baseline 179.7 s/seq; zk 4x4K 114.2 (factor 1.57), 2x4K 132.0 (factor 1.36); final layer at 1x4K 2.70 s
+a3b: baseline 123.3 s/seq; zk 4x4K 61.7 (factor 2.00), 2x4K 83.9 (factor 1.47); final layer at 1x4K 2.50 s
+USD per million positions at 2.50/GPU-hour: 10.5 to 35.5
+
+layer-1 permutation chain (median per pair): 4.3 to 12.3 s; outer layers: 0.3 to 1.2 s
+layer-2 fill algebra step per run: {'q25_1x4096': [0.4, 0.4, 0.4], 'q25_2x4096': [0.7, 0.7, 0.7], 'q25_4x4096': [1.4, 1.4, 1.4], 'q25_1x16384': [41.3, 2.8, 1.7], 'q3_1x4096': [0.5, 0.5, 0.5], 'q3_2x4096': [0.8, 0.8, 0.8], 'q3_4x4096': [1.5, 1.5, 1.5], 'q3_1x16384': [40.9, 1.9, 3.8], 'a3b_1x4096': [0.4, 0.4, 0.4], 'a3b_2x4096': [0.6, 0.6, 0.6], 'a3b_4x4096': [1.3, 1.2, 1.2], 'a3b_1x16384': [1.4, 1.5, 1.5]}

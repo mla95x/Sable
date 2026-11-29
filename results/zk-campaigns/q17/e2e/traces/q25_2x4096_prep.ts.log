@@ -1,0 +1,64 @@
+1795875168.314 load structure 3s (recorded statement is this proof's: True)
+1795875285.537     [build] Poseidon2: 117.2s, RSS 9.8 GiB
+1795875470.415     [build] node values on the GPU (per-shape inputs): shape arrays 172.04s, sources 6.06s, levels (saved) 3.98s, upload 2.53s, kernel 0.24s
+1795875470.657     [build] node values: 185.1s, RSS 22.9 GiB
+1795875731.126     [build] algebra: 260.5s, RSS 35.0 GiB
+1795875758.209   [prep] capturing p2perm0 (27s)
+1795875765.970   [prep] capturing p2perm1 (35s)
+1795875766.017   [prep] capturing p2perm2 (35s)
+1795875766.056   [prep] capturing p2perm3 (35s)
+1795875766.094   [prep] capturing p2perm4 (35s)
+1795875766.131   [prep] capturing p2perm5 (35s)
+1795875769.817   [prep] capturing p2const (39s)
+1795875769.959   [prep] capturing p2pub (39s)
+1795875770.224   [prep] capturing p2elem (39s)
+1795876167.223   [prep] capturing p2words (436s)
+1795876169.372   [prep] capturing p2limb (438s)
+1795876171.229   [prep] capturing p2chal (440s)
+1795876171.387   [prep] capturing p2dec (440s)
+1795876171.442   [prep] capturing p2root (440s)
+1795876171.454   [prep] capturing p2table (440s)
+1795876173.572   [prep] capturing alglin (442s)
+1795876341.915   [prep] capturing algmul4 (611s)
+1795876344.870   [prep] capturing algmul8 (614s)
+1795876347.215   [prep] capturing algbmul (616s)
+1795876351.055   [prep] capturing alginv (620s)
+1795876430.232   [prep] capturing algsrc (699s)
+1795876451.181   [prep] capturing algsel (720s)
+1795876452.993   [prep] capturing algrelay (722s)
+1795876453.069   [prep] capturing algassert (722s)
+1795876453.075   [prep] captured 24 domains, 242 fixed columns (11.8 GiB) in 722s
+1795876453.075     [build] capture (once per shape): 721.9s, RSS 45.8 GiB
+1795876455.146     [build] assemble: 2.1s, RSS 45.9 GiB
+1795876455.146   build from the per-shape skeleton 1287s, 67 domains, 13.1G cells
+1795876455.148 build 1287s, peak RSS 48 GiB
+1795876456.431 /home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+1795876456.431   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+1795876459.178 setup (verification key, once per shape) 3s
+1795876477.641 layer-1 prove 18s, proof 6.0 MiB (57,987 messages)
+1795876477.667 layer-1 transcript sha256 5165d07df95d0ae6
+1795876483.121 layer-1 verify 3.7s: True
+1795876500.634 layer-1 prove (warm) 18s
+1795876502.341 	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=/home/moonmath/zkbench/q17/e2e/prep/q25_2x4096 python -m scripts.layer1_cached prove /home/moonmath/zkbench/q16/chains/q25_2x4096 /home/moonmath/zkbench/q17/e2e/cache/cache_q25_2x4096.pkl /home/moonmath/zkbench/q17/e2e/store/q25_2x4096"
+1795876502.341 	User time (seconds): 284.81
+1795876502.341 	System time (seconds): 128.61
+1795876502.341 	Percent of CPU this job got: 30%
+1795876502.341 	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:27.27
+1795876502.341 	Average shared text size (kbytes): 0
+1795876502.341 	Average unshared data size (kbytes): 0
+1795876502.341 	Average stack size (kbytes): 0
+1795876502.341 	Average total size (kbytes): 0
+1795876502.341 	Maximum resident set size (kbytes): 50628980
+1795876502.341 	Average resident set size (kbytes): 0
+1795876502.342 	Major (requiring I/O) page faults: 241743
+1795876502.342 	Minor (reclaiming a frame) page faults: 4616049
+1795876502.342 	Voluntary context switches: 420352
+1795876502.342 	Involuntary context switches: 2129
+1795876502.342 	Swaps: 0
+1795876502.342 	File system inputs: 66333352
+1795876502.342 	File system outputs: 79234584
+1795876502.342 	Socket messages sent: 0
+1795876502.342 	Socket messages received: 0
+1795876502.342 	Signals delivered: 0
+1795876502.342 	Page size (bytes): 4096
+1795876502.342 	Exit status: 0

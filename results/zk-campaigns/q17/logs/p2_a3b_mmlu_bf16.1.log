@@ -1,0 +1,473 @@
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s]Loading weights:   1%|          | 5/531 [00:00<00:32, 16.36it/s]Loading weights:   3%|▎         | 15/531 [00:00<00:13, 38.69it/s]Loading weights:   4%|▍         | 21/531 [00:00<00:16, 30.62it/s]Loading weights:   5%|▌         | 27/531 [00:00<00:16, 30.24it/s]Loading weights:   7%|▋         | 38/531 [00:01<00:12, 39.92it/s]Loading weights:   9%|▉         | 49/531 [00:01<00:10, 45.62it/s]Loading weights:  11%|█▏        | 60/531 [00:01<00:09, 49.63it/s]Loading weights:  13%|█▎        | 71/531 [00:01<00:08, 54.14it/s]Loading weights:  15%|█▌        | 82/531 [00:01<00:07, 58.94it/s]Loading weights:  18%|█▊        | 93/531 [00:01<00:07, 62.48it/s]Loading weights:  20%|█▉        | 104/531 [00:02<00:06, 64.62it/s]Loading weights:  22%|██▏       | 115/531 [00:02<00:11, 36.98it/s]Loading weights:  24%|██▎       | 126/531 [00:02<00:09, 41.88it/s]Loading weights:  26%|██▌       | 137/531 [00:03<00:08, 44.96it/s]Loading weights:  28%|██▊       | 148/531 [00:03<00:07, 49.30it/s]Loading weights:  30%|██▉       | 159/531 [00:03<00:07, 52.31it/s]Loading weights:  32%|███▏      | 170/531 [00:03<00:06, 53.98it/s]Loading weights:  34%|███▍      | 181/531 [00:03<00:06, 56.44it/s]Loading weights:  36%|███▌      | 192/531 [00:04<00:06, 51.99it/s]Loading weights:  38%|███▊      | 203/531 [00:04<00:05, 54.72it/s]Loading weights:  40%|████      | 214/531 [00:04<00:05, 58.42it/s]Loading weights:  42%|████▏     | 225/531 [00:04<00:05, 60.77it/s]Loading weights:  44%|████▍     | 236/531 [00:04<00:05, 51.90it/s]Loading weights:  47%|████▋     | 247/531 [00:04<00:05, 54.73it/s]Loading weights:  49%|████▊     | 258/531 [00:05<00:04, 58.05it/s]Loading weights:  51%|█████     | 269/531 [00:05<00:05, 51.11it/s]Loading weights:  53%|█████▎    | 280/531 [00:05<00:04, 54.13it/s]Loading weights:  55%|█████▍    | 291/531 [00:05<00:04, 57.27it/s]Loading weights:  57%|█████▋    | 302/531 [00:05<00:03, 59.46it/s]Loading weights:  59%|█████▉    | 313/531 [00:06<00:03, 60.15it/s]Loading weights:  61%|██████    | 324/531 [00:06<00:03, 60.87it/s]Loading weights:  63%|██████▎   | 335/531 [00:06<00:03, 61.62it/s]Loading weights:  65%|██████▌   | 346/531 [00:06<00:03, 61.36it/s]Loading weights:  67%|██████▋   | 357/531 [00:06<00:02, 61.76it/s]Loading weights:  69%|██████▉   | 368/531 [00:07<00:02, 61.26it/s]Loading weights:  71%|███████▏  | 379/531 [00:07<00:02, 61.35it/s]Loading weights:  73%|███████▎  | 390/531 [00:07<00:02, 62.05it/s]Loading weights:  76%|███████▌  | 401/531 [00:07<00:02, 62.48it/s]Loading weights:  78%|███████▊  | 412/531 [00:07<00:01, 62.68it/s]Loading weights:  80%|███████▉  | 423/531 [00:07<00:01, 62.26it/s]Loading weights:  82%|████████▏ | 434/531 [00:08<00:01, 62.46it/s]Loading weights:  84%|████████▍ | 445/531 [00:08<00:01, 63.10it/s]Loading weights:  86%|████████▌ | 456/531 [00:08<00:01, 62.70it/s]Loading weights:  88%|████████▊ | 467/531 [00:08<00:01, 63.40it/s]Loading weights:  90%|█████████ | 478/531 [00:08<00:00, 63.34it/s]Loading weights:  92%|█████████▏| 489/531 [00:09<00:01, 28.96it/s]Loading weights:  94%|█████████▍| 499/531 [00:09<00:01, 29.19it/s]Loading weights:  95%|█████████▍| 504/531 [00:11<00:01, 14.05it/s]Loading weights:  96%|█████████▌| 510/531 [00:25<00:12,  1.73it/s]Loading weights:  96%|█████████▌| 511/531 [00:42<00:27,  1.39s/it]Loading weights:  98%|█████████▊| 521/531 [00:42<00:08,  1.18it/s]Loading weights:  99%|█████████▊| 524/531 [00:43<00:05,  1.31it/s]Loading weights: 100%|██████████| 531/531 [00:43<00:00, 12.12it/s]
+  mmlu 32/14042 acc=0.9062 20s
+  mmlu 64/14042 acc=0.9531 21s
+  mmlu 96/14042 acc=0.9375 21s
+  mmlu 128/14042 acc=0.9453 21s
+  mmlu 160/14042 acc=0.9500 22s
+  mmlu 192/14042 acc=0.9375 22s
+  mmlu 224/14042 acc=0.9286 23s
+  mmlu 256/14042 acc=0.9219 23s
+  mmlu 288/14042 acc=0.9201 24s
+  mmlu 320/14042 acc=0.9250 24s
+  mmlu 352/14042 acc=0.9233 25s
+  mmlu 384/14042 acc=0.9193 25s
+  mmlu 416/14042 acc=0.9087 26s
+  mmlu 448/14042 acc=0.9040 26s
+  mmlu 480/14042 acc=0.9083 27s
+  mmlu 512/14042 acc=0.9062 27s
+  mmlu 544/14042 acc=0.9044 28s
+  mmlu 576/14042 acc=0.9045 28s
+  mmlu 608/14042 acc=0.9013 29s
+  mmlu 640/14042 acc=0.8984 29s
+  mmlu 672/14042 acc=0.8988 30s
+  mmlu 704/14042 acc=0.8920 30s
+  mmlu 736/14042 acc=0.8913 31s
+  mmlu 768/14042 acc=0.8867 31s
+  mmlu 800/14042 acc=0.8850 32s
+  mmlu 832/14042 acc=0.8822 33s
+  mmlu 864/14042 acc=0.8796 33s
+  mmlu 896/14042 acc=0.8772 34s
+  mmlu 928/14042 acc=0.8761 34s
+  mmlu 960/14042 acc=0.8729 35s
+  mmlu 992/14042 acc=0.8740 36s
+  mmlu 1024/14042 acc=0.8750 36s
+  mmlu 1056/14042 acc=0.8778 37s
+  mmlu 1088/14042 acc=0.8768 38s
+  mmlu 1120/14042 acc=0.8759 39s
+  mmlu 1152/14042 acc=0.8759 39s
+  mmlu 1184/14042 acc=0.8792 40s
+  mmlu 1216/14042 acc=0.8799 41s
+  mmlu 1248/14042 acc=0.8798 42s
+  mmlu 1280/14042 acc=0.8781 42s
+  mmlu 1312/14042 acc=0.8758 43s
+  mmlu 1344/14042 acc=0.8765 44s
+  mmlu 1376/14042 acc=0.8765 45s
+  mmlu 1408/14042 acc=0.8764 45s
+  mmlu 1440/14042 acc=0.8750 46s
+  mmlu 1472/14042 acc=0.8757 47s
+  mmlu 1504/14042 acc=0.8763 48s
+  mmlu 1536/14042 acc=0.8757 48s
+  mmlu 1568/14042 acc=0.8737 49s
+  mmlu 1600/14042 acc=0.8712 50s
+  mmlu 1632/14042 acc=0.8707 51s
+  mmlu 1664/14042 acc=0.8708 51s
+  mmlu 1696/14042 acc=0.8697 52s
+  mmlu 1728/14042 acc=0.8657 53s
+  mmlu 1760/14042 acc=0.8648 54s
+  mmlu 1792/14042 acc=0.8616 54s
+  mmlu 1824/14042 acc=0.8607 55s
+  mmlu 1856/14042 acc=0.8621 56s
+  mmlu 1888/14042 acc=0.8628 57s
+  mmlu 1920/14042 acc=0.8625 58s
+  mmlu 1952/14042 acc=0.8612 58s
+  mmlu 1984/14042 acc=0.8579 59s
+  mmlu 2016/14042 acc=0.8571 60s
+  mmlu 2048/14042 acc=0.8550 61s
+  mmlu 2080/14042 acc=0.8534 61s
+  mmlu 2112/14042 acc=0.8513 62s
+  mmlu 2144/14042 acc=0.8507 63s
+  mmlu 2176/14042 acc=0.8516 63s
+  mmlu 2208/14042 acc=0.8519 64s
+  mmlu 2240/14042 acc=0.8518 65s
+  mmlu 2272/14042 acc=0.8521 66s
+  mmlu 2304/14042 acc=0.8503 67s
+  mmlu 2336/14042 acc=0.8493 67s
+  mmlu 2368/14042 acc=0.8492 68s
+  mmlu 2400/14042 acc=0.8488 69s
+  mmlu 2432/14042 acc=0.8475 69s
+  mmlu 2464/14042 acc=0.8470 70s
+  mmlu 2496/14042 acc=0.8458 71s
+  mmlu 2528/14042 acc=0.8422 72s
+  mmlu 2560/14042 acc=0.8398 72s
+  mmlu 2592/14042 acc=0.8391 73s
+  mmlu 2624/14042 acc=0.8369 74s
+  mmlu 2656/14042 acc=0.8355 75s
+  mmlu 2688/14042 acc=0.8341 76s
+  mmlu 2720/14042 acc=0.8338 77s
+  mmlu 2752/14042 acc=0.8325 77s
+  mmlu 2784/14042 acc=0.8319 78s
+  mmlu 2816/14042 acc=0.8303 79s
+  mmlu 2848/14042 acc=0.8276 80s
+  mmlu 2880/14042 acc=0.8271 81s
+  mmlu 2912/14042 acc=0.8252 82s
+  mmlu 2944/14042 acc=0.8237 83s
+  mmlu 2976/14042 acc=0.8229 84s
+  mmlu 3008/14042 acc=0.8225 85s
+  mmlu 3040/14042 acc=0.8207 86s
+  mmlu 3072/14042 acc=0.8213 86s
+  mmlu 3104/14042 acc=0.8222 87s
+  mmlu 3136/14042 acc=0.8211 88s
+  mmlu 3168/14042 acc=0.8201 89s
+  mmlu 3200/14042 acc=0.8206 90s
+  mmlu 3232/14042 acc=0.8202 91s
+  mmlu 3264/14042 acc=0.8205 92s
+  mmlu 3296/14042 acc=0.8189 93s
+  mmlu 3328/14042 acc=0.8194 94s
+  mmlu 3360/14042 acc=0.8185 95s
+  mmlu 3392/14042 acc=0.8184 96s
+  mmlu 3424/14042 acc=0.8186 97s
+  mmlu 3456/14042 acc=0.8189 98s
+  mmlu 3488/14042 acc=0.8197 99s
+  mmlu 3520/14042 acc=0.8196 100s
+  mmlu 3552/14042 acc=0.8193 101s
+  mmlu 3584/14042 acc=0.8203 101s
+  mmlu 3616/14042 acc=0.8211 102s
+  mmlu 3648/14042 acc=0.8196 103s
+  mmlu 3680/14042 acc=0.8198 104s
+  mmlu 3712/14042 acc=0.8200 105s
+  mmlu 3744/14042 acc=0.8200 106s
+  mmlu 3776/14042 acc=0.8207 107s
+  mmlu 3808/14042 acc=0.8214 108s
+  mmlu 3840/14042 acc=0.8219 109s
+  mmlu 3872/14042 acc=0.8223 110s
+  mmlu 3904/14042 acc=0.8220 111s
+  mmlu 3936/14042 acc=0.8219 112s
+  mmlu 3968/14042 acc=0.8228 113s
+  mmlu 4000/14042 acc=0.8237 114s
+  mmlu 4032/14042 acc=0.8239 115s
+  mmlu 4064/14042 acc=0.8241 116s
+  mmlu 4096/14042 acc=0.8250 117s
+  mmlu 4128/14042 acc=0.8251 118s
+  mmlu 4160/14042 acc=0.8260 119s
+  mmlu 4192/14042 acc=0.8268 120s
+  mmlu 4224/14042 acc=0.8267 121s
+  mmlu 4256/14042 acc=0.8266 122s
+  mmlu 4288/14042 acc=0.8258 123s
+  mmlu 4320/14042 acc=0.8262 124s
+  mmlu 4352/14042 acc=0.8263 125s
+  mmlu 4384/14042 acc=0.8271 126s
+  mmlu 4416/14042 acc=0.8268 127s
+  mmlu 4448/14042 acc=0.8264 128s
+  mmlu 4480/14042 acc=0.8268 129s
+  mmlu 4512/14042 acc=0.8269 130s
+  mmlu 4544/14042 acc=0.8261 131s
+  mmlu 4576/14042 acc=0.8263 132s
+  mmlu 4608/14042 acc=0.8264 133s
+  mmlu 4640/14042 acc=0.8267 134s
+  mmlu 4672/14042 acc=0.8264 135s
+  mmlu 4704/14042 acc=0.8263 136s
+  mmlu 4736/14042 acc=0.8266 137s
+  mmlu 4768/14042 acc=0.8268 138s
+  mmlu 4800/14042 acc=0.8263 139s
+  mmlu 4832/14042 acc=0.8262 140s
+  mmlu 4864/14042 acc=0.8259 141s
+  mmlu 4896/14042 acc=0.8252 142s
+  mmlu 4928/14042 acc=0.8249 143s
+  mmlu 4960/14042 acc=0.8254 144s
+  mmlu 4992/14042 acc=0.8255 145s
+  mmlu 5024/14042 acc=0.8250 146s
+  mmlu 5056/14042 acc=0.8248 147s
+  mmlu 5088/14042 acc=0.8251 148s
+  mmlu 5120/14042 acc=0.8254 149s
+  mmlu 5152/14042 acc=0.8255 150s
+  mmlu 5184/14042 acc=0.8256 151s
+  mmlu 5216/14042 acc=0.8253 152s
+  mmlu 5248/14042 acc=0.8251 153s
+  mmlu 5280/14042 acc=0.8244 154s
+  mmlu 5312/14042 acc=0.8242 155s
+  mmlu 5344/14042 acc=0.8239 156s
+  mmlu 5376/14042 acc=0.8240 157s
+  mmlu 5408/14042 acc=0.8236 158s
+  mmlu 5440/14042 acc=0.8243 159s
+  mmlu 5472/14042 acc=0.8247 160s
+  mmlu 5504/14042 acc=0.8247 161s
+  mmlu 5536/14042 acc=0.8253 162s
+  mmlu 5568/14042 acc=0.8261 163s
+  mmlu 5600/14042 acc=0.8266 164s
+  mmlu 5632/14042 acc=0.8263 165s
+  mmlu 5664/14042 acc=0.8266 166s
+  mmlu 5696/14042 acc=0.8267 167s
+  mmlu 5728/14042 acc=0.8268 169s
+  mmlu 5760/14042 acc=0.8273 170s
+  mmlu 5792/14042 acc=0.8272 170s
+  mmlu 5824/14042 acc=0.8273 172s
+  mmlu 5856/14042 acc=0.8277 173s
+  mmlu 5888/14042 acc=0.8276 174s
+  mmlu 5920/14042 acc=0.8277 175s
+  mmlu 5952/14042 acc=0.8278 176s
+  mmlu 5984/14042 acc=0.8275 177s
+  mmlu 6016/14042 acc=0.8278 178s
+  mmlu 6048/14042 acc=0.8277 179s
+  mmlu 6080/14042 acc=0.8278 180s
+  mmlu 6112/14042 acc=0.8279 181s
+  mmlu 6144/14042 acc=0.8280 182s
+  mmlu 6176/14042 acc=0.8279 183s
+  mmlu 6208/14042 acc=0.8281 184s
+  mmlu 6240/14042 acc=0.8280 185s
+  mmlu 6272/14042 acc=0.8284 186s
+  mmlu 6304/14042 acc=0.8279 187s
+  mmlu 6336/14042 acc=0.8284 188s
+  mmlu 6368/14042 acc=0.8288 189s
+  mmlu 6400/14042 acc=0.8286 190s
+  mmlu 6432/14042 acc=0.8284 191s
+  mmlu 6464/14042 acc=0.8287 192s
+  mmlu 6496/14042 acc=0.8291 193s
+  mmlu 6528/14042 acc=0.8292 194s
+  mmlu 6560/14042 acc=0.8285 195s
+  mmlu 6592/14042 acc=0.8287 196s
+  mmlu 6624/14042 acc=0.8288 197s
+  mmlu 6656/14042 acc=0.8292 198s
+  mmlu 6688/14042 acc=0.8294 199s
+  mmlu 6720/14042 acc=0.8293 200s
+  mmlu 6752/14042 acc=0.8300 201s
+  mmlu 6784/14042 acc=0.8305 202s
+  mmlu 6816/14042 acc=0.8307 203s
+  mmlu 6848/14042 acc=0.8300 205s
+  mmlu 6880/14042 acc=0.8304 205s
+  mmlu 6912/14042 acc=0.8302 206s
+  mmlu 6944/14042 acc=0.8302 208s
+  mmlu 6976/14042 acc=0.8310 209s
+  mmlu 7008/14042 acc=0.8315 209s
+  mmlu 7040/14042 acc=0.8314 211s
+  mmlu 7072/14042 acc=0.8316 212s
+  mmlu 7104/14042 acc=0.8316 213s
+  mmlu 7136/14042 acc=0.8318 214s
+  mmlu 7168/14042 acc=0.8318 215s
+  mmlu 7200/14042 acc=0.8321 216s
+  mmlu 7232/14042 acc=0.8324 217s
+  mmlu 7264/14042 acc=0.8327 218s
+  mmlu 7296/14042 acc=0.8329 219s
+  mmlu 7328/14042 acc=0.8335 220s
+  mmlu 7360/14042 acc=0.8336 221s
+  mmlu 7392/14042 acc=0.8339 222s
+  mmlu 7424/14042 acc=0.8345 223s
+  mmlu 7456/14042 acc=0.8350 224s
+  mmlu 7488/14042 acc=0.8353 225s
+  mmlu 7520/14042 acc=0.8355 226s
+  mmlu 7552/14042 acc=0.8359 227s
+  mmlu 7584/14042 acc=0.8360 228s
+  mmlu 7616/14042 acc=0.8364 229s
+  mmlu 7648/14042 acc=0.8363 230s
+  mmlu 7680/14042 acc=0.8363 231s
+  mmlu 7712/14042 acc=0.8365 232s
+  mmlu 7744/14042 acc=0.8363 233s
+  mmlu 7776/14042 acc=0.8359 234s
+  mmlu 7808/14042 acc=0.8359 235s
+  mmlu 7840/14042 acc=0.8362 236s
+  mmlu 7872/14042 acc=0.8363 237s
+  mmlu 7904/14042 acc=0.8359 239s
+  mmlu 7936/14042 acc=0.8358 240s
+  mmlu 7968/14042 acc=0.8358 241s
+  mmlu 8000/14042 acc=0.8360 242s
+  mmlu 8032/14042 acc=0.8364 243s
+  mmlu 8064/14042 acc=0.8367 244s
+  mmlu 8096/14042 acc=0.8367 245s
+  mmlu 8128/14042 acc=0.8371 246s
+  mmlu 8160/14042 acc=0.8371 247s
+  mmlu 8192/14042 acc=0.8372 248s
+  mmlu 8224/14042 acc=0.8372 249s
+  mmlu 8256/14042 acc=0.8377 250s
+  mmlu 8288/14042 acc=0.8376 251s
+  mmlu 8320/14042 acc=0.8376 252s
+  mmlu 8352/14042 acc=0.8374 254s
+  mmlu 8384/14042 acc=0.8377 255s
+  mmlu 8416/14042 acc=0.8378 256s
+  mmlu 8448/14042 acc=0.8377 257s
+  mmlu 8480/14042 acc=0.8377 258s
+  mmlu 8512/14042 acc=0.8376 259s
+  mmlu 8544/14042 acc=0.8380 260s
+  mmlu 8576/14042 acc=0.8383 262s
+  mmlu 8608/14042 acc=0.8378 263s
+  mmlu 8640/14042 acc=0.8375 264s
+  mmlu 8672/14042 acc=0.8376 265s
+  mmlu 8704/14042 acc=0.8375 266s
+  mmlu 8736/14042 acc=0.8372 267s
+  mmlu 8768/14042 acc=0.8366 269s
+  mmlu 8800/14042 acc=0.8364 270s
+  mmlu 8832/14042 acc=0.8361 271s
+  mmlu 8864/14042 acc=0.8354 272s
+  mmlu 8896/14042 acc=0.8349 273s
+  mmlu 8928/14042 acc=0.8346 274s
+  mmlu 8960/14042 acc=0.8338 275s
+  mmlu 8992/14042 acc=0.8332 276s
+  mmlu 9024/14042 acc=0.8326 278s
+  mmlu 9056/14042 acc=0.8322 279s
+  mmlu 9088/14042 acc=0.8318 280s
+  mmlu 9120/14042 acc=0.8315 281s
+  mmlu 9152/14042 acc=0.8313 282s
+  mmlu 9184/14042 acc=0.8304 283s
+  mmlu 9216/14042 acc=0.8298 284s
+  mmlu 9248/14042 acc=0.8292 285s
+  mmlu 9280/14042 acc=0.8288 286s
+  mmlu 9312/14042 acc=0.8281 288s
+  mmlu 9344/14042 acc=0.8281 289s
+  mmlu 9376/14042 acc=0.8274 290s
+  mmlu 9408/14042 acc=0.8271 291s
+  mmlu 9440/14042 acc=0.8268 292s
+  mmlu 9472/14042 acc=0.8263 293s
+  mmlu 9504/14042 acc=0.8259 295s
+  mmlu 9536/14042 acc=0.8259 296s
+  mmlu 9568/14042 acc=0.8257 297s
+  mmlu 9600/14042 acc=0.8247 298s
+  mmlu 9632/14042 acc=0.8242 299s
+  mmlu 9664/14042 acc=0.8235 300s
+  mmlu 9696/14042 acc=0.8227 302s
+  mmlu 9728/14042 acc=0.8226 303s
+  mmlu 9760/14042 acc=0.8219 304s
+  mmlu 9792/14042 acc=0.8213 305s
+  mmlu 9824/14042 acc=0.8209 306s
+  mmlu 9856/14042 acc=0.8208 307s
+  mmlu 9888/14042 acc=0.8202 309s
+  mmlu 9920/14042 acc=0.8201 310s
+  mmlu 9952/14042 acc=0.8201 311s
+  mmlu 9984/14042 acc=0.8202 312s
+  mmlu 10016/14042 acc=0.8202 314s
+  mmlu 10048/14042 acc=0.8200 315s
+  mmlu 10080/14042 acc=0.8199 316s
+  mmlu 10112/14042 acc=0.8197 317s
+  mmlu 10144/14042 acc=0.8200 319s
+  mmlu 10176/14042 acc=0.8199 320s
+  mmlu 10208/14042 acc=0.8197 321s
+  mmlu 10240/14042 acc=0.8198 322s
+  mmlu 10272/14042 acc=0.8194 324s
+  mmlu 10304/14042 acc=0.8191 325s
+  mmlu 10336/14042 acc=0.8191 326s
+  mmlu 10368/14042 acc=0.8193 327s
+  mmlu 10400/14042 acc=0.8192 329s
+  mmlu 10432/14042 acc=0.8192 330s
+  mmlu 10464/14042 acc=0.8189 331s
+  mmlu 10496/14042 acc=0.8189 333s
+  mmlu 10528/14042 acc=0.8189 334s
+  mmlu 10560/14042 acc=0.8191 335s
+  mmlu 10592/14042 acc=0.8194 337s
+  mmlu 10624/14042 acc=0.8193 338s
+  mmlu 10656/14042 acc=0.8190 339s
+  mmlu 10688/14042 acc=0.8190 341s
+  mmlu 10720/14042 acc=0.8191 342s
+  mmlu 10752/14042 acc=0.8191 343s
+  mmlu 10784/14042 acc=0.8190 345s
+  mmlu 10816/14042 acc=0.8190 346s
+  mmlu 10848/14042 acc=0.8187 347s
+  mmlu 10880/14042 acc=0.8187 349s
+  mmlu 10912/14042 acc=0.8188 350s
+  mmlu 10944/14042 acc=0.8186 352s
+  mmlu 10976/14042 acc=0.8186 353s
+  mmlu 11008/14042 acc=0.8187 355s
+  mmlu 11040/14042 acc=0.8185 356s
+  mmlu 11072/14042 acc=0.8186 357s
+  mmlu 11104/14042 acc=0.8186 359s
+  mmlu 11136/14042 acc=0.8187 360s
+  mmlu 11168/14042 acc=0.8184 362s
+  mmlu 11200/14042 acc=0.8182 363s
+  mmlu 11232/14042 acc=0.8181 365s
+  mmlu 11264/14042 acc=0.8182 366s
+  mmlu 11296/14042 acc=0.8183 368s
+  mmlu 11328/14042 acc=0.8181 369s
+  mmlu 11360/14042 acc=0.8180 371s
+  mmlu 11392/14042 acc=0.8182 373s
+  mmlu 11424/14042 acc=0.8187 374s
+  mmlu 11456/14042 acc=0.8186 376s
+  mmlu 11488/14042 acc=0.8189 378s
+  mmlu 11520/14042 acc=0.8191 380s
+  mmlu 11552/14042 acc=0.8194 382s
+  mmlu 11584/14042 acc=0.8196 384s
+  mmlu 11616/14042 acc=0.8196 386s
+  mmlu 11648/14042 acc=0.8200 388s
+  mmlu 11680/14042 acc=0.8198 391s
+  mmlu 11712/14042 acc=0.8197 393s
+  mmlu 11744/14042 acc=0.8199 395s
+  mmlu 11776/14042 acc=0.8200 398s
+  mmlu 11808/14042 acc=0.8200 400s
+  mmlu 11840/14042 acc=0.8204 402s
+  mmlu 11872/14042 acc=0.8202 405s
+  mmlu 11904/14042 acc=0.8204 407s
+  mmlu 11936/14042 acc=0.8206 410s
+  mmlu 11968/14042 acc=0.8206 412s
+  mmlu 12000/14042 acc=0.8211 415s
+  mmlu 12032/14042 acc=0.8211 418s
+  mmlu 12064/14042 acc=0.8211 420s
+  mmlu 12096/14042 acc=0.8213 423s
+  mmlu 12128/14042 acc=0.8212 426s
+  mmlu 12160/14042 acc=0.8212 429s
+  mmlu 12192/14042 acc=0.8210 432s
+  mmlu 12224/14042 acc=0.8205 435s
+  mmlu 12256/14042 acc=0.8199 438s
+  mmlu 12288/14042 acc=0.8192 440s
+  mmlu 12320/14042 acc=0.8185 443s
+  mmlu 12352/14042 acc=0.8178 446s
+  mmlu 12384/14042 acc=0.8174 449s
+  mmlu 12416/14042 acc=0.8166 452s
+  mmlu 12448/14042 acc=0.8159 455s
+  mmlu 12480/14042 acc=0.8150 458s
+  mmlu 12512/14042 acc=0.8142 461s
+  mmlu 12544/14042 acc=0.8139 464s
+  mmlu 12576/14042 acc=0.8135 467s
+  mmlu 12608/14042 acc=0.8128 470s
+  mmlu 12640/14042 acc=0.8126 473s
+  mmlu 12672/14042 acc=0.8117 476s
+  mmlu 12704/14042 acc=0.8112 479s
+  mmlu 12736/14042 acc=0.8103 482s
+  mmlu 12768/14042 acc=0.8098 485s
+  mmlu 12800/14042 acc=0.8091 488s
+  mmlu 12832/14042 acc=0.8085 491s
+  mmlu 12864/14042 acc=0.8079 494s
+  mmlu 12896/14042 acc=0.8072 497s
+  mmlu 12928/14042 acc=0.8065 500s
+  mmlu 12960/14042 acc=0.8059 503s
+  mmlu 12992/14042 acc=0.8053 506s
+  mmlu 13024/14042 acc=0.8047 509s
+  mmlu 13056/14042 acc=0.8042 513s
+  mmlu 13088/14042 acc=0.8034 516s
+  mmlu 13120/14042 acc=0.8026 519s
+  mmlu 13152/14042 acc=0.8023 522s
+  mmlu 13184/14042 acc=0.8020 525s
+  mmlu 13216/14042 acc=0.8017 528s
+  mmlu 13248/14042 acc=0.8011 531s
+  mmlu 13280/14042 acc=0.8008 535s
+  mmlu 13312/14042 acc=0.8003 538s
+  mmlu 13344/14042 acc=0.7995 541s
+  mmlu 13376/14042 acc=0.7991 544s
+  mmlu 13408/14042 acc=0.7987 547s
+  mmlu 13440/14042 acc=0.7982 551s
+  mmlu 13472/14042 acc=0.7977 554s
+  mmlu 13504/14042 acc=0.7969 557s
+  mmlu 13536/14042 acc=0.7964 561s
+  mmlu 13568/14042 acc=0.7958 564s
+  mmlu 13600/14042 acc=0.7949 568s
+  mmlu 13631/14042 acc=0.7943 571s
+  mmlu 13663/14042 acc=0.7938 575s
+  mmlu 13690/14042 acc=0.7938 578s
+  mmlu 13715/14042 acc=0.7939 582s
+  mmlu 13739/14042 acc=0.7942 585s
+  mmlu 13763/14042 acc=0.7946 588s
+  mmlu 13787/14042 acc=0.7947 591s
+  mmlu 13811/14042 acc=0.7949 595s
+  mmlu 13834/14042 acc=0.7951 598s
+  mmlu 13856/14042 acc=0.7950 601s
+  mmlu 13876/14042 acc=0.7953 604s
+  mmlu 13893/14042 acc=0.7955 607s
+  mmlu 13909/14042 acc=0.7956 610s
+  mmlu 13925/14042 acc=0.7956 613s
+  mmlu 13940/14042 acc=0.7958 615s
+  mmlu 13955/14042 acc=0.7958 618s
+  mmlu 13970/14042 acc=0.7960 621s
+  mmlu 13985/14042 acc=0.7961 624s
+  mmlu 13998/14042 acc=0.7961 626s
+  mmlu 14012/14042 acc=0.7961 629s
+  mmlu 14024/14042 acc=0.7961 631s
+  mmlu 14037/14042 acc=0.7961 634s
+  mmlu 14042/14042 acc=0.7962 635s
+RESULT {"n": 14042, "acc": 0.7961828799316337, "macro_acc": 0.811923267090781, "seconds": 635.2105143070221, "variant": "bf16", "task": "mmlu", "limit": null}
+	Command being timed: "env ACC_OUT=/home/moonmath/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 python -m scripts.acc bf16 mmlu"
+	User time (seconds): 713.87
+	System time (seconds): 102.16
+	Percent of CPU this job got: 114%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:55.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 114832916
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 191432
+	Minor (reclaiming a frame) page faults: 25011011
+	Voluntary context switches: 348063
+	Involuntary context switches: 3989
+	Swaps: 0
+	File system inputs: 7642368
+	File system outputs: 73632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,6 +1,6 @@
 """GPU-resident transcript segments (prover only).
 
-The BLAKE3 transcript state moves to the device; absorbs, sends and challenges are
+The transcript state (BLAKE3, or Poseidon2 with ZK_HASH=poseidon2) moves to the device; absorbs, sends and challenges are
 queued as single-thread kernels, sent messages go to a device log, and finish()
 brings state and messages back (one sync).  The absorbed bytes are exactly those of
 the host Transcript, so the proof and the verifier are unchanged."""
@@ -9,6 +9,8 @@ import numpy as np
 import torch
 from . import kern
 from .kern import ptr, i32, i64, h2d
+from .mhash import TR_P2
+from .field import P
 
 _F = {}
 _IMM = np.dtype([("w", np.uint64, 8)])
@@ -22,7 +24,26 @@ def funcs():
         m = kern.compile_module(src, 4)
         for n in ("tr_round", "tr_sends", "tr_bytes", "tr_chal", "tr_bytes_imm", "tr_send_cols"):
             _F[n] = m.get_function(n)
+        if TR_P2:
+            _F["tr_grind"] = m.get_function("tr_grind")
     return _F
+
+
+def p2_grind(st, bits, circuit=True):
+    """Poseidon2 transcript (zk/cuda/p2s.cuh): the first nonce whose proof of work from the host state
+    st (flat bytes) passes, among nonces whose 32-bit words are field elements (trk.cu tr_grind).  With
+    circuit (the prover's rule), nonces that squeeze the element p - 1 are skipped: its low 24 bits are 0,
+    so the verifier accepts it, but a recursive layer cannot decompose it (zk/recur/p2chip.py, h <= 126)."""
+    f = funcs()["tr_grind"]
+    sd = torch.from_numpy(st.copy()).cuda()
+    res = torch.full((1,), -1, dtype=torch.int64, device="cuda")
+    chunk = 1 << 24
+    for start in range(0, 1 << 40, chunk):
+        kern.launch(f, chunk // 256, 256, [ptr(sd), np.uint64(start), np.uint64(chunk), i32(bits), i32(int(circuit)), ptr(res)])
+        r = int(res.item())
+        if r != -1:
+            return ((r // P) << 32) | (r % P)
+    raise RuntimeError("grinding: no nonce")
 
 
 def get(tr, cap=1 << 20):
@@ -81,15 +102,18 @@ class DevTr:
         Returns the device rows (len(cols), D) (a view of the log)."""
         D = self.D
         ns = len(cols)
-        assert ns <= 256 and T.shape[0] == D
-        c = np.zeros((), dtype=_COLS)
-        c["c"][:ns] = cols
-        lp = self.cur
-        for _ in range(ns):
-            self._alloc(D, (1, D))
-        kern.launch(self.f["tr_send_cols"], 1, 32, [ptr(self.st), ptr(T), i64(T.stride(0)), i32(ns), i32(D),
-                                                    c[()], np.uint64(self.log.data_ptr() + 4 * lp)])
-        return self.log[lp:lp + ns * D].view(ns, D)
+        assert T.shape[0] == D
+        lp0 = self.cur
+        for a in range(0, ns, 256):                 # (the kernel's column list holds 256)
+            part = cols[a:a + 256]
+            c = np.zeros((), dtype=_COLS)
+            c["c"][:len(part)] = part
+            lp = self.cur
+            for _ in part:
+                self._alloc(D, (1, D))
+            kern.launch(self.f["tr_send_cols"], 1, 32, [ptr(self.st), ptr(T), i64(T.stride(0)), i32(len(part)),
+                                                        i32(D), c[()], np.uint64(self.log.data_ptr() + 4 * lp)])
+        return self.log[lp0:lp0 + ns * D].view(ns, D)
 
     def round(self, sums_ptr, npts):
         """One sumcheck round: send (npts, D) sums, draw a D-challenge into a new device row."""

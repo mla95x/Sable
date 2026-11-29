@@ -1,0 +1,69 @@
+load structure 50s
+    [build] Poseidon2: 9.5s, RSS 21.5 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 5.52s, sources 1.86s, levels (cached) 0.65s, upload 1.61s, kernel 0.30s
+    [build] node values: 10.0s, RSS 44.6 GiB
+    [build] algebra: 0.8s, RSS 48.2 GiB
+    [build] assemble: 9.3s, RSS 66.0 GiB
+  build from the per-shape skeleton 30s, 90 domains, 21.1G cells
+  statement map 0.0s
+layer 1: build 30s, peak RSS 69 GiB
+    [build] Poseidon2: 7.3s, RSS 66.0 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.40s, levels (cached) 0.00s, upload 0.69s, kernel 0.29s
+    [build] node values: 1.4s, RSS 66.0 GiB
+    [build] algebra: 0.4s, RSS 66.0 GiB
+    [build] assemble: 2.8s, RSS 66.0 GiB
+  build from the per-shape skeleton 12s, 90 domains, 21.1G cells
+layer 1: build (fixed columns resident) 12s, peak RSS 69 GiB
+layer 1: public input and aux 0.0s
+layer 1: setup (kept) 0.0s
+/home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+layer 1: prove 27s, proof 14.34 MiB (91,502 messages)
+layer 1: prove (warm) 26.5s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.46s, sources 0.12s, levels (cached) 0.07s, upload 0.23s, kernel 1.45s
+    [fill] Poseidon2 0.4s, node values 2.4s, algebra 0.8s, domains 0.7s
+layer 2: build from the per-shape preparation (GPU) 7.9s, 397,965 permutations, 23 domains, 1.26G cells
+layer 2: setup (kept) 0.0s
+layer 2: prove 3s, proof 1.57 MiB (25,583 messages)
+layer 2: prove (warm) 3.4s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.02s, sources 0.01s, levels (cached) 0.00s, upload 0.01s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.0s, algebra 0.0s, domains 0.1s
+layer 3 (zero knowledge, client 0): build from the per-shape preparation (GPU) 0.4s, 73,210 permutations, 23 domains, 0.14G cells
+layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 42, 'W': 87, 'H': 26}
+layer 3 (zero knowledge, client 0): prove 2.5s, proof 823 KiB (133 messages)
+layer 3 (zero knowledge, client 0): prove (warm) 2.4s, proof 823 KiB (133 messages)
+final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.93s: True
+  client 0's proof against sequence 1: rejected
+  client 0's key: 103 KiB, digest 8634c6452e1b0454b7b7ad888213b5a3e9efe6cd0c290d524604b51b968d6069
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.02s, sources 0.01s, levels (cached) 0.00s, upload 0.01s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.0s, algebra 0.0s, domains 0.1s
+layer 3 (zero knowledge, client 1): build from the per-shape preparation (GPU) 0.4s, 73,210 permutations, 23 domains, 0.14G cells
+layer 3 (zero knowledge, client 1): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 42, 'W': 87, 'H': 26}
+layer 3 (zero knowledge, client 1): prove 2.5s, proof 823 KiB (133 messages)
+layer 3 (zero knowledge, client 1): prove (warm) 2.4s, proof 823 KiB (133 messages)
+final verify, client 1 (zero-knowledge layer 3 + its commitments) 0.98s: True
+  client 1's proof against sequence 0: rejected
+  client 1's key: 103 KiB, digest 5e08fb171e345cad976719cc8878c857448ced1541954a37c3639af449f0514c
+	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=/home/moonmath/zkbench/q16/prep/q3_2x4096 ZK_OUTPREP=/home/moonmath/zkbench/q16/outprep/q3_2x4096 ZK_L1STORE=/home/moonmath/zkbench/q16/store python -m scripts.outer_cached /home/moonmath/zkbench/q16/chains/q3_2x4096 /home/moonmath/zkbench/q16/cache/cache_q3_2x4096.pkl /home/moonmath/zkbench/q16/out/q3_2x4096_b 3 zk"
+	User time (seconds): 281.91
+	System time (seconds): 48.62
+	Percent of CPU this job got: 166%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:18.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 72001500
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9514163
+	Voluntary context switches: 2138
+	Involuntary context switches: 2128
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 12284544
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

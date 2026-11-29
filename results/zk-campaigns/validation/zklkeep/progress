@@ -1,0 +1,32 @@
+2026-11-29 18:27:51 start: commit 4e25361, code id d4bcc9f90765879e
+record rc=0
+2026-11-29 19:12:43 bytecheck rc=0
+2026-11-29 19:12:43 bytecheck: 14 HASH lines EQUAL to a418cd6
+2026-11-29 19:12:45 test_zkl_kept gpu rc=0
+2026-11-29 19:12:45 record fingerprint e6124a5d2ab1ca42 (q16 e6124a5d2ab1ca42)
+2026-11-29 19:21:23 prep rc=0
+2026-11-29 19:21:23 prep l1digest e1c6c70b109df8a0 (q16 e1c6c70b109df8a0)
+2026-11-29 19:23:22 resume after session restart: runs a and b
+2026-11-29 19:26:57 run a rc=0
+2026-11-29 19:26:57 run a layer1.proof sha256 c7044f819d562b9b
+2026-11-29 19:26:57 run a layer2.proof sha256 0ef8dd9e0d5fbafd
+2026-11-29 19:26:57 run a zk key digest ab796a86383ed31cd64b130c893dbf0e28e961112b7e880ef280f3a3690549c5
+2026-11-29 19:26:57 run a: layer 1: setup (computed) 19.7s
+2026-11-29 19:26:57 run a: [writers] 23 domains: 9 memory tags, 34,458,091 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 107,784, 79: 17,877, 82: 21,750,138,
+2026-11-29 19:26:57 run a: layer 2: setup (computed) 1.4s
+2026-11-29 19:26:57 run a: [writers] 23 domains: 9 memory tags, 8,215,860 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 45,648, 79: 17,877, 82: 2,121,521, 83
+2026-11-29 19:26:57 run a: layer 3 (zero knowledge, client 0): setup 1s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 41, 'W': 86, 'H': 25}
+2026-11-29 19:26:57 run a: final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.92s: True
+2026-11-29 19:26:57 run a wall 3:30.06
+2026-11-29 19:28:12 run b rc=0
+2026-11-29 19:28:12 run b layer1.proof sha256 c7044f819d562b9b
+2026-11-29 19:28:12 run b layer2.proof sha256 0ef8dd9e0d5fbafd
+2026-11-29 19:28:12 run b zk key digest ab796a86383ed31cd64b130c893dbf0e28e961112b7e880ef280f3a3690549c5
+2026-11-29 19:28:12 run b: layer 1: setup (kept) 0.0s
+2026-11-29 19:28:12 run b: layer 2: setup (kept) 0.0s
+2026-11-29 19:28:12 run b: [writers] final-layer key ab796a86383ed31c: passed the check when this code first made it (kept record, summary 38493db35ebca316); not re-run
+2026-11-29 19:28:12 run b: layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 41, 'W': 86, 'H': 25}
+2026-11-29 19:28:12 run b: final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.98s: True
+2026-11-29 19:28:12 run b wall 1:14.79
+-rw-rw-r-- 1 moonmath moonmath 159 Nov 29 19:26 /home/moonmath/zkbench/zklkeep/outprep/layer3.zk0.prep.writers
+2026-11-29 19:28:12 == DONE (expected layer1 c7044f819d562b9b, layer2 0ef8dd9e0d5fbafd; run b 'not re-run' and setup 0s; key digests equal)

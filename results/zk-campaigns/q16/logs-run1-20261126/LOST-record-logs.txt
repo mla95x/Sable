@@ -1,0 +1,15 @@
+q16 run 1 (2026-11-26, commit 2b0de7b/e871d73): record logs of these pairs were overwritten by the 2026-11-27 re-run
+(same log names). Values below: /usr/bin/time "Elapsed" and "Maximum resident set size" read from those logs on
+2026-11-27 ~10:00 (main session tool output, before the overwrite), and the start/exit timestamps of q16/progress
+(exit detection up to 20 s late: the guard polls every 20 s).
+pair          step         elapsed     peak RSS  progress start -> exit
+q25_1x4096    record       17:44.36    59 GiB    2026-11-26 07:19:44 -> 07:37:44
+a3b_1x4096    record       13:39.80    48 GiB    2026-11-26 08:17:17 -> 08:30:57
+q3_1x4096     record       24:56.93    63 GiB    2026-11-26 09:17:13 -> 09:42:13
+a3b_1x16384   record       45:12.49    87 GiB    2026-11-26 13:51:56 -> 14:37:17
+q25_1x4096    record_rand  -           -         2026-11-26 07:37:44 -> 07:55:24
+a3b_1x4096    record_rand  -           -         2026-11-26 08:30:57 -> 08:44:37
+host reference (warm page cache: right after the record), progress timestamps only:
+q25_1x4096    host                               2026-11-26 07:55:27 -> 08:03:07
+a3b_1x4096    host                               2026-11-26 08:44:39 -> 08:49:39
+q3_1x4096     host                               2026-11-26 09:42:13 -> 09:50:33

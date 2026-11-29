@@ -1,0 +1,64 @@
+load structure 69s (recorded statement is this proof's: True)
+    [build] Poseidon2: 122.3s, RSS 28.5 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 49.55s, sources 10.10s, levels (saved) 5.02s, upload 5.53s, kernel 0.84s
+    [build] node values: 71.4s, RSS 70.9 GiB
+    [build] algebra: 53.3s, RSS 91.0 GiB
+  [prep] capturing p2perm0 (26s)
+  [prep] capturing p2perm1 (38s)
+  [prep] capturing p2perm2 (38s)
+  [prep] capturing p2perm3 (38s)
+  [prep] capturing p2perm4 (38s)
+  [prep] capturing p2perm5 (38s)
+  [prep] capturing p2const (44s)
+  [prep] capturing p2pub (44s)
+  [prep] capturing p2elem (44s)
+  [prep] capturing p2words (71s)
+  [prep] capturing p2limb (74s)
+  [prep] capturing p2chal (76s)
+  [prep] capturing p2dec (77s)
+  [prep] capturing p2root (77s)
+  [prep] capturing p2table (77s)
+  [prep] capturing alglin (142s)
+  [prep] capturing algmul4 (187s)
+  [prep] capturing algmul8 (192s)
+  [prep] capturing algbmul (195s)
+  [prep] capturing alginv (201s)
+  [prep] capturing algsrc (239s)
+  [prep] capturing algsel (287s)
+  [prep] capturing algrelay (290s)
+  [prep] capturing algassert (290s)
+  [prep] captured 24 domains, 242 fixed columns (22.6 GiB) in 290s
+    [build] capture (once per shape): 289.6s, RSS 106.2 GiB
+    [build] assemble: 3.2s, RSS 106.2 GiB
+  build from the per-shape skeleton 540s, 114 domains, 25.8G cells
+build 540s, peak RSS 123 GiB
+/home/moonmath/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+setup (verification key, once per shape) 5s
+layer-1 prove 34s, proof 11.0 MiB (106,315 messages)
+layer-1 transcript sha256 6a70dd35e606127d
+layer-1 verify 6.7s: True
+layer-1 prove (warm) 32s
+	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=/home/moonmath/zkbench/q16/prep/q25_4x4096 python -m scripts.layer1_cached prove /home/moonmath/zkbench/q16/chains/q25_4x4096 /home/moonmath/zkbench/q16/cache/cache_q25_4x4096.pkl /home/moonmath/zkbench/q16/store"
+	User time (seconds): 537.28
+	System time (seconds): 162.29
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:46.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 129111556
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 990
+	Minor (reclaiming a frame) page faults: 14115550
+	Voluntary context switches: 31817
+	Involuntary context switches: 5888
+	Swaps: 0
+	File system inputs: 7280544
+	File system outputs: 137308208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

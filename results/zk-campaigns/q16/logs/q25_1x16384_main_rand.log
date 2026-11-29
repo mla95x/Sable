@@ -1,0 +1,35 @@
+loaded 104s
+C_W 6.7s
+rand:0:0:verify: decode 1424s
+[run] commit done alloc=7.8 GiB
+[run] prove fin
+[run] prove layer 63 alloc=9.1 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=7.8 GiB
+[W1125 16:42:18.804284675 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12189696, total: 101973819392).
+{"B": 1, "S": 16384, "kind": "rand", "theta": 0, "warmup": true, "prove": 488.33, "mib": 390.82, "gpu_gib": 71.8, "host_gib": 174.82, "lookups": 720466706640, "chunks": 726, "times": {"setup.W": 0.09, "wit": 64.98, "cnt.mo": 1.89, "cnt.mlp": 14.43, "cnt.mi": 0.91, "cnt.ao": 4.88, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 15.66, "cnt.in": 1.33, "count": 39.11, "commit": 7.56, "grind": 0.35, "fin": 1.06, "mo": 1.36, "mlp": 2.6, "mi": 1.02, "ao": 2.22, "a.tdom": 2.51, "a.rowmax": 0.19, "a.accred": 0.24, "a.nd": 0.68, "a.open": 1.99, "att": 8.99, "in": 2.38, "open.W": 0.41, "seg": 1.24, "embed": 0.71, "table": 9.4, "pcs": 57.93}}
+{"B": 1, "S": 16384, "kind": "rand", "theta": 0, "verify_gpu": 149.2}
+done
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_rand.jsonl BENCH_SAVE=/home/moonmath/zkbench/q16/main/q25_1x16384_rand python -m scripts.bench_e2e 1 16384 rand:0:0:verify"
+	User time (seconds): 1870.24
+	System time (seconds): 342.71
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 37:13.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 185554532
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5490
+	Minor (reclaiming a frame) page faults: 55949172
+	Voluntary context switches: 59395
+	Involuntary context switches: 16121
+	Swaps: 0
+	File system inputs: 70297880
+	File system outputs: 866640
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

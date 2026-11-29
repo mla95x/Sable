@@ -42,16 +42,23 @@ class _Timed:
 def _lib():
     global _LIB
     if _LIB is None:
-        srcs = [os.path.join(_DIR, f) for f in ("b3s.h", "vcore.cpp")]
-        dig = hashlib.sha1(b"".join(open(f, "rb").read() for f in srcs)).hexdigest()[:16]
+        from .mhash import TR_P2
+        srcs = [os.path.join(_DIR, f) for f in ("b3s.h", "p2s.cuh", "p2c.cuh", "vcore.cpp")]
+        dig = hashlib.sha1(b"".join(open(f, "rb").read() for f in srcs) + (b"P2" if TR_P2 else b"")).hexdigest()[:16]
         cache = os.path.join(os.path.expanduser("~"), ".cache", "zk_b3s")
         os.makedirs(cache, exist_ok=True)
         so = os.path.join(cache, f"vcore_{dig}.so")
         if not os.path.exists(so):
             tmp = so + f".{os.getpid()}.tmp"
-            subprocess.check_call(["g++", "-O3", "-march=native", "-shared", "-fPIC", "-I", _DIR, srcs[1], "-o", tmp])
+            subprocess.check_call(["g++", "-O3", "-march=native", "-shared", "-fPIC", "-I", _DIR, srcs[-1], "-o", tmp] +
+                                  (["-DTR_P2"] if TR_P2 else []))
             os.replace(tmp, so)
         lib = ctypes.CDLL(so)
+        lib.vc_eval_dag.restype = None
+        lib.vc_eval_dag.argtypes = [_i64, _p, _p, _p, _p, _p, _p]
+        if not TR_P2:
+            lib.vc_trx_replay.restype = None
+            lib.vc_trx_replay.argtypes = [_p, _i64, _i64, _p, _p, _p, _p, _i64, _p, _p, _p, _p]
         lib.vc_sc_verify.restype = _i64
         lib.vc_sc_verify.argtypes = [_p, _i32, _p, _p, _i64, _i64, ctypes.c_char_p, _i32, _i32, _i32, _i32,
                                      _p, _p, _p, _p]
@@ -75,7 +82,9 @@ def _lib():
 
 
 def usable(tr):
-    return ENABLED and getattr(tr, "verifier", False) and not tr._pending and tr.dev is None
+    from .mhash import TR_P2            # the compiled core is built for the process's transcript hash
+    return ENABLED and getattr(tr, "verifier", False) and not tr._pending and tr.dev is None and \
+        getattr(tr, "p2", TR_P2) == TR_P2
 
 
 def _packed(tr):
@@ -87,6 +96,10 @@ def _packed(tr):
         np.cumsum(lens, out=off[1:])
         arrs = [np.ascontiguousarray(m, dtype=np.int64).reshape(-1) for m in tr.msgs if isinstance(m, np.ndarray)]
         flat = np.concatenate(arrs) if arrs else np.zeros(1, dtype=np.int64)
+        if any(m.dtype.kind not in "iu" for m in tr.msgs if isinstance(m, np.ndarray)):
+            raise ValueError("proof: a field-array message expected")
+        if flat.size and (int(flat.min()) < 0 or int(flat.max()) >= P):
+            raise ValueError("proof: a field element outside [0, P)")     # as Transcript._pop
         pk = tr._packed = (flat, off, len(tr.msgs))
     return pk
 
@@ -234,3 +247,32 @@ def dot(D, a, b):
     out = np.zeros(D, dtype=np.int64)
     _lib().vc_dot(D, b.shape[1], int(a.ndim == 1), a.ctypes.data, b.ctypes.data, out.ctypes.data)
     return out
+
+
+def trx_replay(vals, outs, relays):
+    """zk/recur/trx.replay in C++: vals uint8 stream bytes (relays filled in place); outs [(T, (a, b), nb)];
+    relays [(pos, digest, byte)] sorted by pos.  Returns (cin (n_abs, 8), ocv (n_out, 8), digests)."""
+    L = len(vals)
+    n_abs = max((T for T, _, _ in outs), default=0)
+    T = np.array([o[0] for o in outs], dtype=np.int64)
+    a = np.array([o[1][0] for o in outs], dtype=np.int64)
+    b = np.array([o[1][1] for o in outs], dtype=np.int64)
+    nb = np.array([o[2] for o in outs], dtype=np.int64)
+    rel = np.ascontiguousarray(np.array(relays, dtype=np.int64).reshape(-1, 3))
+    cin = np.zeros((max(n_abs, 1), 8), dtype=np.uint32)
+    ocv = np.zeros((max(len(outs), 1), 8), dtype=np.uint32)
+    dig = np.zeros(max(int(nb.sum()), 1), dtype=np.uint8)
+    assert vals.dtype == np.uint8 and vals.flags.c_contiguous
+    _lib().vc_trx_replay(vals.ctypes.data, L, len(outs), T.ctypes.data, a.ctypes.data, b.ctypes.data, nb.ctypes.data,
+                         len(rel), rel.ctypes.data, cin.ctypes.data, ocv.ctypes.data, dig.ctypes.data)
+    offs = np.concatenate([[0], np.cumsum(nb)])
+    return cin[:n_abs].astype(np.int64), ocv[:len(outs)].astype(np.int64), \
+        [dig[offs[i]:offs[i + 1]].tobytes() for i in range(len(outs))]
+
+
+def eval_dag(kind, Dn, a, b, sc, val):
+    """In place: val (n, 8) int64 node values (const / src rows given); see vc_eval_dag."""
+    assert val.flags.c_contiguous and val.dtype == np.int64
+    arrs = [np.ascontiguousarray(x, dtype=t) for x, t in ((kind, np.int8), (Dn, np.int8), (a, np.int64),
+                                                           (b, np.int64), (sc, np.int64))]
+    _lib().vc_eval_dag(len(kind), *[x.ctypes.data for x in arrs], val.ctypes.data)

@@ -1,0 +1,117 @@
+== start 2026-11-29 10:00:22 boot 2026-11-26 09:05:30 commit a418cd6, 0 uncommitted in zk/ scripts/
+2026-11-29 10:00:22 rec_q3_1x16384 start
+2026-11-29 11:57:09 q3_1x16384 record: structure fingerprint 33b006060f8c0f33 (q16 33b006060f8c0f33: equal), peak RSS 162 GiB, cache 106G
+2026-11-29 11:57:13 rec_q3_1x16384 exit 0 (117 min)
+2026-11-29 12:27:14 STALLED: nothing has run for 30 min; waiting: ['prep_q3_1x16384', 'runa_q3_1x16384', 'rec_q25_1x4096', 'prep_q25_1x4096', 'runa_q25_1x4096', 'rec_a3b_1x4096', 'prep_a3b_1x4096', 'runa_a3b_1x4096', 'rec_q3_1x4096', 'prep_q3_1x4096', 'runa_q3_1x4096', 'rec_a3b_1x16384', 'prep_a3b_1x16384', 'runa_a3b_1x16384', 'rec_q25_2x4096', 'prep_q25_2x4096', 'runa_q25_2x4096', 'rec_a3b_2x4096', 'prep_a3b_2x4096', 'runa_a3b_2x4096', 'rec_q3_2x4096', 'prep_q3_2x4096', 'runa_q3_2x4096', 'rec_a3b_4x4096', 'prep_a3b_4x4096', 'runa_a3b_4x4096', 'rec_q3_4x4096', 'prep_q3_4x4096', 'runa_q3_4x4096', 'rec_q25_4x4096', 'prep_q25_4x4096', 'runa_q25_4x4096', 'rec_q25_1x16384', 'prep_q25_1x16384', 'runa_q25_1x16384', 'h5_summary'] (MemAvailable 209 GiB, df 271 GiB, baseline 377)
+2026-11-29 14:06:26 note: k8-qwen GPU byte identity (old 6518d47 vs new a418cd6 code, tiny Qwen chain + synthetic chain, 14 key/proof hashes): HASHES EQUAL; hold_gpu released
+2026-11-29 14:06:34 prep_q3_1x16384 start
+2026-11-29 14:20:29 note: six configurations moved to the GLM machine (GLM handoff 2026-11-29 14:25, addendum 13): a3b_2x4096 q3_2x4096 a3b_4x4096 q3_4x4096 q25_4x4096 q25_1x16384 blocked here via sched.conf mem=99999 on their rec jobs; h5_summary to be run by hand over both machines' results
+2026-11-29 15:25:00 q3_1x16384 prep: l1digest 8b3a03b2909c8370 (q16 run 2 8b3a03b2909c8370: equal), peak RSS 165 GiB, prep 135G
+2026-11-29 15:25:00 q3_1x16384 prep: [writers] 216 domains: 9 memory tags, 2,829,955,371 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 7,651,588, 79: 3,124,758, 82: 1,244,827,511, 83: 134,388,996, 84: 15,345,628, 90: 379,390,554, 92: 209,214, 93: 1,673,712, 94: 1,600,655,360; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 75.9s on 9 threads
+2026-11-29 15:25:00 q3_1x16384 prep: setup (verification key, once per shape) 304s
+2026-11-29 15:25:05 prep_q3_1x16384 exit 0 (79 min)
+2026-11-29 15:25:05 runa_q3_1x16384 start
+2026-11-29 15:53:07 q3_1x16384 run_a: layer1 1f1f52fb675eb00d layer2 206cb9463cb443fa verified 1/1, outprep 16G
+2026-11-29 15:53:07 q3_1x16384 run_a: [writers] 216 domains: 9 memory tags, 2,829,955,371 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 7,651,588, 79: 3,124,758, 82: 1,244,827,511, 83: 134,388,996, 84: 15,345,628, 90: 379,390,554, 92: 209,214, 93: 1,673,712, 94: 1,600,655,360; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 90.1s on 5 threads
+2026-11-29 15:53:07 q3_1x16384 run_a: layer 1: setup (computed) 101.3s
+2026-11-29 15:53:07 q3_1x16384 run_a: [writers] 23 domains: 9 memory tags, 151,287,797 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 512,012, 79: 17,877, 82: 91,531,046, 83: 10,371,359, 84: 1,094,396, 90: 15,454,274, 92: 2,124, 93: 16,992, 94: 73,505,920; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 14.0s on 1 threads
+2026-11-29 15:53:07 q3_1x16384 run_a: layer 2: setup (computed) 14.4s
+2026-11-29 15:53:07 q3_1x16384 run_a: [writers] 23 domains: 9 memory tags, 11,207,450 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 51,960, 79: 17,877, 82: 3,251,504, 83: 677,676, 84: 116,788, 90: 1,695,118, 92: 2,124, 93: 16,992, 94: 7,010,400; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.5s on 24 threads
+2026-11-29 15:53:07 q3_1x16384 hashes layer1.proof q16=1f1f52fb675eb00d a=1f1f52fb675eb00d layer2.proof q16=206cb9463cb443fa a=206cb9463cb443fa (equal to q16 run 2)
+2026-11-29 15:53:16 q3_1x16384 done: cache, prep, outprep deleted (df 377 GiB)
+2026-11-29 15:53:21 runa_q3_1x16384 exit 0 (28 min)
+2026-11-29 15:53:21 rec_q25_1x4096 start
+2026-11-29 15:53:31 rec_a3b_1x4096 start
+2026-11-29 15:53:41 rec_q3_1x4096 start
+2026-11-29 16:10:59 a3b_1x4096 record: structure fingerprint e6124a5d2ab1ca42 (q16 e6124a5d2ab1ca42: equal), peak RSS 48 GiB, cache 19G
+2026-11-29 16:11:03 rec_a3b_1x4096 exit 0 (18 min)
+2026-11-29 16:15:16 q25_1x4096 record: structure fingerprint 5e1389fe2a2b2b51 (q16 5e1389fe2a2b2b51: equal), peak RSS 59 GiB, cache 29G
+2026-11-29 16:15:24 rec_q25_1x4096 exit 0 (22 min)
+2026-11-29 16:15:24 rec_a3b_1x16384 start
+2026-11-29 16:18:50 q3_1x4096 record: structure fingerprint 4620e3f42d6c68bf (q16 4620e3f42d6c68bf: equal), peak RSS 63 GiB, cache 34G
+2026-11-29 16:18:55 rec_q3_1x4096 exit 0 (25 min)
+2026-11-29 16:18:55 prep_q25_1x4096 start
+2026-11-29 16:28:45 q25_1x4096 prep: l1digest d4bdf4427f626f74 (q16 run 2 d4bdf4427f626f74: equal), peak RSS 41 GiB, prep 33G
+2026-11-29 16:28:45 q25_1x4096 prep: [writers] 67 domains: 9 memory tags, 832,269,038 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 3,563,208, 79: 637,023, 82: 290,998,172, 83: 44,791,596, 84: 7,623,984, 90: 114,696,758, 92: 43,365, 93: 346,920, 94: 503,281,040; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 24.1s on 8 threads
+2026-11-29 16:28:45 q25_1x4096 prep: setup (verification key, once per shape) 26s
+2026-11-29 16:28:46 prep_q25_1x4096 exit 0 (10 min)
+2026-11-29 16:28:46 rec_q25_2x4096 start
+2026-11-29 16:54:05 q25_2x4096 record: structure fingerprint fc505863e6433bdd (q16 fc505863e6433bdd: equal), peak RSS 65 GiB, cache 35G
+2026-11-29 16:54:09 rec_q25_2x4096 exit 0 (25 min)
+2026-11-29 16:54:09 runa_q25_1x4096 start
+2026-11-29 16:57:30 a3b_1x16384 record: structure fingerprint d27d75eb257eeb8c (q16 d27d75eb257eeb8c: equal), peak RSS 75 GiB, cache 46G
+2026-11-29 16:57:39 rec_a3b_1x16384 exit 0 (42 min)
+2026-11-29 17:04:58 q25_1x4096 run_a: layer1 c233331bf0a5785e layer2 0128d16c55be320c verified 1/1, outprep 4.4G
+2026-11-29 17:04:58 q25_1x4096 run_a: [writers] 67 domains: 9 memory tags, 832,269,038 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 3,563,208, 79: 637,023, 82: 290,998,172, 83: 44,791,596, 84: 7,623,984, 90: 114,696,758, 92: 43,365, 93: 346,920, 94: 503,281,040; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 23.0s on 5 threads
+2026-11-29 17:04:58 q25_1x4096 run_a: layer 1: setup (computed) 25.0s
+2026-11-29 17:04:58 q25_1x4096 run_a: [writers] 23 domains: 9 memory tags, 41,704,096 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 145,496, 79: 17,877, 82: 23,627,633, 83: 2,716,833, 84: 308,844, 90: 4,593,854, 92: 1,770, 93: 14,160, 94: 21,050,560; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 1.4s on 8 threads
+2026-11-29 17:04:58 q25_1x4096 run_a: layer 2: setup (computed) 1.6s
+2026-11-29 17:04:58 q25_1x4096 run_a: [writers] 23 domains: 9 memory tags, 8,483,858 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 47,240, 79: 17,877, 82: 2,202,228, 83: 512,316, 84: 106,368, 90: 1,391,054, 92: 2,124, 93: 16,992, 94: 5,513,680; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.5s on 24 threads
+2026-11-29 17:04:58 q25_1x4096 hashes layer1.proof q16=c233331bf0a5785e a=c233331bf0a5785e layer2.proof q16=0128d16c55be320c a=0128d16c55be320c (equal to q16 run 2)
+2026-11-29 17:05:00 q25_1x4096 done: cache, prep, outprep deleted (df 245 GiB)
+2026-11-29 17:05:00 runa_q25_1x4096 exit 0 (11 min)
+2026-11-29 17:05:00 rec_a3b_2x4096 start
+2026-11-29 17:06:00 rec_a3b_2x4096 exit -15 (1 min)
+2026-11-29 17:06:00 prep_a3b_1x4096 start
+2026-11-29 17:06:03 note: rec_a3b_2x4096 started here at 17:05 although moved to GLM (sched.py mem_ok admits any job when nothing else runs, so the mem=99999 block did not hold); stopped, and the six moved rec jobs marked rc 2 in state (moved-to-GLM) so they and their dependents never start here
+2026-11-29 17:36:27 a3b_1x4096 prep: l1digest e1c6c70b109df8a0 (q16 run 2 e1c6c70b109df8a0: equal), peak RSS 28 GiB, prep 23G
+2026-11-29 17:36:27 a3b_1x4096 prep: [writers] 47 domains: 9 memory tags, 631,557,968 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 3,458,560, 79: 777,561, 82: 181,518,697, 83: 34,569,328, 84: 7,441,104, 90: 95,991,094, 92: 52,746, 93: 421,968, 94: 398,657,680; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 17.2s on 10 threads
+2026-11-29 17:36:27 a3b_1x4096 prep: setup (verification key, once per shape) 19s
+2026-11-29 17:36:30 prep_a3b_1x4096 exit 0 (31 min)
+2026-11-29 17:36:30 runa_a3b_1x4096 start
+2026-11-29 17:40:22 a3b_1x4096 run_a: layer1 c7044f819d562b9b layer2 0ef8dd9e0d5fbafd verified 1/1, outprep 3.9G
+2026-11-29 17:40:22 a3b_1x4096 run_a: [writers] 47 domains: 9 memory tags, 631,557,968 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 3,458,560, 79: 777,561, 82: 181,518,697, 83: 34,569,328, 84: 7,441,104, 90: 95,991,094, 92: 52,746, 93: 421,968, 94: 398,657,680; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 18.2s on 9 threads
+2026-11-29 17:40:22 a3b_1x4096 run_a: layer 1: setup (computed) 19.7s
+2026-11-29 17:40:22 a3b_1x4096 run_a: [writers] 23 domains: 9 memory tags, 34,458,091 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 107,784, 79: 17,877, 82: 21,750,138, 83: 2,377,997, 84: 232,992, 90: 3,631,118, 92: 1,770, 93: 14,160, 94: 16,425,440; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 1.4s on 9 threads
+2026-11-29 17:40:22 a3b_1x4096 run_a: layer 2: setup (computed) 1.5s
+2026-11-29 17:40:22 a3b_1x4096 run_a: [writers] 23 domains: 9 memory tags, 8,215,860 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 45,648, 79: 17,877, 82: 2,121,521, 83: 486,656, 84: 102,376, 90: 1,360,198, 92: 2,124, 93: 16,992, 94: 5,367,360; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.6s on 24 threads
+2026-11-29 17:40:22 a3b_1x4096 hashes layer1.proof q16=c7044f819d562b9b a=c7044f819d562b9b layer2.proof q16=0ef8dd9e0d5fbafd a=0ef8dd9e0d5fbafd (equal to q16 run 2)
+2026-11-29 17:40:25 a3b_1x4096 done: cache, prep, outprep deleted (df 263 GiB)
+2026-11-29 17:40:30 runa_a3b_1x4096 exit 0 (4 min)
+2026-11-29 17:40:30 prep_q3_1x4096 start
+2026-11-29 17:49:58 q3_1x4096 prep: l1digest 03d4a2b0037bc68c (q16 run 2 03d4a2b0037bc68c: equal), peak RSS 48 GiB, prep 40G
+2026-11-29 17:49:58 q3_1x4096 prep: [writers] 75 domains: 9 memory tags, 1,010,842,286 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 4,514,456, 79: 716,319, 82: 336,326,714, 83: 56,982,748, 84: 9,790,088, 90: 139,697,398, 92: 48,675, 93: 389,400, 94: 616,971,920; table-tag lookups: 7: 1,024, 8: 524,288 (total 525,312); all < p = 2,130,706,433; 19.8s on 10 threads
+2026-11-29 17:49:58 q3_1x4096 prep: setup (verification key, once per shape) 23s
+2026-11-29 17:50:00 prep_q3_1x4096 exit 0 (10 min)
+2026-11-29 17:50:00 runa_q3_1x4096 start
+2026-11-29 17:53:51 q3_1x4096 run_a: layer1 859ddd6a72d2f174 layer2 53a8988f3b9577da verified 1/1, outprep 4.7G
+2026-11-29 17:53:51 q3_1x4096 run_a: [writers] 75 domains: 9 memory tags, 1,010,842,286 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 4,514,456, 79: 716,319, 82: 336,326,714, 83: 56,982,748, 84: 9,790,088, 90: 139,697,398, 92: 48,675, 93: 389,400, 94: 616,971,920; table-tag lookups: 7: 1,024, 8: 524,288 (total 525,312); all < p = 2,130,706,433; 22.7s on 9 threads
+2026-11-29 17:53:51 q3_1x4096 run_a: layer 1: setup (computed) 25.3s
+2026-11-29 17:53:51 q3_1x4096 run_a: [writers] 23 domains: 9 memory tags, 46,223,832 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 163,732, 79: 17,877, 82: 25,468,771, 83: 2,980,789, 84: 347,092, 90: 5,126,122, 92: 1,770, 93: 14,160, 94: 23,620,720; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 1.5s on 8 threads
+2026-11-29 17:53:51 q3_1x4096 run_a: layer 2: setup (computed) 1.6s
+2026-11-29 17:53:51 q3_1x4096 run_a: [writers] 23 domains: 9 memory tags, 8,496,141 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 47,436, 79: 17,877, 82: 2,201,954, 83: 513,536, 84: 106,760, 90: 1,392,754, 92: 2,124, 93: 16,992, 94: 5,521,200; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.4s on 24 threads
+2026-11-29 17:53:51 q3_1x4096 hashes layer1.proof q16=859ddd6a72d2f174 a=859ddd6a72d2f174 layer2.proof q16=53a8988f3b9577da a=53a8988f3b9577da (equal to q16 run 2)
+2026-11-29 17:53:56 q3_1x4096 done: cache, prep, outprep deleted (df 296 GiB)
+2026-11-29 17:54:00 runa_q3_1x4096 exit 0 (4 min)
+2026-11-29 17:54:00 prep_a3b_1x16384 start
+2026-11-29 18:05:31 a3b_1x16384 prep: l1digest b994daf666e7d09f (q16 run 2 b994daf666e7d09f: equal), peak RSS 74 GiB, prep 56G
+2026-11-29 18:05:31 a3b_1x16384 prep: [writers] 98 domains: 9 memory tags, 1,301,376,990 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 4,778,284, 79: 1,630,170, 82: 526,052,064, 83: 63,221,160, 84: 9,790,836, 90: 183,108,250, 92: 109,563, 93: 876,504, 94: 757,163,440; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 23.0s on 9 threads
+2026-11-29 18:05:31 a3b_1x16384 prep: setup (verification key, once per shape) 26s
+2026-11-29 18:05:40 prep_a3b_1x16384 exit 0 (12 min)
+2026-11-29 18:05:40 runa_a3b_1x16384 start
+2026-11-29 18:12:11 a3b_1x16384 run_a: layer1 48be1733c5e678fd layer2 67ea59ad4f13a08f verified 1/1, outprep 12G
+2026-11-29 18:12:11 a3b_1x16384 run_a: [writers] 98 domains: 9 memory tags, 1,301,376,990 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 4,778,284, 79: 1,630,170, 82: 526,052,064, 83: 63,221,160, 84: 9,790,836, 90: 183,108,250, 92: 109,563, 93: 876,504, 94: 757,163,440; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 23.2s on 8 threads
+2026-11-29 18:12:11 a3b_1x16384 run_a: layer 1: setup (computed) 26.2s
+2026-11-29 18:12:11 a3b_1x16384 run_a: [writers] 23 domains: 9 memory tags, 86,829,050 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 230,808, 79: 17,877, 82: 71,070,842, 83: 6,757,647, 84: 496,476, 90: 7,362,462, 92: 2,124, 93: 16,992, 94: 34,452,880; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 8.2s on 1 threads
+2026-11-29 18:12:11 a3b_1x16384 run_a: layer 2: setup (computed) 8.5s
+2026-11-29 18:12:11 a3b_1x16384 run_a: [writers] 23 domains: 9 memory tags, 10,073,723 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 49,352, 79: 17,877, 82: 2,827,231, 83: 604,664, 84: 110,736, 90: 1,567,022, 92: 2,124, 93: 16,992, 94: 6,382,960; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.6s on 24 threads
+2026-11-29 18:12:11 a3b_1x16384 hashes layer1.proof q16=48be1733c5e678fd a=48be1733c5e678fd layer2.proof q16=67ea59ad4f13a08f a=67ea59ad4f13a08f (equal to q16 run 2)
+2026-11-29 18:12:20 a3b_1x16384 done: cache, prep, outprep deleted (df 342 GiB)
+2026-11-29 18:12:21 runa_a3b_1x16384 exit 0 (7 min)
+2026-11-29 18:12:21 prep_q25_2x4096 start
+2026-11-29 18:22:35 q25_2x4096 prep: l1digest 5165d07df95d0ae6 (q16 run 2 5165d07df95d0ae6: equal), peak RSS 49 GiB, prep 38G
+2026-11-29 18:22:35 q25_2x4096 prep: [writers] 67 domains: 9 memory tags, 1,001,229,728 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 4,084,296, 79: 918,630, 82: 365,223,874, 83: 52,110,848, 84: 8,682,596, 90: 139,300,150, 92: 62,127, 93: 497,016, 94: 600,413,520; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 19.9s on 10 threads
+2026-11-29 18:22:35 q25_2x4096 prep: setup (verification key, once per shape) 22s
+2026-11-29 18:22:41 prep_q25_2x4096 exit 0 (10 min)
+2026-11-29 18:22:41 runa_q25_2x4096 start
+2026-11-29 18:27:07 q25_2x4096 run_a: layer1 3e8d2c90563eefaf layer2 2a6505c0836ce43a verified 2/2, outprep 6.9G
+2026-11-29 18:27:07 q25_2x4096 run_a: [writers] 67 domains: 9 memory tags, 1,001,229,728 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 4,084,296, 79: 918,630, 82: 365,223,874, 83: 52,110,848, 84: 8,682,596, 90: 139,300,150, 92: 62,127, 93: 497,016, 94: 600,413,520; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 20.3s on 9 threads
+2026-11-29 18:27:07 q25_2x4096 run_a: layer 1: setup (computed) 22.2s
+2026-11-29 18:27:07 q25_2x4096 run_a: [writers] 23 domains: 9 memory tags, 49,987,035 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 145,796, 79: 17,877, 82: 37,102,094, 83: 3,626,675, 84: 309,456, 90: 4,692,618, 92: 1,770, 93: 14,160, 94: 21,542,880; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 2.5s on 4 threads
+2026-11-29 18:27:07 q25_2x4096 run_a: layer 2: setup (computed) 2.7s
+2026-11-29 18:27:07 q25_2x4096 run_a: [writers] 23 domains: 9 memory tags, 9,103,945 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 48,084, 79: 17,877, 82: 2,449,203, 83: 548,756, 84: 108,084, 90: 1,459,082, 92: 2,124, 93: 16,992, 94: 5,849,600; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.4s on 24 threads
+2026-11-29 18:27:07 q25_2x4096 run_a: [writers] 23 domains: 9 memory tags, 9,103,945 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 48,084, 79: 17,877, 82: 2,449,203, 83: 548,756, 84: 108,084, 90: 1,459,082, 92: 2,124, 93: 16,992, 94: 5,849,600; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.6s on 24 threads
+2026-11-29 18:27:07 q25_2x4096 hashes layer1.proof q16=3e8d2c90563eefaf a=3e8d2c90563eefaf layer2.proof q16=2a6505c0836ce43a a=2a6505c0836ce43a (equal to q16 run 2)
+2026-11-29 18:27:13 q25_2x4096 done: cache, prep, outprep deleted (df 376 GiB)
+2026-11-29 18:27:21 runa_q25_2x4096 exit 0 (5 min)
+2026-11-29 18:27:21 == DONE 2026-11-29 18:27:21 (not done: rec_a3b_2x4096 prep_a3b_2x4096 runa_a3b_2x4096 rec_q3_2x4096 prep_q3_2x4096 runa_q3_2x4096 rec_a3b_4x4096 prep_a3b_4x4096 runa_a3b_4x4096 rec_q3_4x4096 prep_q3_4x4096 runa_q3_4x4096 rec_q25_4x4096 prep_q25_4x4096 runa_q25_4x4096 rec_q25_1x16384 prep_q25_1x16384 runa_q25_1x16384 h5_summary)

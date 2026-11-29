@@ -1,0 +1,57 @@
+loaded 48s
+C_W 4.3s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+wiki:0:3:verify: decode 402s
+[run] commit done alloc=7.9 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.5 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=7.8 GiB
+[W1125 06:08:25.183303606 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": true, "prove": 274.11, "mib": 183.07, "gpu_gib": 50.72, "host_gib": 120.43, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 0.1, "wit": 15.66, "cnt.mo": 1.66, "cnt.mlp": 5.12, "cnt.mi": 0.11, "cnt.ao": 5.77, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 3.78, "cnt.in": 1.77, "count": 18.23, "commit": 2.62, "grind": 0.33, "fin": 4.54, "mo": 17.37, "mlp": 2.11, "mi": 0.87, "ao": 7.49, "a.tdom": 0.9, "a.rowmax": 0.1, "a.accred": 0.15, "a.nd": 0.37, "a.open": 0.79, "att": 40.77, "in": 5.59, "open.W": 0.17, "seg": 0.83, "embed": 1.02, "table": 2.79, "pcs": 27.73}}
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "verify_gpu": 80.4}
+[run] commit done alloc=6.6 GiB
+[run] prove fin
+[run] prove layer 63 alloc=7.3 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=6.5 GiB
+[W1125 06:13:20.363225014 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 181.13, "mib": 183.07, "gpu_gib": 49.49, "host_gib": 121.1, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 4.1, "wit": 21.05, "cnt.mo": 0.69, "cnt.mlp": 3.02, "cnt.mi": 0.03, "cnt.ao": 5.8, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 4.01, "cnt.in": 0.45, "count": 14.01, "commit": 3.92, "grind": 0.33, "fin": 1.32, "mo": 0.62, "mlp": 1.4, "mi": 0.57, "ao": 1.17, "a.tdom": 1.12, "a.rowmax": 0.13, "a.accred": 0.19, "a.nd": 0.47, "a.open": 1.1, "att": 4.42, "in": 1.4, "open.W": 0.17, "seg": 0.39, "embed": 0.33, "table": 2.09, "pcs": 19.53}}
+[run] commit done alloc=6.6 GiB
+[run] prove fin
+[run] prove layer 63 alloc=7.3 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=6.5 GiB
+[W1125 06:16:12.560574474 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 172.19, "mib": 183.07, "gpu_gib": 49.49, "host_gib": 119.15, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 4.06, "wit": 22.44, "cnt.mo": 0.45, "cnt.mlp": 3.09, "cnt.mi": 0.02, "cnt.ao": 6.09, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.84, "cnt.in": 0.3, "count": 11.79, "commit": 2.58, "grind": 0.33, "fin": 0.37, "mo": 0.39, "mlp": 1.02, "mi": 0.37, "ao": 0.63, "a.tdom": 0.59, "a.rowmax": 0.06, "a.accred": 0.09, "a.nd": 0.24, "a.open": 0.54, "att": 2.32, "in": 0.74, "open.W": 0.1, "seg": 0.23, "embed": 0.33, "table": 2.1, "pcs": 19.55}}
+[run] commit done alloc=6.6 GiB
+[run] prove fin
+[run] prove layer 63 alloc=7.3 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=6.5 GiB
+[W1125 06:19:04.493856264 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "wiki", "theta": 0, "warmup": false, "prove": 172.01, "mib": 183.07, "gpu_gib": 49.49, "host_gib": 119.17, "lookups": 215293297056, "chunks": 209, "times": {"setup.W": 4.06, "wit": 22.37, "cnt.mo": 0.47, "cnt.mlp": 3.07, "cnt.mi": 0.02, "cnt.ao": 6.05, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.87, "cnt.in": 0.31, "count": 11.79, "commit": 2.61, "grind": 0.33, "fin": 0.12, "mo": 0.39, "mlp": 0.98, "mi": 0.35, "ao": 0.59, "a.tdom": 0.58, "a.rowmax": 0.06, "a.accred": 0.1, "a.nd": 0.24, "a.open": 0.55, "att": 2.47, "in": 0.73, "open.W": 0.1, "seg": 0.23, "embed": 0.22, "table": 2.09, "pcs": 19.63}}
+done
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=/home/moonmath/zkbench/q16/main/bench_p2.jsonl BENCH_SAVE=/home/moonmath/zkbench/q16/chains/q25_2x4096 python -m scripts.bench_e2e 2 4096 wiki:0:3:verify"
+	User time (seconds): 1054.02
+	System time (seconds): 383.61
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:50.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 124959728
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 41645449
+	Voluntary context switches: 25624
+	Involuntary context switches: 10806
+	Swaps: 0
+	File system inputs: 12304
+	File system outputs: 466760
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
