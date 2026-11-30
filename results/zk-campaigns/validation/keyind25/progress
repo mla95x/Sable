@@ -1,0 +1,27 @@
+2026-11-30 17:22:05 == start (boot or restart) tree a6c9ecd, Qwen code id ce356e458ac148f2
+2026-11-30 17:22:05 recR start
+2026-11-30 17:22:05 recW start
+2026-11-30 17:41:06 recR exit 0, wall 19:00.62, peak RSS 59 GiB
+2026-11-30 17:41:17 recW exit 0, wall 19:11.57, peak RSS 59 GiB
+2026-11-30 17:41:17 W record fingerprint 5e1389fe2a2b2b51 (expected 5e1389fe2a2b2b51)
+2026-11-30 17:41:17 R record fingerprint 5e1389fe2a2b2b51 (expected 5e1389fe2a2b2b51)
+2026-11-30 19:29:17 prepR start
+2026-11-30 19:43:45 prepR exit 0, wall 14:27.61, peak RSS 41 GiB
+2026-11-30 19:43:45 R l1digest 3ae594a5ac6b5bf1 (W expected d4bdf4427f626f74)
+2026-11-30 19:43:45 runR start
+2026-11-30 19:47:38 runR exit 0, wall 3:53.48, peak RSS 36 GiB
+2026-11-30 19:47:38 R run layer1.proof b756fe2e28645005 layer2.proof e29a99947d073005; final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.85s: True
+2026-11-30 19:47:41 prepW start
+2026-11-30 19:52:15 prepW exit 0, wall 4:34.21, peak RSS 41 GiB
+2026-11-30 19:52:15 W l1digest d4bdf4427f626f74 (W expected d4bdf4427f626f74)
+2026-11-30 19:52:15 runW start
+2026-11-30 19:55:54 runW exit 0, wall 3:38.47, peak RSS 36 GiB
+2026-11-30 19:55:54 W run layer1.proof c233331bf0a5785e layer2.proof 0128d16c55be320c; final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.80s: True
+2026-11-30 19:55:57 cross start
+2026-11-30 19:58:27 cross exit 0, wall 2:30.11, peak RSS 33 GiB
+2026-11-30 19:58:27 cross layer1.proof c233331bf0a5785e layer2.proof 0128d16c55be320c (measured c233331bf0a5785e, 0128d16c55be320c); final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.92s: True
+2026-11-30 19:58:27 client 0 key digest W 75e9645d05de5bb2 R 75e9645d05de5bb2 X 75e9645d05de5bb2
+2026-11-30 19:58:27 prep key files EQUAL (1)
+2026-11-30 19:58:27 outprep key files EQUAL (1)
+2026-11-30 20:14:49 BLAKE3 tests: SUMMARY {'PASS': 12}
+2026-11-30 20:14:51 == keyind25 DONE

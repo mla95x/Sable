@@ -1,0 +1,45 @@
+[logup] D = 295,780 = 2^18.1742 terms, 16-bit grinding (worth 15.99996): 120.7805 bits (target 103.45)
+tests.glm.test_layer1_host::test_layer1_host: PASS (485.6s) 
+[logup] D = 295,780 = 2^18.1742 terms, 16-bit grinding (worth 15.99996): 120.7805 bits (target 103.45)
+layers: a bare layer role is refused by prove and verify
+tests.glm.test_query_levels::test_bare_role_refused: PASS (1.0s) 
+final layer: keys below 89 queries (the Johnson-regime 51 included) are refused
+tests.glm.test_query_levels::test_final_layer_floor: PASS (0.0s) 
+[logup] D = 295,780 = 2^18.1742 terms, 16-bit grinding (worth 15.99996): 120.7805 bits (target 103.45)
+layers: 177 queries required; labels bind the parameters and the layer
+layers: a bare layer role is refused by prove and verify
+tests.glm.test_query_levels::test_layer_queries_and_label: PASS (3.5s) 
+[run] commit done alloc=2.0 GiB
+[run] prove fin
+[run] prove layer 1 alloc=2.0 GiB
+[run] prove layer 0 alloc=2.0 GiB
+[run] commit done alloc=2.0 GiB
+[run] prove fin
+[run] prove layer 1 alloc=2.0 GiB
+[run] prove layer 0 alloc=2.1 GiB
+main proof: 177 queries required; a 153-query proof is rejected (accepted at the old count)
+tests.glm.test_query_levels::test_main_proof_queries: PASS (353.0s) 
+tests.glm.test_query_levels::test_query_terms: PASS (0.0s) 
+[logup] layer: D = 295,780 = 2^18.1742 lookup slots (bound 2^33.48), 14-bit grinding: 118.781 bits (target 103.4)
+tests.test_layer1_host::test_layer1_host: PASS (125.4s) 
+[logup] layer: D = 295,780 = 2^18.1742 lookup slots (bound 2^33.48), 14-bit grinding: 118.781 bits (target 103.4)
+layers: a bare layer role is refused by prove and verify
+tests.test_query_levels::test_bare_role_refused: PASS (0.9s) 
+final layer: keys below 89 queries (the Johnson-regime 51 included) are refused
+tests.test_query_levels::test_final_layer_floor: PASS (0.0s) 
+[logup] layer: D = 295,780 = 2^18.1742 lookup slots (bound 2^33.48), 14-bit grinding: 118.781 bits (target 103.4)
+layers: 177 queries required; labels bind the parameters and the layer
+layers: a bare layer role is refused by prove and verify
+tests.test_query_levels::test_layer_queries_and_label: PASS (3.3s) 
+[run] commit done alloc=2.0 GiB
+[run] prove fin
+[run] prove layer 1 alloc=2.0 GiB
+[run] prove layer 0 alloc=2.1 GiB
+[run] commit done alloc=2.0 GiB
+[run] prove fin
+[run] prove layer 1 alloc=2.0 GiB
+[run] prove layer 0 alloc=2.1 GiB
+main proof: 177 queries required; a 153-query proof is rejected (accepted at the old count)
+tests.test_query_levels::test_main_proof_queries: PASS (7.4s) 
+tests.test_query_levels::test_query_terms: PASS (0.0s) 
+SUMMARY {'PASS': 12}

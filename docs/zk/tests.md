@@ -6,6 +6,17 @@ a proof that the previous layer's verifier (for layer 1, the main verifier's pro
 recorder makes this plausible by construction; this note describes the tests that support it and what they
 leave open. The paper keeps a one-paragraph summary (Appendix C, paragraph "Tests", label `app:faithful`).
 
+## Running the tests
+
+Each test module runs as a script or under a test runner from the repository root with `PYTHONPATH=.`. The
+transcript hash is fixed per process by `ZK_HASH`. Most recursion tests use `ZK_HASH=poseidon2`, as the pipeline
+does. Four modules build BLAKE3-transcript circuits and fail under `ZK_HASH=poseidon2` with
+`'_T' object has no attribute 'ev'`; run them with `ZK_HASH=blake3`:
+`tests/test_layer1_host.py`, `tests/test_query_levels.py`, `tests/glm/test_layer1_host.py` and
+`tests/glm/test_query_levels.py` (all 12 checks pass on the release tree, `results/zk-campaigns/validation/keyind25/b3tests.log`).
+GPU tests need the GPU to themselves; on the eight-GPU machine run one warm-up proof after creating a worktree
+(README, known issues).
+
 ## Faithful circuits
 
 **Pin of the LogUp chunk assignment.** The pin of the main proof's LogUp chunk-assignment message
