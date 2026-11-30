@@ -1,4 +1,4 @@
-"""The final layer's writer check once per key (docs/spec-2026-11-29-zkl-kept-check.md): zkl.setup(..., checked=)
+"""The final layer's writer check once per key (docs/zk/final-layer-kept-check.md): zkl.setup(..., checked=)
 skips writers.check only for a key whose digest this code has checked.
 
 GPU part (zkl.setup commits the fixed columns): an honest circuit is checked once, then served from the record (the
@@ -71,10 +71,10 @@ def gpu_part():
 
 
 def spec_part():
-    """A declared statement column whose domain data differ from the spec the key binds (review item 1): the check
-    read the domain's values while the verifier uses the spec's.  Array declaration: honest data with a spec that
-    repeats identifier 1, and the reverse; (rows, k) declaration: data nonzero off the declared rows.  Each must be
-    refused; the code before this fix accepts the first (control: SPEC_CONTROL=1 on that code)."""
+    """A declared statement column whose domain data differ from the spec the key binds: a check
+    that read the domain's values would differ from the verifier, which uses the spec's.  Array declaration: honest
+    data with a spec that repeats identifier 1, and the reverse; (rows, k) declaration: data nonzero off the declared
+    rows.  Each must be refused; a check that reads the domain's values accepts the first (control: SPEC_CONTROL=1)."""
     import numpy as np
     from zk import domain as dm
     from zk.recur import writers

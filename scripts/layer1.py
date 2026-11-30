@@ -4,9 +4,9 @@ the verification key (fixed-unit caps), proves, verifies, and reports sizes and 
 Usage: python -m scripts.layer1 proof.pkl [--full-opt] (proof as written by tests/test_cpuverify.prove; an
 optional "salt").  Kernels with long sources build in fast-compile mode unless --full-opt.
 
-Legacy (BLAKE3 layer 1, not the Poseidon2 pipeline): layer.setup now refuses this circuit at its setup-time writer
-check (GLM finding F1: trxchip's draw writer has a committed identifier component; docs/spec-2026-11-29-k8-qwen.md
-section 5), so this script stops at setup until that writer is re-keyed."""
+Legacy (BLAKE3 layer 1, not the Poseidon2 pipeline): layer.setup refuses this circuit at its setup-time writer
+check (trxchip's draw writer has a committed identifier component; docs/zk/setup-checks.md), so this script stops at
+setup until that writer is re-keyed."""
 import contextlib
 import pickle
 import sys

@@ -1,4 +1,4 @@
-"""M0: where the per-proof layer-1 build spends its time (measurement only).  Replicates big.build_p2 (host
+"""Where the per-proof layer-1 build spends its time (measurement only).  Replicates big.build_p2 (host
 columns, memory-mapped column store) and profiles each stage with cProfile.
 
   ZK_HASH=poseidon2 python -m scripts.l1_profile PREFIX CACHE STORE OUTDIR"""

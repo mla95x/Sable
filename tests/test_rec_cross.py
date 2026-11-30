@@ -1,4 +1,4 @@
-"""Cross-statement records (2026-11-23 audit): layer 1 recorded from main proofs of different statements must be the
+"""Cross-statement records: layer 1 recorded from main proofs of different statements must be the
 same circuit (scripts/layer1_cached._fingerprint: ops, constants, source pool, assertions, permutations, draws,
 bits, grinds, roots, pins).  Tiny dense and MoE models with key blocks (KEYBLK = 7: nbb > 0, the 16K path where
 lz_scale made a claim value a constant) and three statements: two random prompts and a constant one (duplicate key

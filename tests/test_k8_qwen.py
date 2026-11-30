@@ -1,4 +1,4 @@
-"""(H5) checked at setup on the Qwen recursion (docs/spec-2026-11-29-k8-qwen.md; port of origin/glm53-zk's
+"""The writer hypothesis checked at setup on the Qwen recursion (docs/zk/setup-checks.md; as the GLM pipeline's
 tests/test_k8_writers.py): the per-tuple LogUp lemma needs each (tag, id) of a memory written by at most one row whose
 numerator is not forced to zero.  zk/recur/writers.check runs at the start of layer.setup and zkl.setup and refuses a
 circuit that breaks this.  On the host (no GPU):
@@ -15,22 +15,22 @@ circuit that breaks this.  On the host (no GPU):
                 pad      padding rows that carry identifier 0 with a committed, unconstrained multiplicity: refused;
                          the same rows with the multiplicity constrained to zero, or gated by a selector, pass, and
                          the forged witness then fails host_check
-              and on the Poseidon2 layer-1 chips: the cap-word domain without its padding constraint (the circuit
-              before the 2026-11-23 fix C1), the constant domain written twice, and a padding row of the constant
-              domain with a fixed multiplicity 1 (a padding row writing with a nonzero multiplicity): refused.
+              and on the Poseidon2 layer-1 chips: the cap-word domain without its padding constraint, the constant
+              domain written twice, and a padding row of the constant domain with a fixed multiplicity 1 (a padding
+              row writing with a nonzero multiplicity): refused.
               The refusals are checked through layer.setup and zkl.setup (the check runs before any GPU step).
   honest      the Poseidon2 layer-1 chips (p2chip with the algebra chip, tests/test_p2layer1's protocol; p2chip
               alone with its padding rows, tests/test_p2chip's; p2chip + algchip with statement block sums, the
               algsel domain, with stmtmap's declaration) and the final-layer statistics circuit: accepted
   declaration StatementMap.support() against columns() over random statements; a wrong declaration is caught;
               without a declaration the honest algsel circuit is refused (fail closed)
-  round 3     GLM's round-3 forgeries: a table tag read dynamically (L1), an undeclared tag (L3), statement columns
+  round 3     the round3() forgeries: a table tag read dynamically (L1), an undeclared tag (L3), statement columns
               in a writer's tag, forcing coefficient, numerator, read/write decision (L2a-d): refused
   kept keys   scripts/outer_cached._setup refuses a kept key without the check's digest
-  F1          the BLAKE3 transcript chip (trxchip, not used by the Poseidon2 pipeline) writes (CHAL, draw, r, value)
+  trxchip     the BLAKE3 transcript chip (trxchip, not used by the Poseidon2 pipeline) writes (CHAL, draw, r, value)
               with r a committed running count: an identifier that is not a known column, refused as such
 
-K8_CONTROL=1 (run on the code before the change, 6518d47, which has no zk/recur/writers.py): every forged circuit must be
+K8_CONTROL=1 (run on a tree without zk/recur/writers.py): every forged circuit must be
 accepted, layer.setup and zkl.setup going on to commit the fixed columns (they stop there without a GPU), and the kept
 key without a digest is used without a setup."""
 import os
@@ -70,7 +70,7 @@ def _setup(fn, doms):
             return f"refused: {e}"
         if "(GP4)" in str(e):           # synthetic memories of 2^5 rows: past the writer check, refused by the
             return "accepted (passed the writer check; opening layout L_f < 2 refused: synthetic size)"
-        raise                           # opening layout (gpcs.check_layout, docs/spec-2026-11-30-setup-asserts.md)
+        raise                           # opening layout (gpcs.check_layout, docs/zk/setup-checks.md)
     except (RuntimeError, AssertionError, AttributeError) as e:
         if "CUDA" in str(e) or "cuda" in str(e) or "GPU" in str(e):
             return "accepted (reached the fixed-column commitment; no GPU here)"
@@ -136,7 +136,7 @@ def forgeries():
                  name="wmem2")
     doms = [w1, w2, _reader([(1, FAKE), (2, 13)])]
     out["dup2dom"] = (_balanced(doms), _check(doms), _setups(doms))
-    # pad: padding rows 4..7 carry identifier 0 (as the cap words did before C1); row 5 writes (0, FAKE)
+    # pad: padding rows 4..7 carry identifier 0 (as the cap-word padding rows do); row 5 writes (0, FAKE)
     ids = [0, 1, 2, 3, 0, 0, 0, 0]
     live = [1, 1, 1, 1, 0, 0, 0, 0]
     v = vals + [0, FAKE, 0, 0]
@@ -145,7 +145,7 @@ def forgeries():
         doms = [_memory(ids, live, v, m, gate), _reader([(0, FAKE), (2, 13)])]
         out[f"pad/{gate}"] = (_balanced(doms), _check(doms), _setups(doms) if gate == "none" else None)
     # dyn: a second writer of id 1 declared as a dynamic lookup (numerator -m2, committed): the dynamic flag only
-    # keeps a lookup out of the main proof's global table, it does not make it a read (review of this change, #1)
+    # keeps a lookup out of the main proof's global table, it does not make it a read
     from zk import domain as dm
     w = _memory([0, 1, 2, 3, 0, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 0], vals + [0] * 4, [0, 0, 1, 0, 0, 0, 0, 0], "zero")
     x = dm.Domain("dynw", 2, 1)
@@ -157,7 +157,7 @@ def forgeries():
     doms = [w, x, _reader([(1, FAKE), (2, 13)])]
     out["dyn"] = (_balanced(doms), _check(doms), None)
     # valpos: (TAG2, id | k, v) with k a fixed column: two writers of id 1 with k = 5 and k = 6 (the identifier is id
-    # alone, ID_ARITY; inferring it from the known columns took k for part of it: review #2)
+    # alone, ID_ARITY, never inferred from the known columns, which would take k for part of it)
     y = dm.Domain("wkv", 2, 1)
     yl = y.col("live", np.array([1, 1, 0, 0]), role="public")
     ym = y.col("m", np.array([0, 1, 0, 0]))
@@ -171,7 +171,7 @@ def forgeries():
     doms = [y, z]
     out["valpos"] = (_balanced(doms), _check(doms), None)
     # table/range: a fixed row (RANGE8, 300) written under the 8-bit range tag with multiplicity -1 by a second
-    # domain: a byte decomposition reading 300 balances (review 2026-11-29 round 1, item 4)
+    # domain: a byte decomposition reading 300 balances
     from zk.recur import p2chip as PC, trxchip as X
     X.HOST[0] = True                       # numpy columns (trxchip._dev)
     tab = PC.table_domain(np.zeros(512, dtype=np.int64))
@@ -339,9 +339,9 @@ def run_p2():
     supa = sm.support() if sm is not None else None
     res["honest p2chip + algchip with statement block sums (algsel)"] = _check(da, supa)
     if sm is not None:
-        res["F2 fail-closed: the same without its statement declaration"] = _check(da)
+        res["fail-closed: the same without its statement declaration"] = _check(da)
         from zk.recur import layer
-        res["F2 array: the same declared by its own statement columns (layer.statement_cols)"] = \
+        res["fail-closed array: the same declared by its own statement columns (layer.statement_cols)"] = \
             _check(da, layer.statement_cols(da))
         pr = declaration_problems(sm, supa, da, pa.label, st, 16)
         print(f"  stmtmap.support() against columns() over 24 random statements: {pr or 'no problem'}")
@@ -357,7 +357,7 @@ def run_p2():
     # the cap-word domain without (1 - live) cm = 0
     il, ic = words.col_index("live"), words.col_index("cm")
     words.constraints = [c for c in words.constraints if set(c.vars()) != {il, ic}]
-    res["forged: cap words without the padding constraint (pre-C1)"] = _check(d2, sup2)
+    res["forged: cap words without the padding constraint (a tree without the check)"] = _check(d2, sup2)
     # the constant domain twice
     res["forged: constant domain written twice"] = _check(doms + [PC.const_domain(plan, True, name="p2const2")], sup)
     # a padding row of the algebra chip's lin domain with a fixed multiplicity 1 (a recorder that left a read count
@@ -439,7 +439,7 @@ def main_p2():
     print("Poseidon2 layer-1 chips:")
     for k, s in run_p2().items():
         _show(k, s)
-        if k.startswith("F2") and not CONTROL:
+        if k.startswith("fail-closed") and not CONTROL:
             # without the declaration every statement column is unknown: the honest algsel domain is refused
             assert s.startswith("refused"), (k, s)
         elif CONTROL or not k.startswith("forged"):
@@ -447,13 +447,13 @@ def main_p2():
         else:
             assert s.startswith("refused"), (k, s)
     if not CONTROL:
-        print("K8: forged writer layouts refused at setup; honest Poseidon2 layer-1 circuits accepted")
+        print("writer check: forged writer layouts refused at setup; honest Poseidon2 layer-1 circuits accepted")
     else:
-        print("K8 control (code before the change): every forged writer layout accepted at setup")
+        print("writer check control (code before the change): every forged writer layout accepted at setup")
 
 
 def main_b3():
-    print("BLAKE3 transcript chip (finding F1):")
+    print("BLAKE3 transcript chip:")
     r = run_b3()
     for k, s in r.items():
         _show(k, s)
@@ -465,8 +465,8 @@ def main_b3():
         assert b == "accepted", b
 
 
-# ------------------------------------------------------------------ GLM review round 3 (2026-11-26) forgeries
-# K8_CONTROL=1: the code before the change (6518d47), which must accept each of these
+# ------------------------------------------------------------------ round 3 forgeries
+# K8_CONTROL=1: a tree without the writer check, which must accept each of these
 PREV = CONTROL
 
 
@@ -620,7 +620,7 @@ def kept_keys():
             except RuntimeError as e:
                 out["kept key without a writer-check digest"] = f"refused: {e}"
         # the layer-1 checkpoint of outer_cached.main (resume path): without the code identity and the writer-check
-        # digest it is refused (review 2026-11-29 round 2, item 1); the code before the change resumes from it
+        # digest it is refused; a tree without the check resumes from it
         real_lp = OC.load_proof
         OC.load_proof = lambda prefix: {}
         try:

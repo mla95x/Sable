@@ -40,9 +40,49 @@ SILU_KMAX = 15
 
 # ---------------------------------------------------------------- deferred checks
 # Witness sanity checks (prover side) are device booleans; inside deferred_checks() they are
-# collected and verified with one synchronization at the end instead of one each.
-_DEFER = [0]
-_PENDING = []
+# collected and verified with one synchronization at the end instead of one each.  The state is per
+# thread: a deferring thread (e.g. the GLM commit pass on its thread, glmdist.Rank.commit_start) does not
+# defer the checks another thread makes at the same time (the forward pass, which catches them).
+class _TLState:
+    """A per-thread list (the operations model and llm use on _PENDING / _DEFER)."""
+
+    def __init__(self, init):
+        import threading
+        self._tl, self._init = threading.local(), init
+
+    def _get(self):
+        v = getattr(self._tl, "v", None)
+        if v is None:
+            v = self._tl.v = list(self._init)
+        return v
+
+    def __len__(self):
+        return len(self._get())
+
+    def __getitem__(self, i):
+        return self._get()[i]
+
+    def __setitem__(self, i, x):
+        self._get()[i] = x
+
+    def __delitem__(self, i):
+        del self._get()[i]
+
+    def __iter__(self):
+        return iter(self._get())
+
+    def __bool__(self):
+        return bool(self._get())
+
+    def append(self, x):
+        self._get().append(x)
+
+    def clear(self):
+        self._get().clear()
+
+
+_DEFER = _TLState([0])
+_PENDING = _TLState([])
 
 
 class WitnessError(AssertionError):

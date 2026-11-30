@@ -1,7 +1,7 @@
-"""Layer 2 binds the head's C_W and h_circ (docs/spec-2026-11-23-head-binding.md; audit C10).  Layer 2 recorded once
+"""Layer 2 binds the head's C_W and h_circ (docs/zk/head-binding.md).  Layer 2 recorded once
 from honest proof A, then filled (outer.fill, the per-shape path) with the layer-1 proofs of: honest B (control: no
 failing assertion), and B' whose main proof uses the honest weights but whose label claims C_W' (layer 1 accepts it:
-its weight pins hold; before the fix layer 2 and every client with head(C_W') accepted).  Runs with
+its weight pins hold; without the head pins layer 2 and every client with head(C_W') would accept).  Runs with
 ZK_HASH=poseidon2."""
 import os
 import subprocess

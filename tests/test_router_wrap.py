@@ -1,4 +1,4 @@
-"""Regression for the router SatShift wrap (found while writing the bounds table): in the saturated case
+"""Regression for the router SatShift wrap: in the saturated case
 the relation o acc - (2 R_SAT + 1) 2^(k-1) - [o = -1] = wl + 2^15 wh reaches |acc| + 2^(k+15) + 2^30, above p
 at k = 15, so with the former bound k_r <= 15 a prover could claim the saturated logit +R_SAT for any
 expert of a row with k_r = 15 (limbs from the residue mod p) and route the token to it.  The bound is

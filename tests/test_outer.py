@@ -64,7 +64,7 @@ def _checks():
 
     def pins_cover(vk, rt):
         """Every word of vk's fixed caps is pinned in the recording of its verifier (layer._pin_vk): the next
-        layer's circuit holds the verified layer's verification key as constants (2026-11-21 audit, S2)."""
+        layer's circuit holds the verified layer's verification key as constants."""
         def flat(x):
             if isinstance(x, (bytes, bytearray)):
                 yield bytes(x)

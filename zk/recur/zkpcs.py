@@ -51,7 +51,7 @@ R = int(__import__("os").environ.get("ZK_ZKL_R", "3"))   # log2 1/rate (3: a dat
 # queries for 103.8 bits with GRIND (spec, soundness budget): each gives log2 1 / (sqrt(rate) + 0.0099) bits in the
 # Johnson regime: 0.97 at rate 1/4, 1.46 at 1/8, 1.94 at 1/16
 QUERIES = {2: 109, 3: 89, 4: 81}[R]   # unique-decoding regime: ((1 + rate) / 2)^Q <= 2^-73.3, with the 30-bit
-                                      # proof of work >= 103.3 bits (docs/spec-2026-11-24-list-size.md)
+                                      # proof of work >= 103.3 bits (docs/zk/commitment-unique-decoding.md)
 GRIND = 30
 LMAX = 24 - R       # a column's codeword has at most 2^24 symbols (two-adicity of KoalaBear)
 FLOG = 5
@@ -119,8 +119,8 @@ def chacha_blocks(key, nblk, c0=0, nonce=(0, 0, 0), raw=False):
 def rand_field(n, dev="cuda"):
     """n uniform field elements (int32 device tensor): a ChaCha20 stream on the GPU under a fresh 256-bit key
     from the OS's CSPRNG, each element 256 stream bits reduced mod p (statistical distance below 2^-225 per
-    element; 128 bits gave 2^-97, the largest term of the zero-knowledge bound over 2^30 elements: 2026-11-23
-    audit); ZK_RNG=os: rejection sampling of os.urandom words on the host."""
+    element; 128 bits would give 2^-97, the largest term of the zero-knowledge bound over 2^30 elements); ZK_RNG=os:
+    rejection sampling of os.urandom words on the host."""
     import os
     if n == 0:
         return torch.zeros(0, dtype=torch.int32, device=dev)
@@ -271,7 +271,7 @@ class PCS:
         cw = _encode(msg.contiguous(), self.L)
         if v.hidden:
             # the salt rows must fall in the leaf's last 64-row chunk (the hybrid lemma's 256 bits of min-entropy in
-            # the final chunk; 2026-11-23 audit): rows mod 64 in 57..63 would split them
+            # the final chunk): rows mod 64 in 57..63 would split them
             assert cw.shape[0] % 64 == 0 or cw.shape[0] % 64 <= 64 - NSALT, f"zkpcs: {cw.shape[0]} rows split the salt"
         cwt = torch.cat([cw, rand_field(NSALT * cw.shape[1]).reshape(NSALT, -1)]) if v.hidden else cw
         levels = _tree(cwt, self.p2)
@@ -422,7 +422,7 @@ class PCS:
         FL = L - FLOG                       # levels folded
         olv = [lv for lv in range(2, FL, 2)]
         # (GP4) for this single-length opening (no classes enter): L_f = L - FLOG >= 2 and above the start level, the
-        # oracles at the even levels below it (docs/spec-2026-11-30-setup-asserts.md); raises GPCSError
+        # oracles at the even levels below it (docs/zk/setup-checks.md); raises GPCSError
         check_fold_plan(L, [], FL, olv, {}, start=1 if prefold else 0, flog=FLOG)
         tw_n = L + R
         rr = s[:, :L]

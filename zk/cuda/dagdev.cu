@@ -71,11 +71,9 @@ __device__ DX d_inv(const DX& a, int GD) {
 }
 
 // Nodes order[lo..hi) (one dependency level: every operand already evaluated).
-extern "C" __global__ void dag_level(const int* __restrict__ order, i64 lo, i64 hi, const i8* __restrict__ kind,
-                                     const i8* __restrict__ Dn, const int* __restrict__ A, const int* __restrict__ B,
-                                     const i64* __restrict__ SC, u32* __restrict__ val) {
-  i64 t = lo + (i64)blockIdx.x * blockDim.x + threadIdx.x;
-  if (t >= hi) return;
+__device__ __forceinline__ void dag_node(i64 t, const int* __restrict__ order, const i8* __restrict__ kind,
+                                         const i8* __restrict__ Dn, const int* __restrict__ A, const int* __restrict__ B,
+                                         const i64* __restrict__ SC, u32* __restrict__ val) {
   const i64 i = order[t];
   const int k = kind[i];
   if (k < 2 || k > 11) return;
@@ -99,4 +97,110 @@ extern "C" __global__ void dag_level(const int* __restrict__ order, i64 lo, i64 
     case 11: r = y; break;
   }
   for (int j = 0; j < 8; j++) val[8 * i + j] = (u32)r.v[j];
+}
+
+extern "C" __global__ void dag_level(const int* __restrict__ order, i64 lo, i64 hi, const i8* __restrict__ kind,
+                                     const i8* __restrict__ Dn, const int* __restrict__ A, const int* __restrict__ B,
+                                     const i64* __restrict__ SC, u32* __restrict__ val) {
+  i64 t = lo + (i64)blockIdx.x * blockDim.x + threadIdx.x;
+  if (t >= hi) return;
+  dag_node(t, order, kind, Dn, A, B, SC, val);
+}
+
+// Levels l0 <= l < l1 (nodes order[off[l] .. off[l + 1])) by one block, a barrier between levels (the block's
+// global writes are visible to it after __syncthreads): a run of narrow levels in one launch instead of one each.
+extern "C" __global__ void dag_levels_block(const int* __restrict__ order, const i64* __restrict__ off, i64 l0, i64 l1,
+                                            const i8* __restrict__ kind, const i8* __restrict__ Dn,
+                                            const int* __restrict__ A, const int* __restrict__ B,
+                                            const i64* __restrict__ SC, u32* __restrict__ val) {
+  for (i64 l = l0; l < l1; l++) {
+    const i64 lo = off[l], hi = off[l + 1];
+    for (i64 t = lo + threadIdx.x; t < hi; t += blockDim.x) dag_node(t, order, kind, Dn, A, B, SC, val);
+    __syncthreads();
+  }
+}
+
+
+extern "C" __global__ void dag_level_pos(const int* __restrict__ order, i64 lo, i64 hi, const i8* __restrict__ kind,
+                                     const i8* __restrict__ Dn, const i64* __restrict__ A, const i64* __restrict__ B,
+                                     const i64* __restrict__ SC, u32* __restrict__ val) {
+  i64 t = lo + (i64)blockIdx.x * blockDim.x + threadIdx.x;
+  if (t >= hi) return;
+  // operands by position t (the chunk's arrays are in level order); the node, for its value, is order[t]
+  const i64 i = (i64)(unsigned)order[t];
+  const int k = kind[t];
+  if (k < 2 || k > 11) return;
+  const int GD = Dn[t];
+  const i64 a = A[t], b = B[t];
+  DX x = d_zero(), y = d_zero(), r = d_zero();
+  if (a >= 0 && k != 11)
+    for (int j = 0; j < 8; j++) x.v[j] = val[8 * a + j];
+  if ((k == 3 || k == 4 || k == 7 || k == 10 || k == 11) && b >= 0)
+    for (int j = 0; j < 8; j++) y.v[j] = val[8 * b + j];
+  switch (k) {
+    case 2: r = x; for (int j = 4; j < 8; j++) r.v[j] = 0; break;
+    case 3: r = d_add(x, y, GD); break;
+    case 4: r = d_sub(x, y, GD); break;
+    case 5: r = d_sub(d_zero(), x, GD); break;
+    case 6: r = d_smul(x, (u64)SC[t], GD); break;
+    case 7: r = d_mul(x, y, GD); break;
+    case 8: r = d_inv(x, GD); break;
+    case 9: r = d_smul(x, (u64)val[8 * b], GD); break;
+    case 10: r = d_add(d_smul(x, (u64)SC[t], GD), y, GD); break;
+    case 11: r = y; break;
+  }
+  for (int j = 0; j < 8; j++) val[8 * i + j] = (u32)r.v[j];
+}
+
+
+// dag_level_pos with a per-shape stream plan (dagdev.StreamPlan): the operands of positions lo..hi (level order)
+// as uint32 node ids (0xFFFFFFFF: none) and uint32 scalars, read by position t; the node is order[t].
+__device__ __forceinline__ void dag_node_pos32(i64 t, const u32* __restrict__ order, const i8* __restrict__ kind,
+                                               const i8* __restrict__ Dn, const u32* __restrict__ A,
+                                               const u32* __restrict__ B, const u32* __restrict__ SC,
+                                               u32* __restrict__ val) {
+  const i64 i = (i64)order[t];
+  const int k = kind[t];
+  if (k < 2 || k > 11) return;
+  const int GD = Dn[t];
+  const u32 a = A[t], b = B[t];
+  const u32 NONE = 0xFFFFFFFFu;
+  DX x = d_zero(), y = d_zero(), r = d_zero();
+  if (a != NONE && k != 11)
+    for (int j = 0; j < 8; j++) x.v[j] = val[8 * (i64)a + j];
+  if ((k == 3 || k == 4 || k == 7 || k == 10 || k == 11) && b != NONE)
+    for (int j = 0; j < 8; j++) y.v[j] = val[8 * (i64)b + j];
+  switch (k) {
+    case 2: r = x; for (int j = 4; j < 8; j++) r.v[j] = 0; break;
+    case 3: r = d_add(x, y, GD); break;
+    case 4: r = d_sub(x, y, GD); break;
+    case 5: r = d_sub(d_zero(), x, GD); break;
+    case 6: r = d_smul(x, (u64)SC[t], GD); break;
+    case 7: r = d_mul(x, y, GD); break;
+    case 8: r = d_inv(x, GD); break;
+    case 9: r = d_smul(x, (u64)val[8 * (i64)b], GD); break;
+    case 10: r = d_add(d_smul(x, (u64)SC[t], GD), y, GD); break;
+    case 11: r = y; break;
+  }
+  for (int j = 0; j < 8; j++) val[8 * i + j] = (u32)r.v[j];
+}
+
+extern "C" __global__ void dag_level_pos32(const u32* __restrict__ order, i64 lo, i64 hi, const i8* __restrict__ kind,
+                                       const i8* __restrict__ Dn, const u32* __restrict__ A, const u32* __restrict__ B,
+                                       const u32* __restrict__ SC, u32* __restrict__ val) {
+  i64 t = lo + (i64)blockIdx.x * blockDim.x + threadIdx.x;
+  if (t >= hi) return;
+  dag_node_pos32(t, order, kind, Dn, A, B, SC, val);
+}
+
+// dag_levels_block for the streamed operands: levels l0 <= l < l1 with positions off[l] .. off[l + 1] in the chunk.
+extern "C" __global__ void dag_levels_block_pos32(const u32* __restrict__ order, const i64* __restrict__ off, i64 l0,
+                                                  i64 l1, const i8* __restrict__ kind, const i8* __restrict__ Dn,
+                                                  const u32* __restrict__ A, const u32* __restrict__ B,
+                                                  const u32* __restrict__ SC, u32* __restrict__ val) {
+  for (i64 l = l0; l < l1; l++) {
+    const i64 lo = off[l], hi = off[l + 1];
+    for (i64 t = lo + threadIdx.x; t < hi; t += blockDim.x) dag_node_pos32(t, order, kind, Dn, A, B, SC, val);
+    __syncthreads();
+  }
 }

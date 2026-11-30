@@ -41,7 +41,7 @@ from .kern import ptr, i64, i32
 from .ext import gops, _grid, NT
 from .fe import fe, canon
 from . import sumcheck as sc
-from .sumcheck import Tab, FULL
+from .sumcheck import Tab, FULL, ROW, COL
 from .ext import dev as _dev
 
 CMIN = 5
@@ -49,7 +49,7 @@ CMAX = 23
 NLOW = 12
 CAPLOG = 7
 QUERIES = 177          # unique-decoding regime, rate 1/2: (3/4)^177 = 2^-73.46, with the 30-bit proof of work 103.4 bits
-                       # (docs/spec-2026-11-24-list-size.md; 153 in the Johnson regime needed a list factor the analysis lacked)
+                       # (docs/zk/commitment-unique-decoding.md; no list factor)
 GRIND = 30
 FLOG = 5
 # host memory for the combined columns g_t of P3, so that P4 combines them instead of rebuilding
@@ -68,7 +68,7 @@ DQ, DO = 4, 8
 
 class GPCSError(ValueError):
     """A commitment call or layout outside the properties (GP1)-(GP4) that the paper's commitment analysis reads
-    from this code (paper-zk app-proofs, "Mixed lengths"; docs/spec-2026-11-30-setup-asserts.md)."""
+    from this code (the paper's commitment analysis, mixed lengths; docs/zk/setup-checks.md)."""
 
 
 def final_level(NV, flog=FLOG):
@@ -120,7 +120,23 @@ def check_fold_plan(NV, classes, FL, olv, join, start=0, flog=FLOG):
         raise GPCSError(f"pcs: class entry levels {placed} (GP2: each class once at NV - c <= L_f = {FL})")
 RED_BYTES = 8 << 30
 _KM = {}
+SEG_HOOK = [None]       # the verifier's query checks call it per opened unit (zk/recur/segrec.py)
 _ITW = {}
+_NVTX = bool(os.environ.get("ZK_NVTX"))
+
+
+class _nv:
+    """NVTX range (ZK_NVTX) around a stage of the opening."""
+    def __init__(self, name):
+        self.name = name
+
+    def __enter__(self):
+        if _NVTX:
+            torch.cuda.nvtx.range_push(self.name)
+
+    def __exit__(self, *a):
+        if _NVTX:
+            torch.cuda.nvtx.range_pop()
 
 
 def _k(D):
@@ -130,18 +146,74 @@ def _k(D):
     return _KM[D]
 
 
+def on_dev(cs):
+    """Columns on the GPU as int32 field values.  A unit's tensors may be held in host memory (moved a
+    batch at a time) and narrowed to int8 / int16 signed representatives (GLM: glm._to_tenpool)."""
+    out = []
+    for c in cs:
+        if c.is_cuda and c.dtype == torch.int32:
+            out.append(c)
+            continue
+        # reduced mod P in one pass (a torch.cat of int8 and int32 field pieces is int32 with negatives)
+        from .llm import f32
+        out.append(f32(c if c.is_cuda else c.cuda(non_blocking=True)))
+    return out
+
+
+OPEN_CACHE = float(os.environ.get("ZK_OPEN_CACHE_GB", "16")) * 2 ** 30
+EMPTY_BELOW = float(os.environ.get("ZK_EMPTY_BELOW_GB", "12")) * 2 ** 30   # free device memory below which an
+                                                                          # opening releases torch's cache
+
+
+def _stage(cols):
+    """A unit's columns for its opening, which reads them more than once: host columns are copied to
+    the GPU as stored (narrow) up to OPEN_CACHE bytes and the free memory less 8 GiB, the rest stay
+    on the host (moved per use).  Returns (columns, bytes staged)."""
+    out, nb = [], 0
+    if any(not c.is_cuda for c in cols):
+        free = torch.cuda.mem_get_info()[0] + torch.cuda.memory_reserved() - torch.cuda.memory_allocated()
+        budget = min(OPEN_CACHE, free - (8 << 30))
+    for c in cols:
+        b = c.numel() * c.element_size()
+        if not c.is_cuda and nb + b <= budget:
+            c = c.cuda(non_blocking=True)
+            nb += b
+        out.append(c)
+    return out, nb
+
+
+def _host_batches(cols, nbytes=1 << 30, maxn=1 << 14):
+    """Index ranges of at most maxn columns whose converted copies (on_dev: host or narrow columns
+    become new int32 device tensors) total at most nbytes; int32 device columns count nothing."""
+    cost = lambda x: 0 if (x.is_cuda and x.dtype == torch.int32) else x.numel() * 4
+    i, n = 0, len(cols)
+    while i < n:
+        j, b = i, 0
+        while j < n and j - i < maxn and (j == i or b + cost(cols[j]) <= nbytes):
+            b += cost(cols[j])
+            j += 1
+        yield i, j
+        i = j
+
+
+_LC_KIND = {torch.int32: 0, torch.int16: 1, torch.int8: 2}
+
+
 def lincomb(acc, cols, coefs):
-    """acc (D, m) += sum_k coefs[:, k] cols[k]; cols: contiguous int32 field tensors of length <= m."""
+    """acc (D, m) += sum_k coefs[:, k] cols[k]; cols: int32 field tensors of length <= m (host or
+    narrowed columns are moved / converted a batch at a time, on_dev)."""
     D, m = acc.shape
     f = _k(D)["lincomb"]
     dev = torch.is_tensor(coefs)     # device (D, n) coefficients
     co = coefs if dev else np.asarray(coefs, dtype=np.int64) % P
     for i in range(0, len(cols), 128):
-        cs = cols[i:i + 128]
+        # narrow device columns are read as they are (no int32 copy); others through on_dev
+        cs = [c if c.is_cuda and c.dtype in _LC_KIND and c.is_contiguous() else on_dev([c])[0]
+              for c in cols[i:i + 128]]
         for c in cs:
-            assert c.dtype == torch.int32 and c.is_contiguous() and c.numel() <= m
+            assert c.is_contiguous() and c.numel() <= m
         pt = kern.h2d(np.array([c.data_ptr() for c in cs], dtype=np.int64))
-        ln = kern.h2d(np.array([c.numel() for c in cs], dtype=np.int64))
+        ln = kern.h2d(np.array([c.numel() | (_LC_KIND[c.dtype] << 56) for c in cs], dtype=np.int64))
         cf = co[:, i:i + len(cs)].T.contiguous() if dev else \
             kern.h2d(np.ascontiguousarray(co[:, i:i + len(cs)].T).astype(np.uint32).view(np.int32))
         kern.launch(f, _grid(m), NT, [ptr(pt), ptr(ln), ptr(cf), i32(len(cs)),
@@ -225,8 +297,8 @@ def fold_cols(cols, e, Lo):
     HCH = max(64, min(H, (1 << 22) // max(1, n * Lo)))
     nh = (H + HCH - 1) // HCH
     nct = (Lo + NT - 1) // NT
-    for i in range(0, n, 1 << 14):
-        cs = cols[i:i + (1 << 14)]
+    for i, j_ in _host_batches(cols):
+        cs = on_dev(cols[i:j_])
         for c in cs:
             assert c.dtype == torch.int32 and c.is_contiguous() and c.numel() <= H * Lo
         pt = kern.h2d(np.array([c.data_ptr() for c in cs], dtype=np.int64))
@@ -312,16 +384,31 @@ def _itw2(G, n, level):
     return _ITW[key]
 
 
+_NONCANON = {}       # device: a committed int32 column had a value outside [0, P) (checked at finish)
+
+
+def noncanon_check():
+    """Raise if a column encoded since the last check was not canonical (an int32 device column is used
+    as field values as is; the kernels read negatives differently).  One read, at the PCS finish."""
+    f = _NONCANON.pop(torch.cuda.current_device(), None)
+    if f is not None and bool(f):
+        raise ValueError("a committed int32 column holds values outside [0, P)")
+
+
 def encode_cols(cols, c, pos=None):
     """Codewords of the columns; pos (device int64): only those symbols are needed (selective
     last pass, codec.encode_sel)."""
     n = 1 << c
+    cols = on_dev(cols)
     if all(x.numel() == n and x.dtype == torch.int32 for x in cols):
         msg = torch.stack([x.reshape(n) for x in cols])
     else:
         msg = torch.zeros((len(cols), n), dtype=torch.int32, device=_dev())
         for k, x in enumerate(cols):
             msg[k, :x.numel()] = x
+    bad = ((msg < 0) | (msg >= P)).any()
+    dv = torch.cuda.current_device()
+    _NONCANON[dv] = bad if dv not in _NONCANON else (_NONCANON[dv] | bad)
     if pos is not None:
         return codec.encode_sel(msg, c + 1, pos)
     return codec.encode(msg, c + 1, 0)
@@ -417,9 +504,11 @@ class Unit:
         return out
 
     def col_claims_dev(self, claims, G):
-        """col_claims for the prover: points stay lazy, coefficients on the device, no values."""
+        """col_claims for the prover: points stay lazy, coefficients on the device, no values.  The
+        claims wider than cmax are expanded together: one eq table launch for all their high
+        coordinates and one product of every coefficient with every eq(hi, j)."""
         from .lazy import lcat
-        out = {}
+        out, wide = {}, []
         for tn, pt, wb, _ in claims:
             K, c0 = self.info[tn]
             c = self.tclass(tn)
@@ -427,19 +516,53 @@ class Unit:
             assert pt.shape[1] == c0, (self.name, tn, pt.shape, c0)
             cd = {}
             if c0 > self.cmax:
-                z, hi = pt[:, :self.cmax], pt[:, self.cmax:]
-                eh = G.eq_table(hi)                                 # (DQ, 2^(c0 - cmax)) eq(hi, j)
-                for b, w in wb.items():
-                    wd = _dev_ef(G, w).view(DQ, 1).expand(DQ, eh.shape[1]).contiguous()
-                    e = G.mul(eh, wd)
-                    for j in range(1 << (c0 - self.cmax)):
-                        cd[idx[(tn, b, j)]] = e[:, j]
+                z = pt[:, :self.cmax]
+                wide.append((cd, tn, idx, list(wb), wb, pt[:, self.cmax:], c0 - self.cmax))
             else:
                 z = pt if c == c0 else lcat([pt, np.zeros((DQ, c - c0), dtype=np.int64)])
                 for b, w in wb.items():
                     cd[idx[(tn, b, 0)]] = w
             out.setdefault(c, []).append((z, cd, None))
+        if wide:
+            _expand_wide(G, wide)
         return out
+
+def _hi_rows(hi):
+    """A point's coordinates (lazy / numpy, (DQ, k)) as device rows (k, DQ)."""
+    from .lazy import Lz
+    if isinstance(hi, Lz):
+        return hi.dev.T
+    zz = np.asarray(hi, dtype=np.int64) % P
+    return torch.from_numpy(zz.T.copy().astype(np.uint32).view(np.int32)).to(_dev())
+
+
+def _expand_wide(G, wide):
+    """col_claims_dev's wide claims [(cd, tn, idx, bs, wb, hi, k)]: cd[idx[(tn, b, j)]] = wb[b] eq(hi, j)."""
+    from .sumcheck import eq_segments
+    rows = torch.cat([_hi_rows(hi) for *_, hi, _ in wide]).contiguous()        # (sum k, DQ)
+    segs, offs, st, off = [], [], 0, 0
+    for *_, k in wide:
+        segs.append((st, k))
+        offs.append(off)
+        st, off = st + k, off + (1 << k)
+    eh = eq_segments(G, rows, segs, offs, off)                                 # (DQ, sum 2^k)
+    W = _dev_rows(G, [wb[b] for _, _, _, bs, wb, _, _ in wide for b in bs]).T
+    wi, ei, wo = [], [], 0
+    for (_, _, _, bs, _, _, k), eo in zip(wide, offs):
+        nj = 1 << k
+        wi.append(np.repeat(np.arange(wo, wo + len(bs)), nj))
+        ei.append(np.tile(np.arange(eo, eo + nj), len(bs)))
+        wo += len(bs)
+    wi = kern.h2d(np.concatenate(wi).astype(np.int64))
+    ei = kern.h2d(np.concatenate(ei).astype(np.int64))
+    E = G.mul(W.index_select(1, wi).contiguous(), eh.index_select(1, ei).contiguous())
+    er = E.T.contiguous().unbind(0)
+    q = 0
+    for cd, tn, idx, bs, _, _, k in wide:
+        for b in bs:
+            for j in range(1 << k):
+                cd[idx[(tn, b, j)]] = er[q]
+                q += 1
 
 
 def _by_point_dev(cl):
@@ -467,6 +590,22 @@ def _dev_ef(G, x):
     if torch.is_tensor(x):
         return x.reshape(-1)
     return G.to_dev(np.asarray(x, dtype=np.int64))
+
+
+def _dev_rows(G, xs):
+    """Ext values (numpy/F tuple/Lz/tensor) as device rows (n, D): the host values in one copy."""
+    from .lazy import Lz
+    dv = [i for i, x in enumerate(xs) if isinstance(x, Lz) or torch.is_tensor(x)]
+    if len(dv) == len(xs):
+        return torch.stack([_dev_ef(G, x) for x in xs])
+    hv = [i for i in range(len(xs)) if not (isinstance(xs[i], Lz) or torch.is_tensor(xs[i]))]
+    H = np.stack([np.asarray(xs[i], dtype=np.int64).reshape(-1) % P for i in hv]).astype(np.uint32).view(np.int32)
+    if not dv:
+        return kern.h2d(np.ascontiguousarray(H))
+    out = torch.empty((len(xs), G.D), dtype=torch.int32, device=_dev())
+    out[kern.h2d(np.array(hv, dtype=np.int64))] = kern.h2d(np.ascontiguousarray(H))
+    out[kern.h2d(np.array(dv, dtype=np.int64))] = torch.stack([_dev_ef(G, xs[i]) for i in dv])
+    return out
 
 
 def _by_point(cl):
@@ -498,11 +637,16 @@ MAX_RED_POINTS = 64
 
 
 def _max_points(c):
-    return max(2, min(MAX_RED_POINTS, RED_BYTES // (2 * (1 << c) * 4 * DQ)))
+    """Points per reduction sumcheck: bounded by memory, by MAX_RED_POINTS and by the round kernel's
+    argument struct (3 tables per point: eq's COL and ROW halves and g; sc.nslots int64 slots within
+    CUDA's 32764-byte parameter limit; GLM units carry hundreds of claim points)."""
+    kmax = (32764 // 8 - sc.nslots(0)) // (3 * (sc.nslots(1) - sc.nslots(0)))
+    return max(2, min(kmax, MAX_RED_POINTS, RED_BYTES // (2 * (1 << c) * 4 * DQ)))
 
 
 def _fv(G, cols, ks, e):
-    return G.dots([(cols[k], e[:, :cols[k].numel()]) for k in ks]).T
+    cs = on_dev([cols[k] for k in ks])          # narrow or host columns as int32 device field values
+    return G.dots([(c, e[:, :c.numel()]) for c in cs]).T
 
 
 def _eqv(F, a, b):
@@ -559,7 +703,7 @@ class GPCS:
         self.units = {}
         self.order = []
         self.caps = {}             # (unit, c) -> numpy (ncap, 8)
-        self.capmsg = {}           # verifier: tree -> index of the message that sent its cap
+        self.capmsg = {}           # verifier, recorded: tree -> global index of the message that sent its cap
         self.ucs = {}              # (unit, c) -> UC
         self.stats = {}
         self._gbytes = 0
@@ -664,6 +808,8 @@ class GPCS:
 
     @property
     def NV(self):
+        if getattr(self, "nv_fixed", None) is not None:      # a rank of a distributed prover (glmdist)
+            return self.nv_fixed
         return max(c for u in self.units.values() for c in u.cls)
 
     def _not_final(self, what):
@@ -696,8 +842,10 @@ class GPCS:
                 self.caps[tid] = np.frombuffer(b, dtype="<u4").reshape(-1, 8).astype(np.uint32)
                 self.capmsg[tid] = tr.pos - 1
                 reg = getattr(tr, "cap_sent", None)
-                if reg is not None:          # recording: the path checks find this tree's cap message by index
-                    reg(self.caps[tid], tr.pos - 1)
+                if reg is not None:          # recording: pins and path checks find this cap's message by index
+                    g = reg(self.caps[tid], tr.pos - 1)
+                    if g is not None:        # the GLM recorder (zk.recur_glm) returns the global index (forks)
+                        self.capmsg[tid] = g
         if self.prover:
             for c in self._set_classes(sid):
                 self._mstate.pop((sid, c), None)
@@ -792,19 +940,27 @@ class GPCS:
         self.tr.send_bytes_deferred(sent)
 
     def cap_bytes(self, name):
-        """The caps of (unmerged) unit name, in commit order (what commit sent)."""
+        """The caps commit sent after unit name, in order: its set's caps when it is the set's last
+        member (an unmerged unit is its own set), else none."""
         self.tr.flush()
         sid = self._sid(name)
-        assert self._members(sid) == (name,)
+        if name != self._members(sid)[-1]:
+            return []
         return [self.caps[tid].astype("<u4").tobytes() for tid in self._set_trees(sid)]
 
     def cap_msgs(self, name, merged=False):
-        """Verifier: the indices of the messages that sent the caps of unit name (merged: of its set), in commit
-        order (pins by index: equal cap bytes in two messages made a lookup by value ambiguous)."""
+        """Verifier: the indices of the messages that sent the caps of unit name, in commit order (pins by index:
+        equal cap bytes in two messages would make a lookup by value ambiguous).  merged: those of
+        its whole set (the Qwen pipeline's callers); else (the GLM pipeline) none unless name is its set's last member
+        (the one that sent them; for an unmerged unit, its own caps)."""
         sid = self._sid(name)
-        if not merged:
-            assert self._members(sid) == (name,)
+        if not merged and name != self._members(sid)[-1]:
+            return []
         return [self.capmsg[tid] for tid in self._set_trees(sid)]
+
+    def set_cap_msgs(self, name):
+        """Recorded verifier: the global message indices of set_cap_bytes(name)'s caps, in the same order."""
+        return [self.capmsg[tid] for tid in self._set_trees(self._sid(name))]
 
     def set_cap_bytes(self, name):
         """The caps of the set (merged or single unit) of unit name, in commit order."""
@@ -812,15 +968,20 @@ class GPCS:
         return [self.caps[tid].astype("<u4").tobytes() for tid in self._set_trees(self._sid(name))]
 
     def commit_caps(self, name, caps):
-        """Prover: commit an (unmerged) unit whose caps are known (precomputed weight commitment
-        C_W).  The trees are rebuilt from the tensors when the unit is queried, as for every unit."""
+        """Prover: commit unit name whose caps are known (cap_bytes: the precomputed weight commitment
+        C_W, or a distributed prover's units).  The trees are rebuilt from the tensors when the unit
+        is queried, as for every unit."""
         assert self.prover
         self._not_final(f"commitment of {name}")
         sid = self._sid(name)
+        if name != self._members(sid)[-1]:
+            assert not caps
+            return
         if sid in self.sent:
             raise GPCSError(f"pcs: second commitment of {name} (GP1: its caps were sent)")
         tids = self._set_trees(sid)
-        assert self._members(sid) == (name,) and len(caps) == len(tids)
+        if not (len(caps) == len(tids)):
+            raise ValueError("proof: message shape")
         self.sent.add(sid)
         for tid, b in zip(tids, caps):
             self.tr.send_bytes(b)
@@ -914,14 +1075,16 @@ class GPCS:
         tr = self.tr
         F4 = fe(DQ)
         G4, G8 = gops(DQ), gops(DO)
-        bycls = u.col_claims_dev(claims, G4)
+        with _nv("o.claims"):
+            bycls = u.col_claims_dev(claims, G4)
         NV = self.NV
         tr.absorb(b"pcs-open|" + label_name(name))
         dt = _dv.get(tr)
         for c, cnames in u.cls.items():
             ncols = len(cnames)
-            cols = u.columns(tensors, c)
-            pc = [(z, [cd for cd, _ in cl]) for z, cl in _by_point_dev(bycls.get(c, []))]
+            with _nv("o.stage"):
+                cols, staged = _stage(u.columns(tensors, c))
+                pc = [(z, [cd for cd, _ in cl]) for z, cl in _by_point_dev(bycls.get(c, []))]
             mp = _max_points(c)
             while len(pc) > mp:
                 new = []
@@ -929,8 +1092,9 @@ class GPCS:
                     batch = pc[i:i + mp]
                     r = self._reduce_dev(dt, G4, F4, cols, c, batch)
                     ks = sorted(set(k for _, cds in batch for cd in cds for k in cd))
-                    e = G4.eq_table(r)
-                    dt.send(G4.dots_dev([(cols[k], e[:, :cols[k].numel()]) for k in ks]))
+                    with _nv("o.dots"):
+                        e = G4.eq_table(r)
+                        dt.send(G4.dots_dev([(x, e[:, :x.numel()]) for x in on_dev([cols[k] for k in ks])]))
                     del e
                     new.append((r, [{k: F4.one} for k in ks]))
                 pc = new
@@ -940,6 +1104,7 @@ class GPCS:
                 rho = Lz(dt.challenge(c).T)
             # one pass over the columns: fold the high variables at rho (small eq table), then the
             # column values f_k(rho) and the folded combination v = sum_k alpha_k f_k(., rho_hi)
+            nvf = _nv("o.fold"); nvf.__enter__()
             m = max(0, c - (NV - min(NLOW, NV)))
             rr = rho.dev.T.contiguous() if c else torch.zeros((0, DQ), dtype=torch.int32, device=_dev())
             fo = fold_cols(cols, _eq_rows(G4, rr[m:]), 1 << m)                             # (DQ, ncols 2^m)
@@ -952,6 +1117,7 @@ class GPCS:
             fv8[:DQ] = fv.T
             yv = (G8.mul(alpha.T.contiguous(), fv8).to(torch.int64).sum(dim=1) % P).to(torch.int32)
             uc = UC(u, c, rho, Lz(alpha.T), Lz(yv))
+            nvf.__exit__(); nvf = _nv("o.g"); nvf.__enter__()
             fo8 = torch.zeros((DO, ncols << m), dtype=torch.int32, device=_dev())
             fo8[:DQ] = fo
             del fo
@@ -962,34 +1128,58 @@ class GPCS:
             uc.v = g
             uc._keep = re
             if name in self.seg_of:               # the segment's reduction needs g in full
+                nvf.__exit__(); nvf = _nv("o.gfull"); nvf.__enter__()
                 uc.gfull = G8.zeros(1 << c)
                 lincomb(uc.gfull, cols, alpha.T.contiguous())
+            nvf.__exit__()
             del cols
             self.ucs[(name, c)] = uc
+            # the staged columns' memory back to the driver (CuPy kernels allocate there) when the device runs
+            # short: releasing torch's cache is a sync and a reallocation at the next class
+            if staged and torch.cuda.mem_get_info()[0] < EMPTY_BELOW:
+                torch.cuda.empty_cache()
         dt.finish()
 
     def _reduce_dev(self, dt, G4, F4, cols, c, groups):
-        """_reduce on the device transcript dt (prover): groups [(z, [coef dict])] -> rho Lz (DQ, c)."""
+        """_reduce on the device transcript dt (prover): groups [(z, [coef dict])] -> rho Lz (DQ, c).
+        The groups' betas are drawn first (in order; nothing else touches the transcript here),
+        then their coefficient rows, accumulators and eq tables are built a launch each for all."""
         from .lazy import Lz
-        tabs, terms = [], []
-        for z, cds in groups:
-            beta = dt.challenge(len(cds))                                                   # (n, DQ)
-            ks = sorted(set(k for cd in cds for k in cd))
+        from .sumcheck import eq_segments
+        nvr = _nv("o.red"); nvr.__enter__()
+        betas = [dt.challenge(len(cds)) for _, cds in groups]                               # (n, DQ) each
+        kss = [sorted(set(k for cd in cds for k in cd)) for _, cds in groups]
+        pos, rows, cst = [], [], [0]
+        for (_, cds), ks in zip(groups, kss):
             kp = {k: j for j, k in enumerate(ks)}
-            C = torch.zeros((len(cds) * len(ks), DQ), dtype=torch.int32, device=_dev())
-            pos, rows = [], []
             for i, cd in enumerate(cds):
                 for k, cf in cd.items():
-                    pos.append(i * len(ks) + kp[k])
-                    rows.append(_dev_ef(G4, cf))
-            C[kern.h2d(np.array(pos, dtype=np.int64))] = torch.stack(rows)
-            comb = G4.comb_coefs(beta, C)
-            g = G4.zeros(1 << c)
-            lincomb(g, [cols[k] for k in ks], comb)
-            tabs += _eq_split(G4, z, c) + [Tab(g, FULL)]
+                    pos.append(cst[-1] + i * len(ks) + kp[k])
+                    rows.append(cf)
+            cst.append(cst[-1] + len(cds) * len(ks))
+        C = torch.zeros((cst[-1], DQ), dtype=torch.int32, device=_dev())
+        C[kern.h2d(np.array(pos, dtype=np.int64))] = _dev_rows(G4, rows)
+        gs = torch.zeros((len(groups), DQ, 1 << c), dtype=torch.int32, device=_dev())
+        h = c // 2
+        if 0 < h and c - h <= 14:
+            zr = torch.cat([_hi_rows(z) for z, _ in groups]).contiguous()                  # (G c, DQ)
+            nl, nh = 1 << h, 1 << (c - h)
+            segs = [s for i in range(len(groups)) for s in ((i * c, h), (i * c + h, c - h))]
+            offs = [o for i in range(len(groups)) for o in (i * (nl + nh), i * (nl + nh) + nl)]
+            eqb = eq_segments(G4, zr, segs, offs, len(groups) * (nl + nh))
+            eqs = [[Tab(eqb[:, o:o + nl], COL, h, shared=True), Tab(eqb[:, o + nl:o + nl + nh], ROW, h, shared=True)]
+                   for o in offs[::2]]
+        else:
+            eqs = [_eq_split(G4, z, c) for z, _ in groups]
+        tabs, terms = [], []
+        for i, ks in enumerate(kss):
+            comb = G4.comb_coefs(betas[i], C[cst[i]:cst[i + 1]])
+            lincomb(gs[i], [cols[k] for k in ks], comb)
+            tabs += eqs[i] + [Tab(gs[i], FULL)]
             terms.append((np.array(F4.one), [len(tabs) - 3, len(tabs) - 2, len(tabs) - 1]))
+        nvr.__exit__()
         rho, _, _ = sc.prove(dt, DQ, c, tabs, terms, np.zeros(DQ, dtype=np.int64), label=b"pcs-red", dev=True)
-        del tabs
+        del tabs, gs
         return Lz(rho.T.contiguous())
 
     # ------------------------------------------------------------ segments
@@ -1204,6 +1394,8 @@ class GPCS:
         The global opening runs over the units outside segments and one unit PU per (segment,
         class); only the units outside segments are read in P3 and P4, the PUs' combined columns
         come from host memory, and P5 reads every unit."""
+        if self.prover:
+            noncanon_check()
         tr = self.tr
         keys = [(n, c) for n in self.order for c in self.units[n].cls]
         # (GP1) every unit opened and every segment closed before the weights are drawn; (GP2) no commitment or
@@ -1278,27 +1470,7 @@ class GPCS:
         claim = self._rounds(tr, F8, G8, st, classes, NV, 0, NL, claim, r)
         tick("rounds lo")
         if self.prover:
-            # P3: w_t = g_t(r_lo, .): the units outside segments from the provider, the PUs from
-            # their combined columns in host memory
-            segn = set(self.seg_of)
-            if _POOL.stream is not None:
-                _POOL.stream.synchronize()
-            for name, tensors in self._prov(provider, segn or None):
-                if name in segn:                  # providers without skip yield every unit
-                    continue
-                u = self.units[name]
-                for c in u.cls:
-                    uc = self.ucs[(name, c)]
-                    g = G8.zeros(1 << c)
-                    lincomb(g, u.columns(tensors, c), uc.alpha)
-                    for j in range(mc[c]):
-                        g = G8.fold(g, r[NV - c + j])
-                    uc.w = g
-            for pu in pus:
-                g = pu.gh.cuda(non_blocking=True)
-                for j in range(mc[pu.c]):
-                    g = G8.fold(g, r[NV - pu.c + j])
-                pu.w = g
+            self.p3_pass(provider, r, mc, NV, pus)
             for c in classes:
                 m = mc[c]
                 if m > 0:
@@ -1331,17 +1503,7 @@ class GPCS:
                     uc.coef = np.stack([np.array(F8.mul(s2, F8.c(uc.alpha[:, j]))) for j in range(uc.ncols)], axis=1)
         H = None
         if self.prover:
-            H = {c: G8.zeros(1 << c) for c in classes}
-            for pu in pus:                            # H_c += lam eq(rho, r_c) H_seg,c
-                G8.axpy(H[pu.c], pu.gh.cuda(non_blocking=True), pu.sc)
-            for name, tensors in self._prov(provider, segn or None):
-                if name in segn:
-                    continue
-                u = self.units[name]
-                for c in u.cls:
-                    uc = self.ucs[(name, c)]
-                    coef = np.stack([np.array(F8.mul(uc.sc, F8.c(uc.alpha[:, j]))) for j in range(uc.ncols)], axis=1)
-                    lincomb(H[c], u.columns(tensors, c), coef)
+            H = self.p4_pass(provider, classes, pus)
         tick("P4 pass")
         qs, oracles = self._basefold(tr, F8, G8, classes, NV, rr, V, H)
         del H
@@ -1351,65 +1513,8 @@ class GPCS:
         tick("basefold")
         # P5
         if self.prover:
-            out, tout, state = {}, {}, {}
             last = self.set_last(keys)
-            if _POOL.stream is not None:
-                _POOL.stream.synchronize()
-            for name, tensors in provider():
-                u = self.units[name]
-                sid = self._sid(name)
-                if all(tid in self.kept for tid in self._set_trees(sid)):
-                    # stored trees: only the tiles of each column under the queries' subtrees
-                    # (_sub_leaves), hashed into their leaves, chained across the set's units
-                    for c in u.cls:
-                        need, pos = self._sub_leaves(self.tree(name, c), c, qs, NV)
-                        nl = torch.from_numpy(need).to(_dev())
-                        qp = torch.from_numpy(pos).to(_dev())
-                        sym = (nl.view(-1, 1) * 4 + torch.arange(4, device=_dev()).view(1, -1)).reshape(-1)
-                        st = state.get((sid, c))
-                        chain = st is not None
-                        if st is None:
-                            st = torch.empty((len(need), 8), dtype=torch.int32, device=_dev())
-                        cols = u.columns(tensors, c)
-                        vals = []
-                        for i in range(0, len(cols), CHUNK):
-                            cw = encode_cols(cols[i:i + CHUNK], c, sym)
-                            sub = cw[:, sym].contiguous()
-                            del cw
-                            leaf_state(sub, st, 1 if (i or chain) else 0)
-                            vals.append(sub.view(sub.shape[0], -1, 4)[:, qp].permute(1, 0, 2))
-                        state[(sid, c)] = st
-                        out[(name, c)] = torch.cat(vals, dim=1)
-                        if not last[(name, c)]:
-                            continue
-                        for tid in self._set_trees(sid):
-                            tout[tid] = self._kept_paths(tid, state, qs, NV)
-                        for cc in self._set_classes(sid):
-                            state.pop((sid, cc), None)
-                    continue
-                for c in u.cls:
-                    ql = torch.from_numpy(qs >> (NV - c)).pin_memory().cuda(non_blocking=True)
-                    # leaves of (set, class): continued across the set's units
-                    state[(sid, c)], out[(name, c)] = leaf_pass(u.columns(tensors, c), c, state.get((sid, c)), ql)
-                    if not last[(name, c)]:
-                        continue
-                    for tid in self._set_trees(sid):
-                        tc = self._tree_c(tid)
-                        levels = self._tree_levels(tid, state)
-                        lc = cap_level(1 << (tc - 1))
-                        ti = torch.from_numpy(qs >> (NV - tc)).pin_memory().cuda(non_blocking=True)
-                        # device results; one host transfer after the pass keeps the GPU queue fed
-                        tout[tid] = (levels[lc].clone(), _paths(levels, ti, lc))
-                        del levels
-                    for cc in self._set_classes(sid):
-                        state.pop((sid, cc), None)
-            assert not state
-            for tid, (cap, pth) in tout.items():
-                assert np.array_equal(cap.cpu().numpy().view(np.uint32), self.caps[tid]), \
-                    f"{tid}: recomputed tree differs"
-                tout[tid] = pth.cpu().numpy()
-            for k, vals in out.items():
-                out[k] = vals.cpu().numpy().view(np.uint32).astype(np.int64)
+            out, tout = self.p5_pass(provider, qs, NV, last)
             self.kept = {}
             _POOL.release()
             tick("P5 pass")
@@ -1434,6 +1539,111 @@ class GPCS:
         else:
             self._verify_queries(tr, F8, keys, classes, NV, qs, oracles)
         return True
+
+    # ---- the prover's passes of finish over the units (a distributed prover runs them where they live)
+    def p3_pass(self, provider, r, mc, NV, pus):
+        """P3: w_t = g_t(r_lo, .): the units outside segments from the provider, the PUs from their
+        combined columns in host memory."""
+        G8 = gops(DO)
+        segn = set(self.seg_of)
+        if _POOL.stream is not None:
+            _POOL.stream.synchronize()
+        for name, tensors in self._prov(provider, segn or None):
+            if name in segn:                  # providers without skip yield every unit
+                continue
+            u = self.units[name]
+            for c in u.cls:
+                uc = self.ucs[(name, c)]
+                g = G8.zeros(1 << c)
+                lincomb(g, u.columns(tensors, c), uc.alpha)
+                for j in range(mc[c]):
+                    g = G8.fold(g, r[NV - c + j])
+                uc.w = g
+        for pu in pus:
+            g = pu.gh.cuda(non_blocking=True)
+            for j in range(mc[pu.c]):
+                g = G8.fold(g, r[NV - pu.c + j])
+            pu.w = g
+
+    def p4_pass(self, provider, classes, pus):
+        """P4: H_c = sum over the opening's entries lam eq(rho, r) (combined column)."""
+        F8, G8 = fe(DO), gops(DO)
+        segn = set(self.seg_of)
+        H = {c: G8.zeros(1 << c) for c in classes}
+        for pu in pus:                            # H_c += lam eq(rho, r_c) H_seg,c
+            G8.axpy(H[pu.c], pu.gh.cuda(non_blocking=True), pu.sc)
+        for name, tensors in self._prov(provider, segn or None):
+            if name in segn:
+                continue
+            u = self.units[name]
+            for c in u.cls:
+                uc = self.ucs[(name, c)]
+                coef = np.stack([np.array(F8.mul(uc.sc, F8.c(uc.alpha[:, j]))) for j in range(uc.ncols)], axis=1)
+                lincomb(H[c], u.columns(tensors, c), coef)
+        return H
+
+    def p5_pass(self, provider, qs, NV, last):
+        """P5: (unit, class) -> leaf values at the queries (host), tree id -> its Merkle paths (host);
+        recomputed caps checked (a distributed prover runs this where the units live)."""
+        out, tout, state = {}, {}, {}
+        if _POOL.stream is not None:
+            _POOL.stream.synchronize()
+        for name, tensors in provider():
+            u = self.units[name]
+            sid = self._sid(name)
+            if all(tid in self.kept for tid in self._set_trees(sid)):
+                # stored trees: only the tiles of each column under the queries' subtrees
+                # (_sub_leaves), hashed into their leaves, chained across the set's units
+                for c in u.cls:
+                    need, pos = self._sub_leaves(self.tree(name, c), c, qs, NV)
+                    nl = torch.from_numpy(need).to(_dev())
+                    qp = torch.from_numpy(pos).to(_dev())
+                    sym = (nl.view(-1, 1) * 4 + torch.arange(4, device=_dev()).view(1, -1)).reshape(-1)
+                    st = state.get((sid, c))
+                    chain = st is not None
+                    if st is None:
+                        st = torch.empty((len(need), 8), dtype=torch.int32, device=_dev())
+                    cols = u.columns(tensors, c)
+                    vals = []
+                    for i in range(0, len(cols), CHUNK):
+                        cw = encode_cols(cols[i:i + CHUNK], c, sym)
+                        sub = cw[:, sym].contiguous()
+                        del cw
+                        leaf_state(sub, st, 1 if (i or chain) else 0)
+                        vals.append(sub.view(sub.shape[0], -1, 4)[:, qp].permute(1, 0, 2))
+                    state[(sid, c)] = st
+                    out[(name, c)] = torch.cat(vals, dim=1)
+                    if not last[(name, c)]:
+                        continue
+                    for tid in self._set_trees(sid):
+                        tout[tid] = self._kept_paths(tid, state, qs, NV)
+                    for cc in self._set_classes(sid):
+                        state.pop((sid, cc), None)
+                continue
+            for c in u.cls:
+                ql = torch.from_numpy(qs >> (NV - c)).pin_memory().cuda(non_blocking=True)
+                # leaves of (set, class): continued across the set's units
+                state[(sid, c)], out[(name, c)] = leaf_pass(u.columns(tensors, c), c, state.get((sid, c)), ql)
+                if not last[(name, c)]:
+                    continue
+                for tid in self._set_trees(sid):
+                    tc = self._tree_c(tid)
+                    levels = self._tree_levels(tid, state)
+                    lc = cap_level(1 << (tc - 1))
+                    ti = torch.from_numpy(qs >> (NV - tc)).pin_memory().cuda(non_blocking=True)
+                    # device results; one host transfer after the pass keeps the GPU queue fed
+                    tout[tid] = (levels[lc].clone(), _paths(levels, ti, lc))
+                    del levels
+                for cc in self._set_classes(sid):
+                    state.pop((sid, cc), None)
+        assert not state
+        for tid, (cap, pth) in tout.items():
+            assert np.array_equal(cap.cpu().numpy().view(np.uint32), self.caps[tid]), \
+                f"{tid}: recomputed tree differs"
+            tout[tid] = pth.cpu().numpy()
+        for k, vals in out.items():
+            out[k] = vals.cpu().numpy().view(np.uint32).astype(np.int64)
+        return out, tout
 
     def _rounds(self, tr, F8, G8, st, classes, NV, j0, j1, claim, r):
         inv2 = (P + 1) // 2
@@ -1481,6 +1691,8 @@ class GPCS:
     def _basefold(self, tr, F8, G8, classes, NV, rr, V, H):
         """Returns (query leaf indices, oracle info for the verifier)."""
         FL = max(0, NV - FLOG)
+        if FL < 2:                  # the paper's unique-decoding lemma (GP4) needs L_f >= 2; raised, not asserted
+            raise ValueError(f"pcs: final folding level {FL} < 2 (NV = {NV})")
         olv = [L for L in range(2, FL, 2)]
         join = {}
         for c in classes:
@@ -1600,7 +1812,9 @@ class GPCS:
         inj = {c: np.zeros((Q, DO, 4), dtype=np.int64) for c in classes}
         last = self.set_last(keys)
         hpart = {}                     # (set, class) -> leaf digests of the set's units so far
-        for k in keys:
+        for ki, k in enumerate(keys):
+            if SEG_HOOK[0] is not None:            # zk/recur/segrec.py: units in groups of a segmented recording
+                SEG_HOOK[0](ki, len(keys), inj)
             uc = self.ucs[k]
             name, c = k
             vals = tr.record(None)
@@ -1630,6 +1844,8 @@ class GPCS:
                 for cc in self._set_classes(sid):
                     hpart.pop((sid, cc), None)
             inj[c] = _acc_leaves(inj[c], uc.coef, vals)
+        if SEG_HOOK[0] is not None:
+            SEG_HOOK[0](None, len(keys), inj)
         _fold_checks(F8, qs, NV, FL, olv, join, chal, M, odata, inj)
 
 

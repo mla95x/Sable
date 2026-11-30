@@ -120,7 +120,7 @@ def _checks():
     fails, unb = X.host_check(doms_of(tr.msgs))
     assert not fails and not unb, (fails[:5], list(unb.items())[:5])
     print("honest: every constraint holds, every memory balances")
-    # a padding row of the cap-word domain as a second writer of word 0 of the first message (2026-11-23 audit):
+    # a padding row of the cap-word domain as a second writer of word 0 of the first message:
     # its multiplicity must be zero
     from zk.recur import p2rec as R
     W = PC.witness(plan, tr.msgs)

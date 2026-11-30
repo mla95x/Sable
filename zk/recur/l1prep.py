@@ -23,7 +23,7 @@ RECOMPUTED = ("p2pub", "algsel")                 # statement domains rebuilt for
 # ZK_L1RESIDENT=1: the fixed columns are read into host memory once per process and kept, as a server that serves
 # a shape keeps them between proofs.  Memory-mapped, they are read from disk by every build that does not find
 # them in the page cache: 38.6 GiB for Qwen3-32B at 16K, whose preparation and cache together exceed the page
-# cache (77 s of a 110 s build, 2026-11-23).  The columns are the same either way: the proofs do not change.
+# cache (77 s of a 110 s build).  The columns are the same either way: the proofs do not change.
 RESIDENT = os.environ.get("ZK_L1RESIDENT") == "1"
 _KEPT = {}                                        # (store, file) -> the fixed column in host memory
 

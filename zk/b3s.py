@@ -145,10 +145,38 @@ def p2_eval_par(t0, t1, src, alt, bit, ov, out, xin, nth=None, blk=16):
     for a, dt in ((src, np.int64), (alt, np.int64), (bit, np.uint8), (ov, np.uint32), (out, np.uint32),
                   (xin, np.uint32)):
         assert a.dtype == dt and a.flags.c_contiguous
-    nth = nth or int(os.environ.get("ZK_P2THREADS", min(12, os.cpu_count() or 1)))
+    nth = nth or int(os.environ.get("ZK_P2THREADS", min(48, os.cpu_count() or 1)))   # 45L GLM: 12 -> 46 s, 24+ ~35 s
     done = np.zeros(len(bit), dtype=np.uint8)
     _lib().p2s_eval_par_c(t0, t1, src.ctypes.data, alt.ctypes.data, bit.ctypes.data, ov.ctypes.data,
                           out.ctypes.data, xin.ctypes.data, nth, blk, done.ctypes.data)
+
+
+def p2_levels(src, alt):
+    """Dependency levels (N,) int32 of the permutation list (p2s_levels_c): 1 + the largest level read."""
+    import ctypes
+    assert src.dtype == np.int64 and alt.dtype == np.int64 and src.flags.c_contiguous and alt.flags.c_contiguous
+    N = src.shape[0]
+    lev = np.zeros(N, dtype=np.int32)
+    f = _lib().p2s_levels_c
+    f.argtypes = [ctypes.c_int64, ctypes.c_int64, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p]
+    f(0, N, src.ctypes.data, alt.ctypes.data, lev.ctypes.data)
+    return lev
+
+
+def p2_eval_ord(t0, ord_, src, alt, bit, ov, out, xin, nth=None, blk=4):
+    """p2_eval_par over the permutations ord_ (a topological order of [t0, t1), e.g. by level: p2s_eval_ord_c;
+    bit-identical)."""
+    import ctypes
+    for a, dt in ((ord_, np.int64), (src, np.int64), (alt, np.int64), (bit, np.uint8), (ov, np.uint32),
+                  (out, np.uint32), (xin, np.uint32)):
+        assert a.dtype == dt and a.flags.c_contiguous
+    nth = nth or int(os.environ.get("ZK_P2THREADS", min(48, os.cpu_count() or 1)))
+    done = np.zeros(len(bit), dtype=np.uint8)
+    f = _lib().p2s_eval_ord_c
+    f.argtypes = [ctypes.c_int64, ctypes.c_int64] + [ctypes.c_void_p] * 7 + [ctypes.c_int, ctypes.c_int64,
+                                                                             ctypes.c_void_p]
+    f(t0, len(ord_), ord_.ctypes.data, src.ctypes.data, alt.ctypes.data, bit.ctypes.data, ov.ctypes.data,
+      out.ctypes.data, xin.ctypes.data, nth, blk, done.ctypes.data)
 
 
 def p2w_seg(sin, st, tc, of, ncols):

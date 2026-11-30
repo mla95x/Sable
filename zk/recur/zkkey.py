@@ -2,7 +2,7 @@
 pickle runs the server's code) holding the key (zkl.setup), the verifier's domains (their structure: no column data)
 and the statement spec (outer.build).  The client trusts only the key's digest (zkl.key_digest), published with the
 model release per (policy, shape, client position); zkl.verify checks that the domains and the spec are the ones
-the key's structure digest fixes, so nothing else in the file needs to be trusted (2026-11-23).
+the key's structure digest fixes, so nothing else in the file needs to be trusted.
 
   dumps(vk, vdoms, spec) -> bytes        loads(bytes) -> (vk, vdoms, spec)        digest(vk) -> hex
 """

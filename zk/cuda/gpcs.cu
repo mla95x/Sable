@@ -7,17 +7,21 @@
 #define GSTRIDE ((int64_t)gridDim.x * blockDim.x)
 #define LC_MAX 128
 
-// acc[i] += sum_k coef_k * col_k[i] for i < len_k (columns: base field, int32).
+// acc[i] += sum_k coef_k * col_k[i] for i < len_k (columns: base field).  lens[k] bits 56..: the
+// column's element kind, 0 int32 field values, 1 int16 / 2 int8 signed representatives (x < 0: x + p).
+#define LC_LEN ((1ll << 56) - 1)
 extern "C" __global__ void lincomb(const int64_t* __restrict__ ptrs, const int64_t* __restrict__ lens,
                                    const uint32_t* __restrict__ coefs, int n,
                                    uint32_t* __restrict__ acc, int64_t accn, int64_t m) {
   __shared__ uint32_t cf[LC_MAX * EXT_D];
   __shared__ int64_t ln[LC_MAX];
-  __shared__ const uint32_t* cp[LC_MAX];
+  __shared__ const void* cp[LC_MAX];
+  __shared__ int kd[LC_MAX];
   for (int t = threadIdx.x; t < n * EXT_D; t += blockDim.x) cf[t] = coefs[t];
   for (int t = threadIdx.x; t < n; t += blockDim.x) {
-    ln[t] = lens[t];
-    cp[t] = reinterpret_cast<const uint32_t*>(ptrs[t]);
+    ln[t] = lens[t] & LC_LEN;
+    kd[t] = (int)(lens[t] >> 56);
+    cp[t] = reinterpret_cast<const void*>(ptrs[t]);
   }
   __syncthreads();
   // delayed reduction: per coordinate, products < p^2 summed 4 at a time (< 2^64) before one reduction
@@ -29,7 +33,11 @@ extern "C" __global__ void lincomb(const int64_t* __restrict__ ptrs, const int64
     int c = 0;
     for (int k = 0; k < n; k++) {
       if (i < ln[k]) {
-        const uint64_t v = cp[k][i];
+        int32_t x;
+        if (kd[k] == 0) x = (int32_t)((const uint32_t*)cp[k])[i];
+        else if (kd[k] == 1) x = ((const int16_t*)cp[k])[i];
+        else x = ((const int8_t*)cp[k])[i];
+        const uint64_t v = x < 0 ? (uint32_t)(x + (int32_t)MP) : (uint32_t)x;
 #pragma unroll
         for (int d = 0; d < EXT_D; d++) t[d] += cf[k * EXT_D + d] * v;
         if (++c == 4) {

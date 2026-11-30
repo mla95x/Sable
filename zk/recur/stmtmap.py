@@ -124,9 +124,9 @@ class StatementMap:
         # (V - 1 - t has width bits) where the bit decomposition alone does not imply it (2^width > V).  Layer 1
         # reads only the bits it uses and the block index; a sequence of another client, chosen by the server,
         # could otherwise carry a block >= Kv (its pick rows then land in another call's) or a target in the
-        # last block's padding (2026-11-22 audit)
+        # last block's padding
         self.vocab = getattr(ap, "vocab", None)
-        if self.vocab is None:                  # a record without the vocabulary (old code): the bound would be dropped
+        if self.vocab is None:                  # a record without the vocabulary: the bound would be dropped
             raise ValueError("stmtmap: layer 1's record carries no vocabulary size: re-record")
         assert max(self.width.values()) < 30 and (1 << max(self.width.values())) + self.vocab < P, "no-wrap"
         assert sel_n is None or sel_n <= 30, sel_n
@@ -185,7 +185,7 @@ class StatementMap:
         """The declaration of layer 1's statement columns for its setup-time writer and fan-out check
         (zk/recur/writers.py, layer.setup(stmt=...)): per (domain, column) of columns(), the rows the statement fills
         and their value set (None: any; (0, 1): Boolean), every other row holding the same value for every statement
-        (docs/spec-2026-11-29-k8-qwen.md section 4; port of origin/glm53-zk's, without F3's high parts).
+        (docs/zk/setup-checks.md; as the GLM pipeline's, without the split identifiers' high parts).
         tests/test_k8_qwen.py compares it with columns() over random statements."""
         from .writers import Support
         out = {("p2pub", "v"): Support(np.arange(len(self.pub_idx))), ("p2pub", "cid"): Support(),
@@ -334,7 +334,7 @@ class StatementMap:
                      "token beyond the vocabulary")
             o += nst[k] * w
         # the head's C_W and h_circ: constants of this circuit (the recorded statement's), so the head a client checks
-        # names the model whose weights layer 1 pins (docs/spec-2026-11-23-head-binding.md; audit C10)
+        # names the model whose weights layer 1 pins (docs/zk/head-binding.md)
         self._head_pins(F, X, b, zero)
         self._pad_zero(F, X, b, zero, self.n_enc + sum(nst.values()))
         # the deferred claims
@@ -375,8 +375,8 @@ class StatementMap:
 
     def _pad_zero(self, F, X, b, zero, n_st):
         """X's zero padding (public(): the statement's n_st elements fill X up to a multiple of 4) asserted zero: layer 2
-        publishes commitments of the head and of the sequences only, so without this the padding elements were free
-        values of layer 1's public input (found by the coverage check, PC.coverage, 2026-11-27)."""
+        publishes commitments of the head and of the sequences only, so without this the padding elements would be
+        free values of layer 1's public input (the coverage check, PC.coverage, reports them)."""
         for e in range(n_st, int(np.asarray(X).size)):
             zero(b(X, e), "public input padding")
 

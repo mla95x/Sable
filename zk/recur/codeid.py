@@ -1,13 +1,13 @@
 """The identity of the code that made a per-shape cache (a layer-1 record, a skeleton, an outer preparation, a kept
 verification key or statement map): sha256 of the source files of the zk package and of the pipeline scripts.  A
 cache made by other code is refused (check): kept by name only, a preparation from before a circuit change would
-assemble the old circuit, and its key would describe it (2026-11-23 audit).  ZK_ALLOW_STALE=1 skips the check
+assemble the other circuit, and its key would describe it.  ZK_ALLOW_STALE=1 skips the check
 (debugging only).
 
 The identity also covers the process's ZK_* settings, except those listed in HARMLESS (logs, paths, memory budgets,
 threads, compile options, and the GPU / host build switches, whose outputs the tests check to be byte-identical):
 a setting that changes a circuit (ZK_ALG_CONST_OK, ZK_LOGUP_GRIND, ZK_LAYER_MERGE, the hashes, ...) must not let a
-cache made under it pass as one made without it (2026-11-24 audit).  Unknown settings are included, so a setting
+cache made under it pass as one made without it.  Unknown settings are included, so a setting
 missing from HARMLESS makes caches refuse to load and cannot pass silently."""
 import hashlib
 import os
@@ -75,8 +75,8 @@ _GUARDED = set()
 
 def guard_dir(d, what):
     """Per-shape arrays in directory d are this code's: stamp d when it is new (before any array is written), check
-    it when it exists.  A non-empty directory without a stamp was made by older code and is refused (2026-11-24
-    audit: arrays written by a first build that stopped before the skeleton's stamp were reused by newer code)."""
+    it when it exists.  A non-empty directory without a stamp is refused (its arrays
+    may come from other code, e.g. a first build that stopped before the skeleton's stamp)."""
     d = os.path.abspath(d)
     if d in _GUARDED:
         return

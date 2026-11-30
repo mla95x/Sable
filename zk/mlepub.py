@@ -1,6 +1,6 @@
 """Closed-form multilinear extensions of structured public vectors (verifier).
 
-The verifier used to evaluate every public column by folding the whole vector (mle_host), which
+Evaluating a public column by folding the whole vector (mle_host)
 costs O(length) extension operations per evaluation; inside a recursive verifier that is the
 dominant cost.  The structured columns used by the protocol have O(bits) closed forms:
 

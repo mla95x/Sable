@@ -2,7 +2,7 @@
 of slots of mixed sizes, claims (single evaluations and combinations) at random points; the opening
 verifies, a wrong value or a changed opening is rejected.  Regression: an opened leaf's pair f(w), f(-w)
 gives the even part (f(w) + f(-w)) / 2 = D_h(w^2) of the data column's polynomial, which must be masked by
-the column's random half (before the fix it was a function of the data alone); and the mask column must be
+the column's random half (else it is a function of the data alone); and the mask column must be
 F_p^8-valued (with a base-field mask, the tables after the first round, (1 - s0) D + s0 M with s0 in F_p^8, give
 the data back entrywise).  Runs with ZK_HASH=poseidon2, once per hash of the layer (BLAKE3, Poseidon2)."""
 import os

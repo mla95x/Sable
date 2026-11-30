@@ -4,8 +4,8 @@ During trx.record, hooks() makes fe.FE (the verifier's scalar F4/F8 arithmetic) 
 tuples carrying a node id, with every primitive (add, sub, neg, smul by a public scalar, mul, inv) an
 op.  Values enter as sources: F.c() of a numpy view of a sent message or a challenge array is traced
 back to the message elements or challenge coordinates it holds (pointer arithmetic, as in mrk.py);
-comparisons of traced values become assertions.  Anything else entering an op is a constant, and the
-audit counts constants by call site: a proof-dependent value computed outside fe (numpy array code)
+comparisons of traced values become assertions.  Anything else entering an op is a constant, and
+Alg.audit counts constants by call site: a proof-dependent value computed outside fe (numpy array code)
 shows up there, and must be covered by its own gadget before layer 1 is sound."""
 import collections
 import contextlib
@@ -157,9 +157,9 @@ class Alg:
             return None
         if sum(1 for x in val if x) < 2:
             # a single-limb value (a base-field element) is not linked by value: about 2^-31 per pair, a public
-            # constant (a twiddle factor, satlookup's 2^23 offset in a domain's constant term) was rewired to a
-            # message element of the recorded proof that happened to equal it, and the circuit read a prover's
-            # value where a constant belongs (2026-11-22 audit, GLM audit S4).  Values with provenance never come
+            # constant (a twiddle factor, satlookup's 2^23 offset in a domain's constant term) would be rewired to a
+            # message element of the recorded proof that happened to equal it, and the circuit would read a prover's
+            # value where a constant belongs.  Values with provenance never come
             # here; the records' cross-proof checks catch a value that becomes a constant this way.
             return None
         n = self.byval.get(val)
@@ -213,7 +213,7 @@ class Alg:
 
     def assert_eq(self, a, b, D):
         """Record a == b.  A plain copy (no provenance) resolves by value to the newest node of that value, which
-        for an honest proof can be the other operand's own node: (n, n) bound nothing (2026-11-21 audit, S1).
+        for an honest proof can be the other operand's own node: (n, n) binds nothing.
         Refused unless the single node is a constant or a challenge draw (copies of one draw, e.g. a claim point
         taken twice: a true structural equality); the call site must then compare values that keep their
         provenance (proto._fev, field.fred)."""
@@ -245,8 +245,8 @@ class Alg:
 
     def _refuse_const(self, a):
         """An extension value with no provenance and no node of its value: a value of the recorded proof would be a
-        constant of the circuit (every such case so far was a bug: lz_scale at 16K, device copies, mle_pub).
-        Refused (2026-11-23 audit); ZK_ALG_CONST_OK=1 records it (debugging only)."""
+        constant of the circuit (a bug of the call site: e.g. a device copy or a numpy product of a traced value).
+        Refused; ZK_ALG_CONST_OK=1 records it (debugging only)."""
         if __import__("os").environ.get("ZK_ALG_CONST_OK") == "1":
             return
         f = sys._getframe(2)
@@ -427,8 +427,7 @@ def _keys(ad, shape, D):
     """Keys of the values of an array with address data ad = _addr(a), relative to its base: the columns of a (D, m)
     array, or the single value of a (D,) array.  A value's D elements are at first + i * step (i < D) in items of the
     base, so the key (first, step) stands for their address tuple; step is dropped when D == 1, where the tuple does
-    not depend on it.  (2026-11-24: replaces the address tuples, built element by element, that were a third of the
-    time of a 16K record.)"""
+    not depend on it.  (Address tuples built element by element would take a third of the time of a 16K record.)"""
     ptr, st, it, base = ad
     if not (len(st) in (1, 2) and shape[0] == D):
         return None
@@ -641,8 +640,8 @@ def _shadows(fm):
 
     def t_to_dev(self, res, a):
         """CPUOps.to_dev / const: a (D, n) host array copied to a tensor keeps its columns' nodes (resolved by
-        value, the zeros of a message, e.g. a one-hot table's empty blocks, became constants of the recorded
-        proof: 2026-11-22, blockcomb over more than 16 blocks)."""
+        value, the zeros of a message, e.g. a one-hot table's empty blocks in blockcomb over more than 16 blocks,
+        would become constants of the recorded proof)."""
         if not isinstance(a, np.ndarray) or a.ndim not in (1, 2) or a.shape[0] != self.D or a.dtype != np.int64:
             return None
         return _cols(Fd(self.D), a)
@@ -927,8 +926,8 @@ def shadows(seen):
         return r
     torch.Tensor.index_add_, np.array_equal = index_add_, array_equal
     # a column gather (t[:, idx]) and .contiguous() of a registered (D, n) tensor keep its columns' nodes: a gathered
-    # copy was resolved by value, so two equal columns of the recorded proof (duplicate key tiles) wired the wrong
-    # one (2026-11-23 audit, llm.py score reduction: G.to_dev(kv)[:, src])
+    # copy resolved by value could wire the wrong one of two equal columns of the recorded proof (duplicate key
+    # tiles, e.g. llm.py's score reduction G.to_dev(kv)[:, src])
     o_gi, o_ct = torch.Tensor.__getitem__, torch.Tensor.contiguous
 
     def _carry(res, nodes, D):
@@ -1069,7 +1068,7 @@ def fold_checks_traced(F8, qs, NV, FL, olv, join, chal, M, odata, inj):
                 k = k * fac[p] % P
         # 1 * k (an smul, k its scalar), not F8.base(k): a random-looking value is linked by the recorder to a
         # node of equal value, e.g. a message row equal to this twiddle factor in the recorded proof, and the
-        # circuit then reads a prover's value where a constant belongs (glm53-zk 81a0659 / d426f1c)
+        # circuit then reads a prover's value where a constant belongs
         one = g.node((1,) + (0,) * 7, 8)
         node = g._new((k % P,) + (0,) * 7, "smul", 8, (one, k % P))
         for p, b in enumerate(ib):
@@ -1259,7 +1258,7 @@ def _dag_arrays(g):
     """Per-shape arrays of the op DAG (cached on g): kinds, D, operands, scalars, the constants (node,
     pool row), the source limbs per kind (node, limb, key, index), the assertions.  The source rows are gathered
     in chunks of source nodes into arrays of their final size (two passes: counts, then rows): at 4x4K the
-    whole-pool index arrays of a single pass held ~45 GiB at once (2026-11-27)."""
+    whole-pool index arrays of a single pass would hold ~45 GiB at once."""
     if hasattr(g, "_arr"):
         return g._arr
     kind, Dn, A, B, S = g.ops.arrays()

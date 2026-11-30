@@ -82,7 +82,7 @@ def plans(lay, g, msgs):
 
 def plan_tables(tp, mp, msgs):
     """The per-shape tables the witness builders cache on the plans (message layout, draw rows,
-    Merkle gather waves); True when any was missing (a cache saved before it was added)."""
+    Merkle gather waves); True when any was missing (a cache saved without it)."""
     new = any(getattr(p, a, None) is None for p, a in ((tp, "_ml"), (tp, "_dr"), (mp, "_wv")))
     T.msg_layout(tp, msgs)
     T.draw_rows(tp)
@@ -272,7 +272,7 @@ def build_p2(plan, ap, msgs, statement, label, rl=RL, log=print, store=None):
             log(f"    [build] {k}: {time.time() - t1:.1f}s, RSS {_rss():.1f} GiB")
             t1 = time.time()
         # Poseidon2 first: its domains are built and its witness and plan freed before the algebra
-        # chip's node values and witness (the stages' peaks no longer stack)
+        # chip's node values and witness (the stages' peaks do not stack)
         W = PC.witness(plan, msgs, label)
         draws, qs = W["draws"], W["qs"]
         lap("Poseidon2")

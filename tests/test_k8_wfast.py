@@ -1,6 +1,6 @@
-"""The parallel writer check (zk/recur/writers.check) against the sequential one it replaced (zk/recur/writers_ref.py,
-the check of glm53-zk dc64692; port of origin/glm53-zk's test, docs/spec-2026-11-29-k8-qwen.md): on random instances the same outcome, summary, summary digest (writers.LAST, which a
-kept verification key records) and error message, including the rows an error lists.
+"""The parallel writer check (zk/recur/writers.check) against the sequential reference (zk/recur/writers_ref.py;
+as the GLM pipeline's test, docs/zk/setup-checks.md): on random instances the same outcome, summary, summary digest
+(writers.LAST, which a kept verification key records) and error message, including the rows an error lists.
 
 Instances: a few domains with random sizes, memory tags of identifier arity 0..4 (small identifier values, so that ids
 repeat within and across domains), table tags, writers with known multiplicities (zero on some rows), committed

@@ -1,20 +1,20 @@
-"""Setup- and verifier-time checks of two soundness inputs (docs/spec-2026-11-30-setup-asserts.md), on the host:
+"""Setup- and verifier-time checks of two soundness inputs (docs/zk/setup-checks.md), on the host:
 
-  logup        the LogUp tuple bound of the budget (paper-zk tab:budget): layer.setup refuses a layer whose LogUp
+  logup        the LogUp tuple bound of the paper's soundness budget: layer.setup refuses a layer whose LogUp
                identity has more than LOGUP_D_MAX = 2^33.48 lookup slots (or fewer than 103.4 bits with this
                process's grinding); zkl.setup refuses a final layer with D >= 2^26; scripts/outer_cached._setup runs
                the check before reusing a kept layer key
-  gp           the commitment properties (GP1)-(GP4) of paper-zk app-proofs ("Mixed lengths"): an opening with final
-               level L_f < 2 or a class entering above L_f is refused by layer.setup and by GPCS.finish (prover and
-               verifier) before any message; a unit opened before its commitment, opened twice, a commitment or
-               opening after the global opening started, or a global opening with an unopened unit is refused; the
-               fold plan (oracle levels, class entry levels) is checked by gpcs.check_fold_plan, and zkpcs's
+  gp           the commitment properties (GP1)-(GP4) of the paper's commitment analysis (mixed lengths): an opening
+               with final level L_f < 2 or a class entering above L_f is refused by layer.setup and by GPCS.finish
+               (prover and verifier) before any message; a unit opened before its commitment, opened twice, a
+               commitment or opening after the global opening started, or a global opening with an unopened unit is
+               refused; the fold plan (oracle levels, class entry levels) is checked by gpcs.check_fold_plan, and zkpcs's
                single-length openings by the same function
 
 Forged circuits are shape-only domains (no witness data: the checks read shapes and lookups only).  layer.setup on a
-domain with only witness columns commits nothing, so the code before the change returns a key on the CPU; zkl.setup
-is run with the commitment and the writer check stubbed (they need a GPU or witness data), so the code before the
-change returns a key there too.  Control: copy this file into a worktree of 2ac8796 and run it; every test fails.
+domain with only witness columns commits nothing, so a tree without these checks returns a key on the CPU; zkl.setup
+is run with the commitment and the writer check stubbed (they need a GPU or witness data), so such a tree returns a
+key there too.  Control: copy this file into a tree without these checks and run it; every test fails.
 
 Run: CUDA_VISIBLE_DEVICES= PYTHONPATH=. ZK_HASH=poseidon2 python tests/test_setup_asserts.py"""
 import os
@@ -201,7 +201,7 @@ def test_gp_verifier():
     pv.ucs[("u", 9)] = NS()
     m = _refused(lambda: pv.open("u", claims), ["GP1", "second"])
     print("  second open:", m)
-    # GP1: the global opening with a unit not opened (was an assert, dropped by python -O)
+    # GP1: the global opening with a unit not opened (raised: an assert would be dropped by python -O)
     pv = _ver({"u": [("a", 1, 9)], "v": [("b", 1, 8)]})
     pv.commit("u")
     pv.commit("v")

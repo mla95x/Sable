@@ -1,4 +1,4 @@
-"""Regressions for the audit of 2026-10-26 on the tiny model:
+"""Wrap-bound regressions on the tiny model:
 (a) ShiftQ8's minimality witness no longer wraps modulo p: a prover that quantizes up-projection rows
     at exponent 22 (with a wrapped limb witness) is rejected;
 (b) the per-row bounds Kqs (ShiftQ8S) and Kgm (gate shift) are enforced: a verifier whose bound is
@@ -8,7 +8,7 @@
 (d) tokens outside the vocabulary are refused;
 (e) fit_qkv_exponents lifts every layer's K_qs to e_hmax(d), so the bound never binds, and the
     refitted model still proves and verifies;
-(f) NormScale's left shift is bounded by (16, [E < 0] Sigma) (a review of the MLSys submission): a
+(f) NormScale's left shift is bounded by (16, [E < 0] Sigma): a
     prover that normalizes a row with Sigma = 260100 at E = -14 (2^14 Sigma = 2p + 65534, so the
     field relation holds with delta = 65534) is rejected, and the same proof verifies once the
     bound is removed from both sides, so the bound is what rejects it.
@@ -31,7 +31,7 @@ FORGED = []
 
 def evil_rowq(a, emin, emax):
     """ShiftQ8 of the up projection: every second row at exponent 22, the most negative element
-    selected (the audit's forgery)."""
+    selected (the forgery)."""
     q, e, w = _rowq(a, emin, emax)
     if emin != 2:
         return q, e, w

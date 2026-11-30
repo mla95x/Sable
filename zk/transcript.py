@@ -15,8 +15,12 @@ from .mhash import TR_P2
 class Transcript:
     """Prover mode records every sent message; verifier mode replays them."""
 
-    def __init__(self, label: bytes, D: int, msgs=None, hash=None):
+    def __init__(self, label: bytes, D: int, msgs=None, forks=None, hash=None):
+        """msgs: the verifier's messages (a list, or a proof() dict with its forks); forks: the forks'
+        proof() dicts by label (verifier); hash: "blake3" / "poseidon2" (default the process's, TR_P2)."""
         assert hash in (None, "blake3", "poseidon2"), hash
+        if isinstance(msgs, dict):
+            msgs, forks = msgs["msgs"], msgs["forks"]
         self.D = D
         self.label = bytes(label)
         self.p2 = TR_P2 if hash is None else hash == "poseidon2"
@@ -28,6 +32,8 @@ class Transcript:
         self.msgs = list(msgs) if msgs is not None else []
         self.pos = 0
         self.sent_bytes = 0
+        self.forks = {}              # label -> child Transcript (work units, see fork)
+        self.fork_proofs = dict(forks or {})
 
     @property
     def h(self):
@@ -37,6 +43,57 @@ class Transcript:
         if self.dev is not None:
             self.end_device()
         return self._h
+
+    # ---------------------------------------------------------------- work-unit forks
+    def fork(self, label: bytes):
+        """A child transcript for one work unit, seeded by this transcript's current state and label.
+        Forks taken at one state are independent (a prover may run them on different cards); the
+        prover keeps their messages apart, the verifier replays them from the proof's forks."""
+        child = fork_from(self.seed(), label, self.D, self.fork_proofs[label] if self.verifier else None,
+                          hash="poseidon2" if self.p2 else "blake3")
+        self.forks[label] = child
+        return child
+
+    def seed(self):
+        """The digest forks are seeded by (the current state, state_digest)."""
+        return self.state_digest()
+
+    def state_digest(self):
+        """This transcript's current state as another transcript absorbs it (fork seeds, joins, producer
+        bindings): the state bytes, or with Poseidon2 8 elements squeezed from a copy of the state (values
+        the recursive verifier names as permutation outputs)."""
+        return state_digest(self.h, self.p2)
+
+    def absorb_state(self, prefix, digest):
+        """Absorb another transcript's state_digest after a public prefix: one message (BLAKE3), or the
+        prefix and the digest's elements as two (Poseidon2: an element-aligned message)."""
+        if self.p2:
+            self.absorb(prefix)
+            self.absorb(digest)
+        else:
+            self.absorb(prefix + digest)
+
+    def add_fork(self, label, child):
+        """Attach a fork run elsewhere (a worker's child transcript or a ForkResult)."""
+        self.forks[label] = child
+
+    def join(self, labels):
+        """Absorb the final states of the given forks, in order."""
+        for lb in labels:
+            c = self.forks[lb]
+            if self.verifier and c.pos != len(c.msgs):
+                raise ValueError(f"fork {lb!r}: {len(c.msgs) - c.pos} unread messages")
+            self.absorb_state(b"join|" + lb + b"|", c.state_digest())
+
+    def proof(self):
+        """Prover: the messages of this transcript and of its forks (nested)."""
+        self.flush()
+        # C order: the serialized proof does not depend on how a message was laid out in memory
+        msgs = [np.ascontiguousarray(m) if isinstance(m, np.ndarray) else m for m in self.msgs]
+        return {"msgs": msgs, "forks": {k: c.proof() for k, c in self.forks.items()}}
+
+    def total_bytes(self):
+        return self.sent_bytes + sum(c.total_bytes() for c in self.forks.values())
 
     # ---------------------------------------------------------------- device session (prover)
     def begin_device(self):
@@ -82,10 +139,15 @@ class Transcript:
         return m
 
     def end_verify(self):
-        """Verifier, after the last read: no unread message, so a proof has exactly one accepted encoding
-        (glm53-zk 09a329c; this branch's transcripts have no forks)."""
+        """Verifier, after the last read: no unread message and no fork the verifier did not replay
+        (in every fork as well), so a proof has exactly one accepted encoding."""
         if self.pos != len(self.msgs):
             raise ValueError(f"proof: {len(self.msgs) - self.pos} unread messages")
+        extra = set(self.fork_proofs) - set(self.forks)
+        if extra:
+            raise ValueError(f"proof: unknown forks {sorted(extra)}")
+        for c in self.forks.values():
+            c.end_verify()
 
     def send(self, arr):
         """Prover: record + absorb a field array.  Verifier: pop + absorb."""
@@ -240,8 +302,8 @@ class Transcript:
 
     def verify_grind_bytes(self, bits):
         # the nonce is exactly 8 bytes, as grind_bytes sends it: a longer message (zero or arbitrary high bytes)
-        # passed the work check but absorbed differently, a free re-draw of the challenges after it (2026-11-22
-        # audit; layers 1 and 2 enforce the 8 bytes in-circuit, p2rec)
+        # would pass the work check but absorb differently, a free re-draw of the challenges after it (the
+        # recursion's layers fix the nonce's encoding length, p2rec)
         if self.p2:
             st = self.h.copy()
             b = self.send_bytes(None)
@@ -254,6 +316,46 @@ class Transcript:
     def check_grind(base_digest, nonce, bits):
         d = blake3.blake3(base_digest + int(nonce).to_bytes(8, "little")).digest(length=8)
         return int.from_bytes(d, "little") < (1 << (64 - bits))
+
+
+def state_digest(h, p2=None):
+    """Transcript.state_digest of a hash state h (p2: a Poseidon2 state; default the process's hash)."""
+    if (TR_P2 if p2 is None else p2):
+        return h.copy().challenge(8).astype("<u4").tobytes()
+    return h.copy().digest()
+
+
+def fork_from(seed, label, D, msgs=None, hash=None):
+    """The work-unit transcript fork 'label' of a transcript whose state digest is seed (with Poseidon2
+    the seed is the fork's second message, after its public label)."""
+    if (TR_P2 if hash is None else hash == "poseidon2"):
+        t = Transcript(b"fork|" + label + b"|", D, msgs=msgs, hash=hash)
+        t.absorb(seed)
+        return t
+    return Transcript(b"fork|" + label + b"|" + seed, D, msgs=msgs, hash=hash)
+
+
+class ForkResult:
+    """A prover fork run in another process: its messages (nested proof dict) and final digest,
+    enough for Transcript.join and Transcript.proof."""
+
+    def __init__(self, proof, digest, nbytes):
+        self._proof, self._digest, self.nbytes = proof, digest, nbytes
+
+    @staticmethod
+    def of(tr):
+        tr.flush()
+        return ForkResult(tr.proof(), tr.state_digest(), tr.total_bytes())
+
+    def state_digest(self):
+        return self._digest
+
+    def proof(self):
+        return self._proof
+
+    def total_bytes(self):
+        return self.nbytes
+
 
 
 _LAYER_PREFIX = re.compile(rb"(^|\|)\d+\.")

@@ -4,7 +4,7 @@ Every layer proof starts with its public input X, (m, 4) field elements (layer.p
   layer 1   X = digest of the main statement (binds it before any challenge)
   layer 2   X = layer 1's X, then the claims on layer 1's statement-dependent public columns
             (point and value per column), which layer 2 leaves to the final verifier
-  layer 3+  X = the previous layer's X
+  layer 3+  X = the verified layer's X
 Layer k + 1's circuit is the recorded verifier of layer k, followed by publish(): every value of X is
 asserted equal to a public-input source ("p" limbs), so layer k + 1's statement columns are X at fixed
 rows (algchip.pub_map), which layer k + 2's verifier evaluates in-circuit (layer.pub_mle).  From layer 3
@@ -166,7 +166,7 @@ def fill(plan, ap, msgs, X, host=False, gpu=False, skel=None, log=None):
         rows, k = pm.get(key, (np.zeros(0, np.int64), np.zeros(0, np.int64)))
         data = np.array(spec[key])
         data[rows] = 0
-        if data.any():                      # raised: python -O drops asserts (review 2026-11-29)
+        if data.any():                      # raised: python -O drops asserts
             raise ValueError(f"statement column {key} holds more than the public input")
         spec[key] = (rows, k)
     return doms, spec

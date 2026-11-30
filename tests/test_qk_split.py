@@ -1,6 +1,6 @@
 """The Q / K exponent split of QK-norm models (model.qk_split): every group keeps e_Q + e_K = E (the one score
 exponent, so the exp table and the bounds of the attention relations are unchanged) and a QK-norm shift
-kn + E2 in [1, QKV_KMAX]; K is never coarser than under the old rule (all slack to K) and, on a model with
+kn + E2 in [1, QKV_KMAX]; K is never coarser than when all slack goes to K and, on a model with
 slack, finer in some group.  test_llm_qwen3 proves and verifies the tiny model built this way."""
 import torch
 from zk import model as mdl

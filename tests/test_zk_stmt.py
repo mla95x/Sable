@@ -40,7 +40,7 @@ def _run():
     except (ValueError, AssertionError) as e:
         assert "accepted" not in str(e), e
         print("layer-1 proof of B bound to A's statement: rejected in layer 2:", str(e)[:80])
-    # 2026-11-27: a nonzero padding element of layer 1's public input (free before: layer 2 publishes commitments of the
+    # a nonzero padding element of layer 1's public input (free without _pad_zero: layer 2 publishes commitments of the
     # head and the sequences only; the native layer-1 verifier ignores the padding) is rejected by layer 2
     try:
         Z.chain(ap, plan, B, xpad=1)
@@ -48,7 +48,7 @@ def _run():
     except ValueError as e:
         assert "public input padding" in str(e), e
         print("nonzero padding of layer 1's public input: rejected in layer 2")
-    from zk.recur import stmtmap as SM, p2chip as PC   # control (the old code): no padding check, no coverage check
+    from zk.recur import stmtmap as SM, p2chip as PC   # control: no padding check, no coverage check
     pz, cv = SM.StatementMap._pad_zero, PC.coverage
     SM.StatementMap._pad_zero = lambda *a: None
     try:

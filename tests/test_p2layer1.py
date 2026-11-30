@@ -21,7 +21,7 @@ def _protocol(tr, rng=None):
 def stmt_decl(doms):
     """The statement-column declaration of this protocol's layer 1 for the writer check (layer.setup(stmt=...)): it
     has no statement arrays, so the label's elements (p2pub v) are its only statement data; every other statement
-    column is layout (docs/spec-2026-11-29-k8-qwen.md section 4)."""
+    column is layout (docs/zk/setup-checks.md)."""
     from zk.recur import layer
     from zk.recur.writers import Support
     assert not any(d.name.split("#")[0] == "algsel" for d in doms)

@@ -113,9 +113,9 @@ class Plan:
 
 
 def _id_bounds(plan):
-    """No-wrap bounds of every identifier this chip writes or reads (docs/spec-2026-11-29-k8-qwen.md section 5): the
+    """No-wrap bounds of every identifier this chip writes or reads (docs/zk/setup-checks.md): the
     LogUp memories hold identifiers as field elements, so each component must be an integer below p, or two
-    identifiers alias (GLM finding F3).  VAL: compact ids 16 t + j (t < 2^n of the permutation domain, padding rows
+    identifiers alias.  VAL: compact ids 16 t + j (t < 2^n of the permutation domain, padding rows
     included) and base + i; MID: (t, 16 k + j); CAPW / MVAL: (message, index) of a word or element; CHAL / CHALV:
     (draw, coordinate); QBIT / QSH: (query, bit or shift)."""
     n = _nb(plan.N) if plan.N > 4 else 2                    # p2perm's rows (perm_domains: _perm_n)
@@ -133,18 +133,18 @@ def _id_bounds(plan):
     if plan.Q >= P or plan.nbits >= P:
         bad.append("query ids")
     if bad:                                 # raised, not asserted (python -O would drop an assert)
-        raise ValueError(f"p2chip: identifiers reach p = {P}: {', '.join(bad)} (docs/spec-2026-11-29-k8-qwen.md, 5)")
+        raise ValueError(f"p2chip: identifiers reach p = {P}: {', '.join(bad)} (docs/zk/setup-checks.md)")
 
 
 def coverage(plan, rt):
-    """Fail-closed check of the recording (docs/spec-2026-11-27-assign-pin.md, 3.2): every element of every message of
+    """Fail-closed check of the recording (docs/zk/assignment-pin.md): every element of every message of
     the recorded proof is read by a check, i.e. by something other than the transcript's sponge (whose reads absorb it):
     the algebra chip, a Merkle or other non-sponge permutation, a draw, the query / proof-of-work decomposition or a root
     check. Exempt: commitment caps (read by the Merkle root checks through the words domain), proof-of-work nonces
     (the check constrains their hash, the value is free by design) and pinned messages. Every absorbed byte message in
     the half-word form must be pinned (its header fixes the form, but a witness could choose halves the native encoder
     would absorb as words, and padding halves are otherwise free). A message whose content steers the recorded
-    structure and is otherwise unread (the LogUp chunk assignment before its pin, harness 2026-11-27) stops the record
+    structure and is otherwise unread (e.g. the LogUp chunk assignment without its pin) stops the record
     here. Necessary, not sufficient: a read by the algebra chip need not reach an assertion."""
     msgs = rt.msgs
     kd, pl = R.kind_of(plan.other), R.payload(plan.other)
@@ -214,7 +214,7 @@ def _shape(plan, key, fn):
             if f:
                 np.save(f, v)
                 # kept as later proofs find it, memory-mapped: the computed array is freed once its caller drops it
-                # (the gather bases of the first build of a 16K shape are tens of GiB, 2026-11-27)
+                # (the gather bases of the first build of a 16K shape are tens of GiB)
                 del v
                 v = np.load(f, mmap_mode="r")
             c[key] = v
@@ -487,8 +487,8 @@ def words_domain(plan, data=None, name="p2words"):
     d.lookup(CAPW_TAG, pub("msg", mj[:, 0]), pub("j", mj[:, 1]), v, num=-cm)
     if size > len(ids):
         # padding rows write nothing: they carry the identifier (msg 0, j 0) of the first message's word 0 with a
-        # committed value, so a nonzero multiplicity there was a second writer of that word, unbound by the memory
-        # (the exception stated in the paper's LogUp lemma; 2026-11-23 audit: closed)
+        # committed value, so a nonzero multiplicity there would be a second writer of that word, unbound by the
+        # memory (the exception stated in the paper's LogUp lemma)
         live = np.zeros(size, dtype=np.int64)
         live[:len(ids)] = 1
         d.zero((1 - pub("live", live)) * cm)
@@ -536,7 +536,7 @@ def limb_domain(plan, data=None, name="p2limb"):
     _writes(d, pub, plan, ids, lo + 256 * hi, on)
     if plan.pinned_h:               # byte messages fixed by the recorded structure (llm._pin_assign)
         # lo, hi in [0, 256) (RANGE8), so lo + 256 hi < 2^16 < p and the pinned half pinv < 2^16: the equation is
-        # the integer equation (docs/spec-2026-11-27-assign-pin.md, 4)
+        # the integer equation (docs/zk/assignment-pin.md)
         pin, pv = np.zeros(size, dtype=np.int64), np.zeros(size, dtype=np.int64)
         if on:
             pl = R.payload(ids)

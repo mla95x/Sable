@@ -1,6 +1,6 @@
-"""Query levels after the list-size correction (docs/spec-2026-11-24-list-size.md): the commitments are analysed in the
-unique-decoding regime, with 177 queries at rate 1/2 (main proof, layers 1-2) and 89 at rate 1/8 (final layer). Each
-verifier rejects a proof opened at the old Johnson-regime count (153 / 51), which a verifier at the old count accepts
+"""Query levels of the unique-decoding analysis (docs/zk/commitment-unique-decoding.md): the commitments are analysed
+in the unique-decoding regime, with 177 queries at rate 1/2 (main proof, layers 1-2) and 89 at rate 1/8 (final layer). Each
+verifier rejects a proof opened at the Johnson-regime count (153 / 51), which a verifier at that count accepts
 (control). Layers 1-2 bind their parameters through the transcript label (rule 8): a proof under a label with other
 parameters, or another layer's label, is rejected. Tiny model and synthetic protocol; runs on the GPU."""
 import math
@@ -36,7 +36,7 @@ def test_main_proof_queries():
     assert ver(good)
     old = llm.prove(M, sh, tokens, targets, C_W=cw, salt=salt, queries=153)
     assert not ver(old), "a proof with 153 queries passed the 177-query verifier"
-    assert ver(old, queries=153)                                              # control: the old count accepts it
+    assert ver(old, queries=153)                                              # control: 153 queries accept it
     print("main proof: 177 queries required; a 153-query proof is rejected (accepted at the old count)")
 
 
@@ -45,7 +45,7 @@ def test_layer_queries_and_label():
     from zk.recur import layer
     from tests.test_layer1 import build
     doms, vdoms = build()
-    vk = layer.setup(doms, writer_check=False)  # GLM finding F1 (docs/spec-2026-11-29-k8-qwen.md section 5): the BLAKE3 draw writer is refused by writers.check
+    vk = layer.setup(doms, writer_check=False)  # the BLAKE3 draw writer is refused by writers.check
     sc = layer.statement_cols(doms)
 
     def run(lab_p, lab_v, kw_p, kw_v):
@@ -60,7 +60,7 @@ def test_layer_queries_and_label():
     assert run(lab, lab, {}, {})
     old = layer.label(b"layer1", queries=153)
     assert not run(old, lab, dict(queries=153), {}), "a 153-query layer proof was accepted"
-    assert run(old, old, dict(queries=153), dict(queries=153))                # control: at the old count it verifies
+    assert run(old, old, dict(queries=153), dict(queries=153))                # control: at 153 queries it verifies
     try:                                                                      # a label that misstates the parameters
         run(old, lab, {}, {})
         raise AssertionError("prove accepted a label that does not match its parameters")
@@ -72,16 +72,16 @@ def test_layer_queries_and_label():
 
 
 def test_bare_role_refused(doms=None, vdoms=None, vk=None, sc=None):
-    """2026-11-26 (q16): scripts/outer_cached.py proved layer 1 under the bare role b"layer1" and verified it under
-    label(b"layer1"), so every pair's layer-2 record failed ("LogUp grinding"). A bare layer role is now refused by
-    prove and by verify; another bare label (tests' synthetic protocols) is still accepted. Control: the code before
-    the fix (0313ecb) proves under the bare role without complaint."""
+    """A proof made under the bare role b"layer1" and verified under label(b"layer1") fails every layer-2 record
+    ("LogUp grinding"). A bare layer role is refused by prove and by verify; another bare label (tests' synthetic
+    protocols) is still accepted. Control: a tree without layer._check_label's role check proves under the bare role
+    without complaint."""
     from zk.transcript import Transcript
     from zk.recur import layer
     if doms is None:
         from tests.test_layer1 import build
         doms, vdoms = build()
-        vk, sc = layer.setup(doms, writer_check=False), layer.statement_cols(doms)   # F1, as above
+        vk, sc = layer.setup(doms, writer_check=False), layer.statement_cols(doms)   # the BLAKE3 draw writer, as above
     tr = Transcript(layer.label(b"layer1"), 4)
     layer.prove(tr, doms)
     for bare in layer.ROLES:

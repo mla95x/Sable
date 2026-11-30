@@ -28,7 +28,7 @@ from .sumcheck import Tab
 def _fev(F, v):
     """v as a field value for a comparison the recursive verifier records: the traced value itself (a plain copy,
     tuple(int(x) for x in v), is linked by value to the newest node of that value, e.g. the compared message's
-    own, and the recorded assertion compares that node with itself: 2026-11-21 audit, S1), or F.c of an array
+    own, and the recorded assertion would compare that node with itself), or F.c of an array
     (a device dot product), resolved before the other operand."""
     return v if isinstance(v, tuple) else F.c(v)
 
@@ -99,15 +99,23 @@ class Ctx:
         self.virt = {}
         self.pcs_args = dict(pcs_args)
         self.pcs = gpcs.GPCS(tr, mode != "verify", **pcs_args)
+        self.lu_limit = logup.LIMIT     # a chunk's lookups at most (GLM proofs: logup.GLM_LIMIT)
+        self.dyn_limit = None           # a dynamic set's lookups at most (GLM proofs: logup.GLM_DYN_LIMIT)
         self.chunks = logup.Chunks() if mode != "verify" else None
         self.assign = None           # verifier: (domain, lookup) -> chunk
         self.csum, self.ccount, self.dsum, self.seen = {}, {}, {}, set()
+        self.dcount = {}
         self.Z = self.beta = None
         self.stats = {}
 
     @property
     def P(self):
         return self.mode != "verify"
+
+    def use_tr(self, tr):
+        """Switch the transcript the steps (and the PCS openings) run on, e.g. to a work-unit fork."""
+        self.tr = tr
+        self.pcs.tr = tr
 
     @property
     def proving(self):
@@ -217,6 +225,14 @@ class Ctx:
             if sid is None:
                 raise ValueError(f"domain {dom.name}: dynamic lookup {l} without a constant tag")
             self.dsum[sid] = self.F.add(self.dsum.get(sid, self.F.zero), self.F.mul(pq[0], self.F.inv(pq[1])))
+            self.dcount[sid] = self.dcount.get(sid, 0) + (dom.K << dom.n)
+
+    def check_done(self):
+        """Verifier, at the end: every claim on a committed tensor was opened (none left unchecked)."""
+        left = [n for n, v in self.claims.items() if v] + [n for n, v in self.wclaims.items() if v] + \
+            [str(k) for k, v in self.virt.items() if v]
+        if left:
+            raise ValueError(f"claims never opened: {left[:5]}{' ...' if len(left) > 5 else ''}")
 
     def check_done(self):
         """Verifier, at the end: every claim on a committed tensor was opened (none left unchecked)."""
@@ -231,8 +247,12 @@ class Ctx:
             if s != self.F.zero:
                 raise ValueError(f"LogUp: dynamic set {sid} does not sum to zero")
         for c, n in self.ccount.items():
-            if n > logup.LIMIT:
+            if n > self.lu_limit:
                 raise ValueError(f"LogUp: chunk {c} has {n} lookups")
+        if self.dyn_limit is not None:              # (GLM note D2: the dynamic sets share Z, beta and the PoW)
+            for sid, n in self.dcount.items():
+                if n > self.dyn_limit:
+                    raise ValueError(f"LogUp: dynamic set {sid} has {n} lookups (limit {self.dyn_limit})")
         if set(self.assign) != self.seen:
             raise ValueError("LogUp: assigned lookups not proved")
 
@@ -305,7 +325,8 @@ class Ctx:
             return tot
         else:
             vals = self.tr.send(None).T
-            assert vals.shape == (self.D, K)
+            if vals.shape != (self.D, K):
+                raise ValueError("proof: message shape")
         tot = self.blockcomb(pt[:, c:], vals)
         if value is not None and _fev(self.F, tot) != self.F.c(value):
             raise ValueError(f"point claim on {name}: block values do not match")
@@ -369,6 +390,12 @@ class Ctx:
                       flush=True)
             return
         if self.proving:
+            if self.chunks is not None and self.chunks.assign:
+                # a static lookup counted in no chunk (its domain skipped the commit pass) would
+                # leave the LogUp sums unbalanced: fail here, not at the verifier
+                for l, ((tag, _, num), dy) in enumerate(zip(dom.lookups, dom.dyn)):
+                    if not dy and num is None and (dom.name, l) not in self.chunks.assign:
+                        raise ValueError(f"LogUp: lookup {(dom.name, l)} was not counted in the commit pass")
             if getattr(self, "dbg_tcols", None) is not None:
                 tables.debug_tuples(dom, self.dbg_tcols)
             if os.environ.get("ZK_MEMLOG"):
@@ -448,8 +475,8 @@ class Ctx:
             self.tr.send(np.asarray(arr).T)
             return np.asarray(arr, dtype=np.int64) % P
         v = self.tr.send(None).T
-        if shape is not None:
-            assert v.shape == shape, (v.shape, shape)
+        if shape is not None and v.shape != shape:
+            raise ValueError(f"proof: message shape {v.shape}, expected {shape}")
         return v
 
     # ------------------------------------------------------------ virtual

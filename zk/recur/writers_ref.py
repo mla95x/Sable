@@ -1,8 +1,8 @@
-"""REFERENCE COPY (tests only): writers.py as of glm53-zk dc64692, the sequential check that writers.check replaced
-(2026-11-27 speedup); tests/test_k8_wfast.py compares the two.  Not used by setup.
+"""REFERENCE COPY (tests only): the sequential version of the check that writers.check computes in parallel;
+tests/test_k8_wfast.py compares the two.  Not used by setup.
 
-Setup-time check of the hypothesis of the per-tuple LogUp lemma (paper-zk, lem:logup-tuple; 2026-11-24 audit K8;
-docs/spec-2026-11-26-k8-writer-ids.md).
+Setup-time check of the hypothesis of the per-tuple LogUp lemma (the paper's per-tuple LogUp lemma;
+docs/zk/setup-checks.md).
 
 The lemma gives "every read of an identifier returns the value its writer wrote" only when each (tag, id) of a memory is
 written by at most one row whose numerator is not forced to zero.  A second writer of the same (tag, id), with a
@@ -28,11 +28,11 @@ Terms (one LogUp identity: every domain of a layer):
 Refused: a writer whose tag is not known; a written tag in neither list; a table writer with a committed component or
 a table tag read dynamically; a dynamic read whose tag is not known; an identifier that is not made of fixed columns;
 a memory (tag, id) with two or more live writer rows (in any domains).  Statement columns are taken with the setup
-statement's values (trusted: spec finding F2).
+statement's values (trusted).
 
 Cost: setup time only (the known columns, the writer rows' identifiers, one sort per memory tag); no proof message,
 verifier step or soundness term changes.  No setting skips it (a key made without it would carry the same code identity);
-only the BLAKE3 layer-1 tests call layer.setup(..., writer_check=False) (finding F1)."""
+only the BLAKE3 layer-1 tests call layer.setup(..., writer_check=False) (trxchip's draw writer)."""
 import numpy as np
 from ..field import P
 from ..sumcheck import FULL, ROW, COL
@@ -201,7 +201,7 @@ def _forced_zero(R, nums):
 
 
 def status_of(stmt=None):
-    """The column status function of check() (2026-11-26 review round 3, L2).  Fixed columns are known, witness
+    """The column status function of check().  Fixed columns are known, witness
     columns unknown.  A statement column is known only as its declaration says: stmt[(domain, column)] (the exact
     name, or the unsplit domain's name for a "name#i" piece) is a Support (layer 1: stmtmap's declaration), an
     array (the outer layers' and zkl's spec: the same for every proof of the shape; zkl's key binds it), or (rows, k)
@@ -239,11 +239,11 @@ ID_ARITY = {
                                                      # CHAL (draw, m) (also p2chip's)
     75: 2, 76: 2, 77: 2, 78: 2, 79: 2, 80: 2, 81: 2,  # mrkchip MMEMC, MOUTW, MEL, MWD, QBIT (qi, b) (also p2chip's), QSH,
                                                      # CAPW
-    82: 2, 83: 2, 84: 2,                             # algchip VAL (n, h), MVAL (msg, k), CHALV (Qwen: no F3 split)
+    82: 2, 83: 2, 84: 2,                             # algchip VAL (n, h), MVAL (msg, k), CHALV (unsplit ids)
     90: 1, 92: 2, 93: 2, 94: 2,                      # p2chip VAL (cid), QSH (qi, s), CAPW (msg, j), MID (t, 16 k + j)
 }
 # tags of fixed tables (lemma part (b)): every writer's tuple fixed, read only by table lookups.  A written tag in neither
-# ID_ARITY nor TABLE_TAGS is refused (2026-11-26 review round 3, L3: the kind was inferred from the dynamic flag)
+# ID_ARITY nor TABLE_TAGS is refused (the kind is never inferred from the dynamic flag)
 TABLE_TAGS = frozenset({7, 8, 32, 33, 34})           # 7- and 8-bit ranges (p2chip, trxchip, b3dom), b3dom XOR tables
 assert not TABLE_TAGS & set(ID_ARITY)
 MAX_BOOL = 8               # committed Boolean columns enumerated to show a read numerator is in {0, 1}
@@ -347,7 +347,7 @@ def check(doms, stmt=None, known=None, arity=None, tables=(), log=None):
                     continue
             if not d.dyn[l]:                             # a table lookup (numerator 1, or gated by a 0/1 numerator)
                 continue
-            tv = R.known_value(tag)                      # a dynamic read, with or without a numerator (round 3, L1)
+            tv = R.known_value(tag)                      # a dynamic read, with or without a numerator
             if tv is None:
                 dyn_any = True                           # a read whose tag the prover sets
             else:

@@ -35,14 +35,14 @@ STACK = bool(int(os.environ.get("ZK_LAYER_STACK", "1")))
 # proof of work before the LogUp challenges: a layer's single LogUp identity has up to D ~ 2^33.4 distinct tuples
 # (layer 1, Qwen3-32B at 16K), so tuple compression costs 2 D / |Fq| ~ 2^-89.6 per attempt; 14 bits bring it to
 # 103.6, above the 103.4 bits of the commitment's queries (the main proof grinds 11 bits for D <= 2^30 + 2^26).  The
-# commitments are analysed in the unique-decoding regime (docs/spec-2026-11-24-list-size.md), so no list factor.
+# commitments are analysed in the unique-decoding regime (docs/zk/commitment-unique-decoding.md), so no list factor.
 LOGUP_GRIND = int(os.environ.get("ZK_LOGUP_GRIND", "14"))
 LABEL_VERSION = 1
-# The LogUp row of the soundness budget (paper-zk tab:budget, layers 1 and 2): 2 D / |Fq| * (127 2^10 + 1) / p
+# The LogUp row of the soundness budget (the paper's budget table, layers 1 and 2): 2 D / |Fq| * (127 2^10 + 1) / p
 # <= 2^-LOGUP_TARGET with D <= 2^33.48 lookup slots (an upper bound on the identity's distinct tuples) and the 14-bit
 # proof of work.  setup() counts D (logup_terms) and refuses a circuit above LOGUP_D_MAX or below LOGUP_TARGET bits
-# with this process's grinding (check_logup; port of origin/glm53-zk layer.check_logup with the Qwen constants;
-# docs/spec-2026-11-30-setup-asserts.md).  At D = LOGUP_D_MAX and 14 bits the row is 103.47 bits.
+# with this process's grinding (check_logup, as in the GLM pipeline with the Qwen constants;
+# docs/zk/setup-checks.md).  At D = LOGUP_D_MAX and 14 bits the row is 103.47 bits.
 LOG2_FQ = 4 * math.log2(P)          # |Fq| = p^4, exact
 LOGUP_TARGET = 103.4
 LOGUP_D_MAX_LOG2 = 33.48
@@ -108,9 +108,9 @@ def check_logup(doms, log=None):
 
 def label(base, **pcs_args):
     """The transcript label of a layer: its role and its soundness parameters, so that every challenge depends on
-    them (rule 8; 2026-11-24 audit K9).  The label sets the sponge's initial state: a proof made with other
-    parameters has other challenges, and the next layer's recorded verifier holds that state as a constant of its
-    circuit, which the published key fixes."""
+    them (every soundness parameter is bound into the transcript).  The label sets the sponge's initial state: a
+    proof made with other parameters has other challenges, and the next layer's recorded verifier holds that state as
+    a constant of its circuit, which the published key fixes."""
     q = int(pcs_args.get("queries", gpcs.QUERIES))
     g = int(pcs_args.get("grind", gpcs.GRIND))
     c = int(pcs_args.get("cmax", gpcs.CMAX))
@@ -199,9 +199,8 @@ def _declare(pc, us):
 def _pin_vk(tv, pc, fx, got):
     """While this verifier is recorded (the next layer's circuit): its fixed caps pinned to the values of the
     verification key (p2chip words domain), so the next layer's circuit holds them as constants.  The comparison
-    with vk is Python, outside the trace: without the pins the verified layer's fixed caps were free witness words
-    of the next layer, and a prover could substitute any circuit with a matching key of its own (2026-11-21
-    audit, S2)."""
+    with vk is Python, outside the trace: without the pins the verified layer's fixed caps would be free witness words
+    of the next layer, and a prover could substitute any circuit with a matching key of its own."""
     from . import p2rec
     if not isinstance(tv, p2rec.P2RecTranscript):
         return
@@ -209,7 +208,7 @@ def _pin_vk(tv, pc, fx, got):
     idx = pc.cap_msgs(fx[-1], merged=True) if MERGE else [i for u in fx for i in pc.cap_msgs(u)]
     caps = got["fixed"] if MERGE else [b for u in fx for b in got[u]]
     assert len(idx) == len(caps)
-    for i, b in zip(idx, caps):             # by message index (equal bytes in two messages: 2026-11-22 audit)
+    for i, b in zip(idx, caps):             # by message index (equal bytes in two messages)
         assert bytes(tv.msgs[i]) == bytes(b)
         tv.pinned[i] = np.frombuffer(b, dtype="<u4").astype(np.int64)
 
@@ -274,7 +273,7 @@ def _claims(doms, claims, where, us):
 
 
 def check_shape(doms, log=None, **pcs_args):
-    """The setup-time soundness checks on a layer's shape (docs/spec-2026-11-30-setup-asserts.md): the LogUp tuple
+    """The setup-time soundness checks on a layer's shape (docs/zk/setup-checks.md): the LogUp tuple
     bound (check_logup; LogUpBoundError) and the layout of the proof's global opening over every unit, witness and
     fixed (gpcs.check_layout: L_f >= 2 and every class entering at or before L_f; gpcs.GPCSError).  Functions of the
     domains' shapes and lookups only; setup() runs them every time, and a kept key's caller (scripts/outer_cached)
@@ -293,14 +292,13 @@ def check_layout(doms, **pcs_args):
 
 def setup(doms, writer_check=True, stmt=None, **pcs_args):
     """The verification key: the caps of the fixed units (doms: the prover's domains, any witness).  First refuses a
-    circuit that breaks the hypotheses (H5) of the per-tuple LogUp lemma: a memory identifier with two live writers,
-    or an identifier or table tag read p or more times (writers.check, 2026-11-24 audit K8;
-    docs/spec-2026-11-29-k8-qwen.md), or whose LogUp identity or opening layout is outside the soundness budget
-    (check_shape: D <= LOGUP_D_MAX; GP2, GP4).  stmt: the statement columns' declaration (writers.status_of): layer 1,
-    stmtmap.StatementMap.support(); outer layers, their statement spec; without it every statement column is unknown
-    to the check (an honest layer 1 is then refused).  writer_check=False: only the BLAKE3 layer-1 tests (GLM finding
-    F1, docs/spec-2026-11-26-k8-writer-ids.md on origin/glm53-zk: trxchip's draw writer has a committed identifier
-    component); there is no setting that skips the check."""
+    circuit that breaks the writer and fan-out hypotheses of the per-tuple LogUp lemma: a memory identifier with two
+    live writers, or an identifier or table tag read p or more times (writers.check; docs/zk/setup-checks.md), or
+    whose LogUp identity or opening layout is outside the soundness budget (check_shape: D <= LOGUP_D_MAX; GP2, GP4).
+    stmt: the statement columns' declaration (writers.status_of): layer 1, stmtmap.StatementMap.support(); outer
+    layers, their statement spec; without it every statement column is unknown to the check (an honest layer 1 is
+    then refused).  writer_check=False: only the BLAKE3 layer-1 tests (docs/zk/setup-checks.md: trxchip's draw writer
+    has a committed identifier component); there is no setting that skips the check."""
     from ..transcript import Transcript
     from . import writers
     writers.LAST[:] = [None, None]          # a kept key records the digest of this setup's check (outer_cached._setup)
@@ -322,10 +320,10 @@ ROLES = (b"layer1", b"outer")       # the pipeline's layer roles: their transcri
 
 
 def _check_label(tr, pcs_args):
-    """A transcript labelled by label() must carry the parameters this call uses (2026-11-24 review: a caller built
-    the label from the defaults while proving with other parameters), and a layer role's transcript must be labelled
-    by label() (2026-11-26: outer_cached proved layer 1 under the bare role and verified it under label(), so every
-    pair failed; refused here at the call instead of as a failed check later)."""
+    """A transcript labelled by label() must carry the parameters this call uses (a label built from the defaults
+    while proving with other parameters is refused), and a layer role's transcript must be labelled by label() (a
+    proof made under the bare role would fail verification under label(); refused here at the call instead of as a
+    failed check later)."""
     lab = getattr(tr, "label", b"")
     base = lab.split(b"|v", 1)[0]
     if b"|v" not in lab:

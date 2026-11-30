@@ -1,4 +1,4 @@
-"""Recorder value keys (2026-11-24): alg._keys gives each column of a (D, m) view, or a (D,) value, the key
+"""Recorder value keys: alg._keys gives each column of a (D, m) view, or a (D,) value, the key
 (first, step) in place of its tuple of D element addresses.  The keys must be equal exactly when the address tuples
 are, over numpy and torch views with assorted strides and offsets, so that register / lookup find the same nodes as
 before; and register's vectorized link check must equal alg._random per value."""

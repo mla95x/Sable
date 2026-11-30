@@ -75,7 +75,7 @@ def load_proof(prefix):
 
 def _assign_digest(rt, msgs):
     """sha256 of the LogUp chunk-assignment message (pinned in layer 1, llm._pin_assign; a function of the shape:
-    equal for every proof of one shape, docs/spec-2026-11-27-assign-pin.md)."""
+    equal for every proof of one shape, docs/zk/assignment-pin.md)."""
     import hashlib
     i = getattr(rt, "assign_msg", None)
     return None if i is None else hashlib.sha256(bytes(msgs[i])).hexdigest()[:16]
@@ -85,7 +85,7 @@ def _fingerprint(rt):
     """sha256 of everything a recording fixes: op kinds, sizes and operands, the constant pool, the assertions,
     the selector lists, the permutations, draws, query bits, grinds, roots and pins.  Two recordings of one
     shape from different main proofs must agree: a value of the recorded proof left as a constant (or linked to
-    another node by value) shows as a difference (2026-11-22 audit)."""
+    another node by value) shows as a difference."""
     import hashlib
     g, h = rt.alg, hashlib.sha256()
     for a in g.ops.arrays():
@@ -117,7 +117,7 @@ def record(prefix, cache):
     sh = llm.Shp(M.cfg, *d["shape"])
     if d["theta"]:
         # the sampling values u (a PRF of the statement) have no source kind: the recording would hold the
-        # recorded proof's u as constants, enforced for every statement of the shape (2026-11-22 audit)
+        # recorded proof's u as constants, enforced for every statement of the shape
         raise SystemExit("layer 1 records greedy proofs only (theta = 0); sampling needs u derived in-circuit")
     policy = llm.Policy(theta=d["theta"])
     t0 = time.time()
@@ -219,7 +219,7 @@ def _msgs_digest(msgs):
 def statement_map(R, label_len, nsel, nseq):
     """Layer 1's statement map (stmtmap.StatementMap): per shape, kept in the layer-1 preparation (ZK_L1PREP) when
     there is one (scripts/outer_cached reads the same file).  Its support() is the statement-column declaration of
-    layer 1's setup-time writer check (docs/spec-2026-11-29-k8-qwen.md section 4)."""
+    layer 1's setup-time writer check (docs/zk/setup-checks.md)."""
     from zk.recur import stmtmap as SM, codeid
     key = (label_len, nsel, big.RL, nseq, codeid.code_id())
     f = os.path.join(big.PREP, "smap.pkl") if big.PREP else None

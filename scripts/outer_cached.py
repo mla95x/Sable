@@ -40,7 +40,7 @@ def _setup(doms, vkp=None, stmt=None):
     layer's preparation) once computed.  ZK_VKCHECK=1: recompute it and check it against the kept one.  stmt: the
     statement columns' declaration for the writer check (layer 1: the statement map's; outer layers: their spec).
     A kept key records the digest of the writer check's summary (writers.digest) made with it; a kept key without
-    one is refused, so no kept key skips the check (docs/spec-2026-11-29-k8-qwen.md; port of origin/glm53-zk)."""
+    one is refused, so no kept key skips the check (docs/zk/setup-checks.md)."""
     from zk.recur import writers
     if vkp and os.path.exists(vkp):
         layer.check_shape(doms, log=log)            # LogUp tuple bound and opening layout: a kept key skips setup()
@@ -48,7 +48,7 @@ def _setup(doms, vkp=None, stmt=None):
         cid, vk = kept[0], kept[1]
         codeid.check(cid, f"the kept verification key {vkp}")
         if len(kept) < 3 or not kept[2]:
-            raise RuntimeError(f"the kept verification key {vkp} records no writer check (K8): remove it and remake")
+            raise RuntimeError(f"the kept verification key {vkp} records no writer check (setup checks): remove it and remake")
         if os.environ.get("ZK_VKCHECK", "0") != "0":
             if pickle.dumps(layer.setup(doms, stmt=stmt)) != pickle.dumps(vk):      # raised: python -O drops asserts
                 raise RuntimeError(f"kept verification key {vkp} differs")
@@ -97,11 +97,11 @@ def main(prefix, cache, out, K=3, zk=False):
     ck = f"{out}/layer1.pkl"                  # checkpoint: layer 1's proof and verifier data
     if os.path.exists(ck):
         C = pickle.load(open(ck, "rb"))
-        # a checkpoint carries its key: refused unless made by this code with the writer check (review 2026-11-29
-        # round 2, item 1: the resume path used a checkpointed key without either)
+        # a checkpoint carries its key: refused unless made by this code with the writer check (the resume path
+        # must not use a checkpointed key without either)
         codeid.check(C.get("codeid"), f"the layer-1 checkpoint {ck}")
         if not C.get("writers"):
-            raise RuntimeError(f"the layer-1 checkpoint {ck} records no writer check (K8): remove it and rerun")
+            raise RuntimeError(f"the layer-1 checkpoint {ck} records no writer check (setup checks): remove it and rerun")
         vk, vdoms, spec, smap = C["vk"], C["vdoms"], C["spec"], C["smap"]
         msgs = proofio.loads(open(f"{out}/layer1.proof", "rb").read())
         log(f"layer 1 from the checkpoint {ck}")

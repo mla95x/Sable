@@ -20,7 +20,7 @@ _LIB = []
 # ZK_L1RESIDENT=1 (l1prep): the per-shape arrays of the DAG evaluation are also read into host memory once per process
 # and kept.  Memory-mapped, a build reads them from disk when they left the page cache: for Qwen3-32B at 16K the
 # shape's preparation and cache exceed the page cache next to the resident columns, and one resident build took
-# 183 s, 148 s of it reading these arrays (q13 run b, 2026-11-24), against 24 to 28 s when they stayed cached.
+# 183 s, 148 s of it reading these arrays, against 24 to 28 s when they stayed cached.
 # The arrays are the same either way: the proofs do not change.
 RESIDENT = os.environ.get("ZK_L1RESIDENT") == "1"
 _KEPT = {}
@@ -165,7 +165,7 @@ def shape_arrays(g, prep):
             np.save(os.path.join(d, f"{k}.npy"), v)
         open(os.path.join(d, "done"), "w").close()
         # saved: the build reads them from prep (below); the in-memory copies (the source rows alone are ~16 GiB at
-        # 4x4K) would otherwise stay cached on g for the rest of the build (2026-11-27)
+        # 4x4K) would otherwise stay cached on g for the rest of the build
         del arrs, kind, Dn, a, b, sc, cn, crow, srcs, asr, cval, pool
         if hasattr(g, "_arr"):
             del g._arr
@@ -175,7 +175,7 @@ def shape_arrays(g, prep):
 class _Arrays(dict):
     """Per-shape arrays of prep/dag by name, each read (_npy) when first used: a proof built from a preparation reads
     the derived gathers and never the source rows they came from (src_m, src_k: ~16 GiB at 4x4K that ZK_L1RESIDENT
-    kept in host memory, 2026-11-27)."""
+    would keep in host memory)."""
 
     def __init__(self, d, names):
         super().__init__()

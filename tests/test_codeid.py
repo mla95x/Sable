@@ -1,4 +1,4 @@
-"""Cache identity (2026-11-24 audit): the code identity covers the circuit-affecting ZK_* settings (a record made with
+"""Cache identity: the code identity covers the circuit-affecting ZK_* settings (a record made with
 ZK_ALG_CONST_OK=1 or ZK_LOGUP_GRIND=0 must not load in a run without it) and the C sources; per-shape array
 directories are stamped before their first array and refused when unstamped or made by other code."""
 import os
@@ -75,7 +75,7 @@ def test_register_one_d_per_base():
     alg.register(g, X[:4], n4, 4)
     alg.register(g, X, n8, 8)                               # same base, other D: must not overwrite the D=4 links
     assert alg.lookup(g, X[:4], 4) == [100, 101, 102]
-    assert alg.lookup(g, X, 8) is None                      # the old code's table also held one D per base
+    assert alg.lookup(g, X, 8) is None                      # the table holds one D per base
 
 
 if __name__ == "__main__":

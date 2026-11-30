@@ -1,7 +1,6 @@
-"""Setup-time check of the hypotheses (H5) of the per-tuple LogUp lemma (paper-zk, lem:logup-tuple; 2026-11-24 audit
-K8): one live writer per memory identifier, and fewer than p reads per identifier (docs/spec-2026-11-29-k8-qwen.md;
-port of origin/glm53-zk's writers.py, docs/spec-2026-11-26-k8-writer-ids.md and part F of
-docs/spec-2026-11-28-coverage-pad.md, to the Qwen chips).
+"""Setup-time check of the writer and fan-out hypotheses of the paper's per-tuple LogUp lemma: one live writer per
+memory identifier, and fewer than p reads per identifier (docs/zk/setup-checks.md; the GLM pipeline's check, applied
+to the Qwen chips).
 
 The lemma gives "every read of an identifier returns the value its writer wrote" only when each (tag, id) of a memory is
 written by at most one row whose numerator is not forced to zero, and each identifier is read fewer than p times.  A
@@ -41,7 +40,7 @@ threads, each tag's keys searched by a bucketed parallel sort, with the results 
 kept in writers_ref.py, tests/test_k8_wfast.py; a tag whose live read rows reach p gets one more pass for its exact
 largest read count); no proof message, verifier step, key or soundness term changes.  No setting skips it (a key made
 without it would carry the same code identity); only the BLAKE3 layer-1 tests call layer.setup(..., writer_check=False)
-(GLM finding F1: trxchip's draw writer, not used by the Poseidon2 pipeline)."""
+(trxchip's draw writer, not used by the Poseidon2 pipeline)."""
 import os
 import time
 import numpy as np
@@ -227,7 +226,7 @@ ARRAY_REFUSED = frozenset({"algsel", "algsrc"})     # statement columns an array
 
 
 def status_of(stmt=None):
-    """The column status function of check() (2026-11-26 review round 3, L2).  Fixed columns are known, witness
+    """The column status function of check().  Fixed columns are known, witness
     columns unknown.  A statement column is known only as its declaration says: stmt[(domain, column)] (the exact
     name, or the unsplit domain's name for a "name#i" piece) is a Support (layer 1: stmtmap's declaration), an
     array (the outer layers' and zkl's spec: the same for every proof of the shape; zkl's key binds it), or (rows, k)
@@ -256,7 +255,7 @@ def status_of(stmt=None):
             # an array declares the column known on every row: only for columns that hold the same values for every
             # proof of the shape (outer layers' p2pub).  algsrc and algsel are statement data in every layer that has
             # them (outer layers declare algsrc as (rows, k)); an array there would be one statement's values taken
-            # as layout (review 2026-11-29 round 2, item 3: layer 1's own statement_cols passed as its declaration)
+            # as layout (e.g. layer 1's own statement_cols passed as its declaration)
             if (dom.name.split("#", 1)[0]) in ARRAY_REFUSED:
                 raise WriterError(f"writers: statement column {dom.name}.{col.name} declared by an array: "
                                   "declare it by a Support (stmtmap.StatementMap.support()) or (rows, k)")
@@ -270,7 +269,7 @@ def _spec_agrees(dom, col, sd, off):
     """The check reads a declared statement column from the domain, the verifier from the key-bound spec
     (zkl.verify / layer.verify: an array's values, or for (rows, k) the public input on rows and 0 elsewhere).
     Refuses (WriterError) a domain whose column differs from what the verifier uses, so the check sees exactly the
-    key's circuit (review 2026-11-29 of the kept final-layer check, item 1; docs/spec-2026-11-29-zkl-kept-check.md).
+    key's circuit (docs/zk/final-layer-kept-check.md).
     off: the first row of a split piece "name#i" in the unsplit column."""
     a = _host(col.data).reshape(-1) % P
     N = a.shape[0]
@@ -302,12 +301,12 @@ ID_ARITY = {
     90: 1, 92: 2, 93: 2, 94: 2,                      # p2chip VAL (cid), QSH (qi, s), CAPW (msg, j), MID (t, 16 k + j)
 }
 # tags of fixed tables (lemma part (b)): every writer's tuple fixed, read only by table lookups.  A written tag in neither
-# ID_ARITY nor TABLE_TAGS is refused (2026-11-26 review round 3, L3: the kind was inferred from the dynamic flag)
+# ID_ARITY nor TABLE_TAGS is refused (the kind is never inferred from the dynamic flag)
 TABLE_TAGS = frozenset({7, 8, 32, 33, 34})           # 7- and 8-bit ranges (p2chip, trxchip, b3dom), b3dom XOR tables
 assert not TABLE_TAGS & set(ID_ARITY)
-# the range tables' contents: every live table row of tag t is (v, 0, ...) with v < TABLE_RANGE[t] (review 2026-11-29
-# round 1, item 4: a fixed tuple outside the range written under a table tag with a numerator outside {0, 1} would
-# otherwise become a table row; lemma part (b) takes the table as given)
+# the range tables' contents: every live table row of tag t is (v, 0, ...) with v < TABLE_RANGE[t] (a fixed tuple
+# outside the range written under a table tag with a numerator outside {0, 1} would otherwise become a table row;
+# lemma part (b) takes the table as given)
 TABLE_RANGE = {7: 1 << 7, 8: 1 << 8}
 KEYBITS = 62               # an arity > 2 identifier as one int64 key when its fields fit (else the reference search)
 BUCKET_ROWS = 1 << 24      # _dups: keys per bucket of the parallel search (one sort below this)
@@ -772,7 +771,7 @@ def _bucketed(ks, nt, fn):
 
 
 def _legacy_tag(doms, t, a, parts):
-    """check()'s per-tag search before the speedup (identifiers that need more than KEYBITS bits): parts
+    """check()'s sequential per-tag search (identifiers that need more than KEYBITS bits): parts
     [(domain index, lookup, _pack key, rows)]."""
     rad = None
     if parts[0][2].ndim == 2:
@@ -942,7 +941,7 @@ def _fanout(doms, known, ar, tabs, rcount, nt):
     reads whose tag is not a known column, counted against every tag) when it is below p; else, for a memory tag,
     the exact largest count of a known identifier over the reader rows with known identifiers, plus every reader row
     with an unknown identifier (it can name any identifier); a table tag above p is refused (its read values are
-    witness).  Refuses (WriterError) a bound >= p.  Returns {tag: (bound, exact)} (docs/spec-2026-11-28-coverage-pad.md)."""
+    witness).  Refuses (WriterError) a bound >= p.  Returns {tag: (bound, exact)} (docs/zk/setup-checks.md)."""
     anyr = rcount.pop(None, [0, 0])[0]
     if anyr:                # a read whose tag is witness can name any tag, also one no other read names: refused
         raise WriterError(f"writers: fan-out: {anyr} read rows whose tag is not a known column (each could read any "

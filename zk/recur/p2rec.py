@@ -220,7 +220,7 @@ class P2RecTranscript(trm.Transcript):
 
     def msg_of(self, b):
         """The message index of the byte message b (a cap): refused if those bytes were sent more than once,
-        where the lookup by value could pick the wrong message (2026-11-22 audit)."""
+        where the lookup by value could pick the wrong message."""
         b = bytes(b)
         if b in self.dup:
             raise RuntimeError(f"a cap's bytes ({len(b)} bytes) were sent in messages {self.dup[b]}: its message is "

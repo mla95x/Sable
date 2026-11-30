@@ -15,7 +15,7 @@ def _np(t):
 
 def _t(a):
     # fred: a canonical array itself (the recursive verifier's hooks keep its provenance; a % P copy resolved by
-    # value made a message's zeros constants of the recorded proof, 2026-11-22)
+    # value would make a message's zeros constants of the recorded proof)
     return torch.from_numpy(np.ascontiguousarray(fred(np.asarray(a, dtype=np.int64))).astype(np.int32))
 
 

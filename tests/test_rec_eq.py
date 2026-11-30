@@ -1,5 +1,5 @@
-"""Recorded equality checks bind the traced value (2026-11-21 audit, S1): a verifier check written with a plain copy,
-tuple(int(x) for x in v) != F.c(fin), recorded the assertion (fin, fin) and left v unconstrained; the recorder now
+"""Recorded equality checks bind the traced value: a verifier check written with a plain copy,
+tuple(int(x) for x in v) != F.c(fin), would record the assertion (fin, fin) and leave v unconstrained; the recorder
 refuses it, and comparing the traced value records (v, fin).  CPU only; runs with ZK_HASH=poseidon2."""
 import os
 import subprocess
@@ -37,8 +37,8 @@ def _record(mode):
 
 def _record_vocab():
     """mle_pub of the traced vocabulary indicator (zk/glmproof.py "one-hot of targets"): 4 blocks of 4, targets in
-    blocks 0 and 2 only.  The plain copy mle_pub made (% P) resolved the empty blocks' zeros to constants, so the
-    recorded check held only for proofs whose targets left the same blocks empty (2026-11-22)."""
+    blocks 0 and 2 only.  A plain copy (% P) in mle_pub would resolve the empty blocks' zeros to constants, so the
+    recorded check would hold only for proofs whose targets left the same blocks empty."""
     from zk.fe import fe
     from zk import transcript as T, mlepub
     from zk.llm import mle_pub

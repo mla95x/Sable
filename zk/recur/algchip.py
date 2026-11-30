@@ -35,11 +35,11 @@ def _size(n):
 
 def node_bound(n):
     """Node indices are the VAL memory's identifiers (n, h) as field elements: refuse a DAG of n >= p nodes, whose
-    node n + p would write node n's identifier (the no-wrap bound of docs/spec-2026-11-29-k8-qwen.md section 5;
-    GLM finding F3: 2.29e9 nodes at GLM 16K; Qwen3-32B at 1 x 16K has 6.4e8)."""
+    node n + p would write node n's identifier (the no-wrap bound of docs/zk/setup-checks.md; the GLM pipeline
+    splits its identifiers: 2.29e9 nodes at GLM 16K; Qwen3-32B at 1 x 16K has 6.4e8)."""
     if n >= P:
         raise ValueError(f"algchip: {n:,} algebra nodes: node identifiers must stay below p = {P:,} "
-                         "(docs/spec-2026-11-29-k8-qwen.md, section 5)")
+                         "(docs/zk/setup-checks.md)")
 
 
 class APlan:
@@ -51,7 +51,7 @@ class APlan:
     def __init__(self, g, lay):
         """lay: the transcript layout (its draws: every challenge coordinate is relayed).
 
-        Memory (2026-11-27): the row tables are written into preallocated arrays (no per-kind masks of the whole DAG,
+        Memory: the row tables are written into preallocated arrays (no per-kind masks of the whole DAG,
         no stacked copies, the source limbs in chunks), and the reads of message elements, challenge coordinates and
         query bits are count maps (countmap.CountMap) instead of dicts of tuples: the same rows, counts and order with
         ~40 GiB less at the peak for Qwen3-32B at 4x4K."""
@@ -190,9 +190,9 @@ class APlan:
         self.asserts = rep[np.array(g.asserts, dtype=np.int64).reshape(-1, 2)]
         rd(self.asserts[:, 0]), rd(self.asserts[:, 1])
         self.reads = reads
-        # fan-out (lem:logup-tuple: an identifier's read count below p): the VAL multiplicity of a node half is its
-        # read count, written mod p; checked here in int64 before any reduction (writers.check bounds every tag's reads
-        # over all domains at setup; docs/spec-2026-11-29-k8-qwen.md section 3)
+        # fan-out (the per-tuple LogUp lemma: an identifier's read count below p): the VAL multiplicity of a node
+        # half is its read count, written mod p; checked here in int64 before any reduction (writers.check bounds
+        # every tag's reads over all domains at setup; docs/zk/setup-checks.md)
         mx = int(reads.max()) if reads.size else 0
         self.max_reads = mx
         if mx >= P:
@@ -243,7 +243,7 @@ def _padded(x, size):
 
 def lin_domain(plan, data=None, name="alglin"):
     """Columns of the row table (n h a b alpha beta ha; constants: their offset limbs k0..k3, no operands), each
-    computed when its column is made (a table of all twelve held 26 GiB at 4x4K during the capture, 2026-11-27)."""
+    computed when its column is made (a table of all twelve would hold 26 GiB at 4x4K during the capture)."""
     rows = plan.lin
     size = _size(len(rows))
     d = dm.Domain(name, _nb(size), 1)
@@ -446,8 +446,8 @@ def pub_map(plan, key="pub"):
 
 
 def src_domain(plan, data=None, name="algsrc", statement=None):
-    """Columns per limb j (tag, key, index; 0 where the limb is not read) computed when each is made (2026-11-27:
-    a table of all fifteen held 16 GiB at 4x4K)."""
+    """Columns per limb j (tag, key, index; 0 where the limb is not read) computed when each is made (a table
+    of all fifteen would hold 16 GiB at 4x4K)."""
     rows = plan.src
     size = _size(len(rows))
     d = dm.Domain(name, _nb(size), 1)

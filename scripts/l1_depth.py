@@ -1,4 +1,4 @@
-"""M0 of the GPU layer-1 build: dependency depths of a recorded layer-1 structure (measurement only).
+"""For the GPU layer-1 build: dependency depths of a recorded layer-1 structure (measurement only).
 
   ZK_HASH=poseidon2 python -m scripts.l1_depth CACHE [OUT.json]
 

@@ -130,7 +130,7 @@ def _inert(d, spec=None):
     for i, c in enumerate(d.cols):           # statement data on a padding row would go unchecked (sel = 0 there)
         if layer._role(d, c) == "s":
             sd = None if spec is None else spec.get((d.name, c.name))
-            if isinstance(sd, tuple):            # rows the statement can fill, for every statement (2026-11-23 audit)
+            if isinstance(sd, tuple):            # rows the statement can fill, for every statement
                 if np.any(np.asarray(sd[0], dtype=np.int64) >= N - (1 << NPADB)):
                     return False
                 continue
@@ -377,7 +377,7 @@ def _poly(p):
 def structure(doms, stmt_cols):
     """sha256 of what the verifier takes besides the key's commitments: every domain's columns (name, kind, size,
     role), constraints, lookups and padding-independent structure, and the statement spec (outer.build), so
-    that a client holding the key's digest needs no other trusted input (2026-11-22 audit)."""
+    that a client holding the key's digest needs no other trusted input."""
     import hashlib
     h = hashlib.sha256(b"zkl-structure|")
     for d in doms:
@@ -391,9 +391,9 @@ def structure(doms, stmt_cols):
 
 
 # proof of work before the final layer's LogUp challenges: 2D/|Fq| with D < 2^26 is 2^-96.95 per attempt; 14 bits give
-# 110.95 (paper-zk tab:budget, final layer: "LogUp challenges (Z, beta), D < 2^26, 14-bit proof of work", 110.9 bits;
-# unique-decoding regime, no list factor: docs/spec-2026-11-24-list-size.md).  setup() counts D (logup_slots) and
-# refuses a circuit with D >= LOGUP_D_BOUND (docs/spec-2026-11-30-setup-asserts.md).
+# 110.95 (the paper's budget table, final layer: "LogUp challenges (Z, beta), D < 2^26, 14-bit proof of work", 110.9
+# bits; unique-decoding regime, no list factor: docs/zk/commitment-unique-decoding.md).  setup() counts D (logup_slots)
+# and refuses a circuit with D >= LOGUP_D_BOUND (docs/zk/setup-checks.md).
 LOGUP_GRIND = 14
 LOGUP_D_BOUND = 1 << 26                 # D < 2^26 lookup slots
 LOGUP_TARGET = 110.9                    # bits of the budget row
@@ -473,9 +473,9 @@ def setup(doms, hash=None, spec=None, nx=None, checked=None, **pcs_kw):
     """The verification key: the padding decision per domain, the fixed vector's commitment and its hash, the
     soundness parameters (pcs_kw: queries, grind) and the digest of the domains' structure and the statement spec
     (structure(); spec: outer.build's, as the verifier will be given it).  Refuses a circuit that breaks the
-    hypotheses (H5) of the per-tuple LogUp lemma (writers.check: one live writer per memory identifier, fewer than p
-    reads per identifier and lookups per table tag; docs/spec-2026-11-29-k8-qwen.md); the padding rows this layer adds
-    are gated by sel in every lookup, so the identity's terms are those of doms.
+    writer and fan-out hypotheses of the per-tuple LogUp lemma (writers.check: one live writer per memory identifier,
+    fewer than p reads per identifier and lookups per table tag; docs/zk/setup-checks.md); the padding rows this
+    layer adds are gated by sel in every lookup, so the identity's terms are those of doms.
 
     checked: None (the check runs first, before the commitment), or a dict {key_digest: writer-check digest} of the
     keys this code has already checked (scripts/outer_cached keeps it per shape and client, refused under another
@@ -483,7 +483,7 @@ def setup(doms, hash=None, spec=None, nx=None, checked=None, **pcs_kw):
     added to it.  The check reads only what the key binds: the fixed columns (fcap), the domains' structure, the
     constraints and lookups and the statement spec (struct), never the witness or the statement's values, and
     key_digest is what a client trusts as the whole verifier circuit; so a key with a digest in checked is the
-    circuit that passed (docs/spec-2026-11-29-zkl-kept-check.md)."""
+    circuit that passed (docs/zk/final-layer-kept-check.md)."""
     from ..transcript import Transcript
     from . import writers
     if checked is None:

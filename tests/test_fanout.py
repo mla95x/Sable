@@ -1,7 +1,8 @@
-"""Fan-out of the LogUp memories and tables (lem:logup-tuple needs every identifier's read count below p, and fewer than
-p lookups per table tag; docs/spec-2026-11-29-k8-qwen.md section 3; port of origin/glm53-zk's test).  writers.check bounds, per tag and over every domain of one
-identity, how often one identifier can be read: the reader rows whose numerator may be nonzero when that is below p,
-else the exact largest count over reads with known identifiers plus every read with an unknown identifier.
+"""Fan-out of the LogUp memories and tables (the per-tuple LogUp lemma needs every identifier's read count below p, and
+fewer than p lookups per table tag; docs/zk/setup-checks.md; as the GLM pipeline's test).  writers.check bounds, per
+tag and over every domain of one identity, how often one identifier can be read: the reader rows whose numerator may
+be nonzero when that is below p, else the exact largest count over reads with known identifiers plus every read with
+an unknown identifier.
 
 Why it is needed (the forgery): k reads of a tuple t contribute k / (alpha - t) to the LogUp sum, which is 0 when
 k = p, so p reads of a tuple nobody writes (a read returning a value no writer wrote) balance.  Checked below in the
@@ -10,17 +11,17 @@ to L = 6 (writers.FAN_LIMIT), the same comparisons:
   many     8 reads of one identifier (known): refused (8 >= L)
   spread   8 reader rows over 4 identifiers (2 each): the per-tag row count 8 >= L, the exact count 2: accepted
   unknown  the spread reads plus 4 reads of a committed identifier: 2 + 4 = 6 >= L: refused
-  tagless  8 reads of identifier 1 whose tag is a committed column (review 2026-11-28, item 1: they were counted
-           only against tags some known-tag read had): refused
-  mixedtag 8 reads of identifier 1 whose tag is known (210) on the live rows and a witness column elsewhere (review
-           round 2, item 1: those rows reached neither a key nor the unknown count on the exact path): refused
+  tagless  8 reads of identifier 1 whose tag is a committed column (counted not only against tags
+           some known-tag read has): refused
+  mixedtag 8 reads of identifier 1 whose tag is known (210) on the live rows and a witness column elsewhere
+           (those rows must reach a key or the unknown count on the exact path): refused
   forced   8 rows reading identifier 1 with a Boolean numerator that a constraint forces to zero on 4 of them:
            4 < L: accepted (with all 8 live: refused)
   table    a table tag (211) looked up 8 times without a numerator (padding rows count): 8 >= L: refused; 4 lookups
            accepted
   honest   the layer chips of tests/test_p2layer1 with the real limit p: accepted, the bounds logged
-Controls: FANOUT_CONTROL=1 (this code with the fan-out pass removed) and K8_CONTROL=1 (the code before the change,
-6518d47, which has no writer check: each circuit is given to layer.setup, which goes on to commit the fixed columns,
+Controls: FANOUT_CONTROL=1 (this code with the fan-out pass removed) and K8_CONTROL=1 (run on a tree without the
+writer check: each circuit is given to layer.setup, which goes on to commit the fixed columns,
 and stops there without a GPU): every circuit accepted.
 Host only:  CUDA_VISIBLE_DEVICES= ZK_HASH=poseidon2 python -m tests.test_fanout"""
 import os
@@ -209,7 +210,7 @@ def run():
 
 
 def random_counts(n=150, seed=0):
-    """The fan-out counts against a direct count (review 2026-11-29 round 2, item 6): random read lookups of tag TAG
+    """The fan-out counts against a direct count: random read lookups of tag TAG
     with the numerator kinds of the Qwen chips (none; a known 0/1 column; a Boolean committed column gated by a known
     selector through (1 - sel) b = 0, as p2perm's bit; a Boolean committed column alone), known or committed
     identifiers, over several domains.  Expected: the per-tag bound = live rows (gated rows live where sel = 1), the

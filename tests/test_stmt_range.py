@@ -1,4 +1,4 @@
-"""Layer 2's statement check bounds every token by the vocabulary (zk/recur/stmtmap.py, 2026-11-22 audit): a
+"""Layer 2's statement check bounds every token by the vocabulary (zk/recur/stmtmap.py): a
 sequence with a prompt token or a target >= V (another client's, chosen by the server) has no valid hints.  The
 tiny model's V = 1024 is a power of two (its bit decomposition already bounds the tokens), so the check is
 exercised with the bound set to 900 on statements below it; run natively (the commitments, which need a

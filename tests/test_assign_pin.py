@@ -1,13 +1,13 @@
-"""The LogUp chunk assignment is pinned in layer 1 (docs/spec-2026-11-27-assign-pin.md; harness finding 2026-11-27).
+"""The LogUp chunk assignment is pinned in layer 1 (docs/zk/assignment-pin.md).
 
 A cheating prover sends an assignment message with its last byte changed (XOR 1) and keeps the honest assignment for
-its own bookkeeping, so the transcript absorbs the changed bytes and every later challenge is derived from them (the
-harness's `assign` fault). The main verifier rejects the proof. Checks, on tiny dense and MoE models:
+its own bookkeeping, so the transcript absorbs the changed bytes and every later challenge is derived from them.
+The main verifier rejects the proof. Checks, on tiny dense and MoE models:
   T1 forgery: the layer-1 witness of the cheating proof, built from the structure recorded on an honest proof of another
      statement, fails a constraint of the pinned domain (limb or words); the honest proof of the same statement passes.
   T2 coverage: with the pin removed, the record stops at the coverage check (the assignment message is read by the
      sponge alone).
-  Control (the code before the fix): with the pin and the coverage check removed, the cheating proof satisfies layer 1.
+  Control: with the pin and the coverage check removed, the cheating proof satisfies layer 1.
 Proofs on the GPU; the checks in a host-only subprocess (as scripts/l1_models.py). Run with ZK_HASH=poseidon2."""
 import os
 import pickle
@@ -65,8 +65,8 @@ def _prove(kind, d):
 
 
 def _check(f, mode):
-    """mode: pin (the fix), nopin (pin removed: the coverage check must stop the record), control (pin and coverage
-    check removed: the old code)."""
+    """mode: pin (this code), nopin (pin removed: the coverage check must stop the record), control (pin and coverage
+    check removed)."""
     from zk import ext, llm
     from zk.recur import trx, trxchip as X, p2chip as PC, algchip as AC
     from scripts import l1_models as L

@@ -40,7 +40,7 @@ def check(msgs, vdoms, vk, stmt):
 
 def main():
     doms, vdoms = build()
-    vk = layer.setup(doms, writer_check=False, **PCS)  # GLM finding F1 (docs/spec-2026-11-29-k8-qwen.md section 5): the BLAKE3 draw writer is refused by writers.check
+    vk = layer.setup(doms, writer_check=False, **PCS)  # the BLAKE3 draw writer is refused by writers.check
     stmt = layer.statement_cols(doms)
     tr = Transcript(layer.label(b"layer1", **PCS), D)
     layer.prove(tr, doms, **PCS)

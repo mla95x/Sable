@@ -740,7 +740,7 @@ DEV_SESSION = bool(int(os.environ.get("ZK_DEVSESSION", "1")))
 # middle layer (Proto.graph_layers): no Python per layer, kernels launched back to back.  Qwen2.5-32B,
 # 64 layers: 1x4K 133 -> 106 s, 4x4K 322 -> 310 s, 16K 503 -> 497 s; the capture costs ~1.5-2.2 s
 # once (8-layer 4x4K/16K proofs lose ~1 s).  ZK_GRAPH=0 disables it; ZK_GRAPHLOG=1 times capture and
-# replays (with syncs).  (Replaying the PCS passes P3-P5 the same way was tried: no gain, GPU-bound.)
+# replays (with syncs).  (Replaying the PCS passes P3-P5 the same way gives no gain: GPU-bound.)
 GRAPH = bool(int(os.environ.get("ZK_GRAPH", "1")))
 # one Merkle tree per size class for all of a layer's groups (gpcs.GPCS.merge): fewer paths per query
 MERGE_TREES = bool(int(os.environ.get("ZK_MERGE", "1")))
@@ -839,6 +839,14 @@ class domain_batch:
         return False
 
 
+def _qwen_rec(ctx):
+    """Whether ctx's transcript is the Qwen pipeline's recorder (classes of zk.recur): two verifier checks of the
+    GLM pipeline (R_blk's two-value check, mle_host's np.array) are traced by a recorder, so the Qwen recorder skips
+    them and its circuits keep the Qwen pipeline's bytes."""
+    tr = getattr(ctx, "tr", None)
+    return tr is not None and type(tr).__module__.startswith("zk.recur.")
+
+
 def R_blk(ctx, name, bmap=None, pre=None, post=None):
     """Route domain blocks to tensor blocks; pre/post extend the point."""
     def f(pt, vals):
@@ -854,6 +862,13 @@ def R_blk(ctx, name, bmap=None, pre=None, post=None):
             for b in range(vals.shape[1]):
                 tb_ = bmap(b)
                 if tb_ is not None:
+                    # domain blocks mapped to one tensor block claim the same value at the same point:
+                    # the verifier checks they agree (one claim then binds them all)
+                    # (not while the Qwen recorder traces the verifier: its layer-1 circuit records no such
+                    # comparison; the GLM recorder and plain verifiers check it)
+                    if not ctx.P and tb_ in d and not _qwen_rec(ctx) and \
+                            not np.array_equal(fred(np.asarray(d[tb_])), fred(np.asarray(vals[:, b]))):
+                        raise ValueError(f"{name}: block {tb_} claimed with two values")
                     d[tb_] = vals[:, b]
             ctx.claim(name, p, d)
     return f
@@ -909,7 +924,7 @@ def group_sum(src, dst, n):
 def mle_pub(ctx, closed, full):
     """A public column's MLE by its closed form (zk.mlepub); ZK_MLECHECK=1 also evaluates the full
     vector (full()) and checks they agree.  fred: a traced closed form (zk.recur.alg vocab_indicator_traced)
-    keeps its nodes; a plain copy resolved its zero entries to constants of the recorded proof (2026-11-22)."""
+    keeps its nodes; a plain copy would resolve its zero entries to constants of the recorded proof."""
     v = fred(np.asarray(closed(), dtype=np.int64))
     if os.environ.get("ZK_MLECHECK"):
         ref = np.asarray(full(), dtype=np.int64) % P
@@ -919,7 +934,9 @@ def mle_pub(ctx, closed, full):
 
 def mle_host(ctx, data, pt):
     """MLE of a public base vector (torch, length 2^k) at pt -> numpy (D,)."""
-    return np.asarray(ctx.G.mle(f32(data), pt), dtype=np.int64)
+    if _qwen_rec(ctx):                  # the Qwen recorder: np.asarray, as its layer-1 circuit records it
+        return np.asarray(ctx.G.mle(f32(data), pt), dtype=np.int64)
+    return np.array(ctx.G.mle(f32(data), pt), dtype=np.int64)      # np.array: traced by the GLM recursive verifier
 
 
 def pub_const_rows(ctx, vals_list):
@@ -947,8 +964,8 @@ def lz_scale(v, k):
         return Lz((d.to(torch.int64) * (int(k) % P) % P).to(torch.int32))
     a = np.asarray(v, dtype=np.int64)
     if a.ndim == 1 and a.shape[0] in (4, 8):
-        # through the field op, so the recursive verifier traces it: a plain product made the scaled claim a constant
-        # of the recorded proof (16K shapes, k = 2^-nbb != 1; 2026-11-23 audit)
+        # through the field op, so the recursive verifier traces it: a plain product would make the scaled claim a
+        # constant of the recorded proof (16K shapes, k = 2^-nbb != 1)
         from .fe import fe
         F = fe(a.shape[0])
         return np.array(F.smul(F.c(a), int(k) % P), dtype=np.int64)
@@ -3352,7 +3369,9 @@ class Proto:
             for gname in self.wgroups():
                 ctx.commit(gname)
             _pin_caps(ctx, self.wgroups())
-            if hasattr(tr, "pinned"):           # recorded (layer 1): the vocabulary, for layer 2's token range check
+            if hasattr(tr, "pinned") or (hasattr(tr, "sh") and hasattr(tr.sh, "pinned")):
+                # recorded (layer 1), by the Qwen recorder (zk.recur) or the GLM one (zk.recur_glm): the vocabulary,
+                # for layer 2's token range check
                 tr.vocab = int(self.M.cfg.V)
                 if self.theta:                  # the sampling values u have no source: they would be constants
                     raise ValueError("layer 1 records greedy proofs only (theta = 0)")
@@ -3367,12 +3386,18 @@ class Proto:
                 for gname in self.layer_groups(l):
                     ctx.commit(gname)
             ctx.commit("fin")
-            ctx.assign = logup.parse_assign(tr.send_bytes(None))
-            _pin_assign(tr, tr.pos - 1)
-            chunks = list(ctx.assign.values())
-            if chunks and (min(chunks) < 0 or max(chunks) >= len(chunks)):
-                raise ValueError("lookup chunk assignment: chunk index out of range")   # (at most one chunk per lookup)
-            n = 1 + max(chunks, default=-1)
+            ab = tr.send_bytes(None)
+            ctx.assign = logup.parse_assign(ab)
+            if _glm_rec(tr):                    # the GLM pipeline's recorder (zk.recur_glm): its pin and check
+                from .recur_glm import p2rec as p2g
+                p2g.pin_bytes(tr, ab)           # recorded (layer 1): the parsed assignment is circuit structure
+                n = logup.check_assign(ctx.assign)      # chunks 0..n-1, each used
+            else:                               # the Qwen pipeline (zk.recur), or no recording
+                _pin_assign(tr, tr.pos - 1)
+                chunks = list(ctx.assign.values())
+                if chunks and (min(chunks) < 0 or max(chunks) >= len(chunks)):
+                    raise ValueError("lookup chunk assignment: chunk index out of range")   # (at most one chunk per lookup)
+                n = 1 + max(chunks, default=-1)
             self.declare_mult(n)
             for i in range(n):
                 ctx.commit(f"mult{i}")
@@ -3729,21 +3754,35 @@ def check_sequence(policy, V, S, ng, x, y):
     """A client's own check of its sequence (prompt and reply tokens x, targets y): the policy's statement checks
     (vocabulary, stopping rule, G_max, context bound, fed-back tokens) on that sequence alone.  The recursion
     proves the main verifier's proof checks, but these are Python checks on the statement, which a client makes
-    natively on the sequence it holds (2026-11-22 audit).  Raises ValueError."""
+    natively on the sequence it holds.  Raises ValueError."""
     import types
     sh = types.SimpleNamespace(B=1, S=int(S), ng=int(ng), cfg=types.SimpleNamespace(V=int(V)))
     policy.check(sh, torch.as_tensor(np.asarray(x, dtype=np.int64).reshape(1, -1)),
                  torch.as_tensor(np.asarray(y, dtype=np.int64).reshape(1, -1)))
 
 
+def _glm_rec(tr):
+    """Whether tr is one of the GLM pipeline's recording transcripts (classes of zk.recur_glm, the GLM pipeline's
+    recursion package): the GLM recorder has its
+    own pin interface (p2rec.pin_bytes, pin_caps), the Qwen one (zk.recur) its own (pinned, pinned_h, assign_msg)."""
+    if not type(tr).__module__.startswith("zk.recur_glm."):     # (a Qwen run never imports the GLM recorder)
+        return False
+    from .recur_glm import p2rec as p2g
+    return isinstance(tr, p2g.P2RecTranscript)         # exactly where the GLM recorder's pin_bytes and pin_caps act
+
+
 def _pin_caps(ctx, gnames):
     """While the verifier is recorded (layer 1's circuit): the caps it digests below (the weight groups for C_W,
     the fixed tables) pinned to their values (p2chip words domain), so layer 1's circuit holds them as constants
-    of its verification key.  The digest comparison is Python, outside the trace: without the pins the caps were
-    free words of layer 1, and a main proof of other weights or tables passed layer 1 (2026-11-22 audit; the GLM
-    branch pins them the same way, p2rec.pin_caps)."""
-    from .recur import p2rec
+    of its verification key.  The digest comparison is Python, outside the trace: without the pins the caps would
+    be free words of layer 1, and a main proof of other weights or tables would pass layer 1 (the GLM
+    pipeline pins them the same way, p2rec.pin_caps)."""
     tr = ctx.pcs.tr
+    if _glm_rec(tr):                            # the GLM pipeline's recorder (zk.recur_glm): global message indices
+        from .recur_glm import p2rec as p2g     # (gpcs.cap_msgs), pins in the shared recording
+        p2g.pin_caps([b for g in gnames for b in ctx.pcs.cap_bytes(g)], [i for g in gnames for i in ctx.pcs.cap_msgs(g)])
+        return
+    from .recur import p2rec                    # the Qwen pipeline's recorder (zk.recur)
     if not isinstance(tr, p2rec.P2RecTranscript):
         return
     for g in gnames:
@@ -3755,9 +3794,9 @@ def _pin_caps(ctx, gnames):
 def _pin_assign(tr, i):
     """While the verifier is recorded (layer 1's circuit): the LogUp chunk assignment (message i) pinned to its recorded
     bytes. The verifier derives the number of multiplicity units and the lookup-to-chunk map from it in Python, so the
-    recorded circuit has that structure built in; without the pin its bytes were free words of layer 1 and a proof with
-    another assignment, which the verifier rejects, satisfied the circuit (harness 2026-11-27,
-    docs/spec-2026-11-27-assign-pin.md). The honest assignment is a function of the shape only (logup.Chunks)."""
+    recorded circuit has that structure built in; without the pin its bytes would be free words of layer 1 and a
+    proof with another assignment, which the verifier rejects, would satisfy the circuit
+    (docs/zk/assignment-pin.md). The honest assignment is a function of the shape only (logup.Chunks)."""
     from .recur import p2rec, trx
     if not isinstance(tr, p2rec.P2RecTranscript):
         if isinstance(tr, trx.RecTranscript):         # the BLAKE3 recording (development scripts): no pin there

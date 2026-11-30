@@ -92,6 +92,53 @@ void p2s_eval_par_c(int64_t t0, int64_t t1, const int64_t* src, const int64_t* a
     }
   }
 }
+// lev[t] = 1 + the largest lev of the permutations t reads (src, and alt where set) for t0 <= t < t1, in order
+// (permutations read only earlier ones): the dependency levels, for an evaluation order (p2s_eval_ord_c).
+void p2s_levels_c(int64_t t0, int64_t t1, const int64_t* src, const int64_t* alt, int32_t* lev) {
+  for (int64_t t = t0; t < t1; t++) {
+    int32_t m = 0;
+    for (int j = 0; j < 16; j++) {
+      int64_t r = src[16 * t + j];
+      if (r >= 0 && lev[r >> 4] > m) m = lev[r >> 4];
+      r = alt[16 * t + j];
+      if (r != INT64_MIN && r >= 0 && lev[r >> 4] > m) m = lev[r >> 4];
+    }
+    lev[t] = m + 1;
+  }
+}
+// p2s_eval_par_c over the n permutations ord[0 .. n) (a permutation of [t0, t1) in a topological order, e.g. by
+// level), thread k taking the blocks b with b % nth == k of that order: bit-identical, but a thread's next
+// permutation is rarely waiting (the layer-1 structure is ~45 long chains: in index order the threads wait).
+void p2s_eval_ord_c(int64_t t0, int64_t n, const int64_t* ord, const int64_t* src, const int64_t* alt,
+                    const uint8_t* bit, const uint32_t* ov, uint32_t* out, uint32_t* xin, int nth, int64_t blk,
+                    uint8_t* done) {
+  #pragma omp parallel num_threads(nth)
+  {
+    int k = omp_get_thread_num(), T = omp_get_num_threads();
+    for (int64_t b0 = (int64_t)k * blk; b0 < n; b0 += (int64_t)T * blk) {
+      int64_t b1 = b0 + blk < n ? b0 + blk : n;
+      for (int64_t i = b0; i < b1; i++) {
+        int64_t t = ord[i];
+        uint32_t s[16];
+        for (int j = 0; j < 16; j++) {
+          int64_t r = src[16 * t + j];
+          if (bit[t] && alt[16 * t + j] != INT64_MIN) r = alt[16 * t + j];
+          uint32_t v;
+          if (r >= 0) {
+            int64_t d = r >> 4;
+            if (d >= t0) while (!__atomic_load_n(&done[d], __ATOMIC_ACQUIRE)) __builtin_ia32_pause();
+            v = out[r];
+          } else v = ov[-1 - r];
+          xin[16 * t + j] = v;
+          s[j] = p2s_to_m(v);
+        }
+        p2s_perm(s);
+        for (int j = 0; j < 16; j++) out[16 * t + j] = p2s_from_m(s[j]);
+        __atomic_store_n(&done[t], 1, __ATOMIC_RELEASE);
+      }
+    }
+  }
+}
 #else
 void b3s_update_c(B3S* s, const uint8_t* d, uint64_t n) { b3s_update(s, d, n); }
 void b3s_digest_c(const B3S* s, uint8_t* out, uint64_t n) { b3s_digest(s, out, n); }

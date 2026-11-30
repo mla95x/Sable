@@ -3,11 +3,12 @@ compute the verification key, prove, verify, and report times and sizes.
 Usage: python -m scripts.layer1_big proof.pkl [out.pkl]  (proof as written by vsave: L, B, S, ngen, tokens,
 targets, cw, msgs).
 
-Legacy (BLAKE3 layer 1, not the Poseidon2 pipeline): layer.setup now refuses this circuit at its setup-time writer
-check (GLM finding F1: trxchip's draw writer has a committed identifier component; docs/spec-2026-11-29-k8-qwen.md
-section 5), so this script stops at setup until that writer is re-keyed."""
+Legacy (BLAKE3 layer 1, not the Poseidon2 pipeline): layer.setup refuses this circuit at its setup-time writer
+check (trxchip's draw writer has a committed identifier component; docs/zk/setup-checks.md), so this script stops at
+setup until that writer is re-keyed."""
 import copy
 import gc
+import os
 import pickle
 import resource
 import sys
@@ -18,7 +19,7 @@ from zk import model as mdl, llm, ext, kern
 from zk.transcript import Transcript
 from zk.recur import trx, big, layer
 
-MODEL = "/mnt/filesystem-f9/llm_sumcheck_qwen32b_FO.pt"
+MODEL = os.environ.get("SABLE_FO_MODEL", "llm_sumcheck_qwen32b_FO.pt")     # the F_O model file (scripts/paths.py)
 
 
 def log(*a):
