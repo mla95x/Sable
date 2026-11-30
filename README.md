@@ -83,6 +83,16 @@ The pipeline starts from a main proof saved with Poseidon2:
 
 The script that ran these steps for the paper's measurements is `results/zk-campaigns/q18/bin/job.sh`.
 
+### Known issues
+
+- **GLM-5.3-Flash refuses some non-text inputs.** The GLM main prover refuses an input on which a
+  linear-attention (KDA) layer's decay-logit shift would exceed its wrap-free bound; 4,096 uniformly random
+  token ids at 1x4K are refused this way, while every WikiText-2 window proved or evaluated passes. The
+  refusal comes before any proof is made, so soundness is unaffected. The Qwen pipeline has no such layer.
+- **Cold starts on the eight-GPU machine.** The first proofs in a freshly created worktree failed the
+  prover's own consistency checks under load and passed when rerun (completeness only: the verifier rejects
+  such proofs). Run one warm-up proof after creating a worktree.
+
 ---
 
 The rest of this README describes Sable 1.0.0, on which zk-Sable is built.
