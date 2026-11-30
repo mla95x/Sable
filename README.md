@@ -17,7 +17,7 @@ sumcheck and a hiding commitment). No circuit verifies the final layer, so it ha
 zero knowledge does not depend on Poseidon2. The design notes and soundness reviews of the recursion are
 in [`docs/zk/`](docs/zk/).
 
-paper: paper/zk-sable.pdf (to be added)
+paper: paper/zk-sable.pdf
 
 ### Results
 
