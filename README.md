@@ -229,6 +229,8 @@ Run the full test suite on tiny models, including forgery tests that must be rej
 
     pytest                      # or one process per file: python -m tests.<name>
 
+See [RTX 5090 on WSL2](docs/hardware/rtx-5090-wsl2.md) for Sable 1.0.0 small-model validation.
+
 ## Proving a real model
 
 1. Download a supported checkpoint, then quantize it into an F_O model file. The quantization is
