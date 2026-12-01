@@ -83,12 +83,23 @@ The pipeline starts from a main proof saved with Poseidon2:
 
 The script that ran these steps for the paper's measurements is `results/zk-campaigns/q18/bin/job.sh`.
 
+### GLM-5.3-Flash
+
+The GLM pipeline runs on eight GPUs. Its code is in `zk/glm*.py`, `zk/recur_glm/` and the `scripts/*_glm.py`
+copies of the scripts above; `scripts/glmserve.py` proves requests end to end at one shape and documents its
+arguments. The checkpoint directory is read from `SABLE_GLM_REF_MODEL` (default `models/GLM-5.3-Flash`).
+The forked transcripts and parameters of the GLM proofs are in [`docs/zk/glm-forks.md`](docs/zk/glm-forks.md),
+and the measured runs in [`results/zk-campaigns/glm/`](results/zk-campaigns/glm/).
+
 ### Known issues
 
-- **GLM-5.3-Flash refuses some non-text inputs.** The GLM main prover refuses an input on which a
-  linear-attention (KDA) layer's decay-logit shift would exceed its wrap-free bound; 4,096 uniformly random
-  token ids at 1x4K are refused this way, while every WikiText-2 window proved or evaluated passes. The
-  refusal comes before any proof is made, so soundness is unaffected. The Qwen pipeline has no such layer.
+- **GLM-5.3-Flash refuses some non-text inputs.** Two were found at 1x4K. For 4,096 uniformly random token
+  ids, a wrap-free bound check in the first linear-attention (KDA) layer stops the main prover (decay-logit
+  shift 23 against a bound of 18). For one common token (" the") repeated 4,096 times, a quantization
+  exponent in a latent-attention (MLA) layer exceeds its range. A repeated rare token, a cycle of 16 common
+  words, a Python source file and the WikiText-2 windows are provable, with a margin of 4 on the tightest KDA
+  check. The refusals come before any proof is made, so soundness is unaffected. The Qwen pipeline has
+  neither layer type.
 - **Cold starts on the eight-GPU machine.** The first proofs in a freshly created worktree failed the
   prover's own consistency checks under load and passed when rerun (completeness only: the verifier rejects
   such proofs). Run one warm-up proof after creating a worktree.
