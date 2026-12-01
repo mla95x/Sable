@@ -10,11 +10,11 @@
   SABLE_DATA         optional cache root for the evaluation datasets (WikiText-2, MMLU, GSM8K): dataset
                      NAME is cached in $SABLE_DATA/datasets_NAME.  If unset, the `datasets` default cache.
 
-The F_O calibration corpus is docs/spec/corrected.tex (the quantizer uses its first 1,024 tokens)."""
+The F_O calibration corpus is docs/spec/calibration_corpus.txt (the quantizer uses its first 1,024 tokens)."""
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CALIB_CORPUS = os.path.join(ROOT, "docs", "spec", "corrected.tex")
+CALIB_CORPUS = os.path.join(ROOT, "docs", "spec", "calibration_corpus.txt")
 # SABLE_ARCH: the Hugging Face repository of the model (one of zk.model.ARCHS); Qwen2.5-32B-Instruct by default
 HF_REPO = os.environ.get("SABLE_ARCH", "Qwen/Qwen2.5-32B-Instruct")
 

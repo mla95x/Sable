@@ -34,7 +34,7 @@ import torch
 from scripts import paths
 
 CHUNK = int(os.environ.get("Q17_CHUNK", "2048"))
-PG19 = "/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/*/data/*.parquet"
+PG19 = os.environ.get("SABLE_PG19_GLOB", "/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/*/data/*.parquet")
 
 
 def log(msg):

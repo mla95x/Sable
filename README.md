@@ -85,9 +85,13 @@ The script that ran these steps for the paper's measurements is `results/zk-camp
 
 ### GLM-5.3-Flash
 
-The GLM pipeline runs on eight GPUs. Its code is in `zk/glm*.py`, `zk/recur_glm/` and the `scripts/*_glm.py`
-copies of the scripts above; `scripts/glmserve.py` proves requests end to end at one shape and documents its
-arguments. The checkpoint directory is read from `SABLE_GLM_REF_MODEL` (default `models/GLM-5.3-Flash`).
+The GLM pipeline runs on eight GPUs and needs the `glm` extra (`pip install -e .[eval,glm]`). Its code is in
+`zk/glm*.py`, `zk/recur_glm/`, the `scripts/*_glm.py` copies of the scripts above and the `scripts_glm_*.py`
+modules at the top level (model loading, WikiText-2 tokens, accuracy and perplexity). `scripts/glmserve.py`
+proves requests end to end at one shape and documents its arguments. The checkpoint directory is read from
+`SABLE_GLM_REF_MODEL` (default `models/GLM-5.3-Flash`). The calibration stream and the prompts are WikiText-2
+tokens of the dataset revision used in the measured runs, fetched once into the Hugging Face cache or read
+from `SABLE_WIKI_PARQUET`.
 The forked transcripts and parameters of the GLM proofs are in [`docs/zk/glm-forks.md`](docs/zk/glm-forks.md),
 and the measured runs in [`results/zk-campaigns/glm/`](results/zk-campaigns/glm/).
 
@@ -343,7 +347,7 @@ configuration measured in the paper.
 | `tests/` | unit, end-to-end and forgery tests on tiny models |
 | `scripts/` | quantization, benchmarks and accuracy (`scripts/paths.py` resolves the inputs) |
 | `costmodel/` | the analytical cost model the prover is measured against |
-| `docs/spec/corrected.tex` | an early design specification of the system; its first 1,024 tokens are the F_O calibration text |
+| `docs/spec/calibration_corpus.txt` | the F_O calibration text, an early design specification of the system kept byte for byte (the quantizer uses its first 1,024 tokens) |
 | `paper/sable.pdf` | the paper |
 
 ## Citation
