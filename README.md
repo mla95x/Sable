@@ -278,6 +278,54 @@ The kernels are generated per shape and compiled on first use. With an empty cac
 spends about 25 minutes compiling. Compiled kernels are cached in `~/.cupy/kernel_cache` (or
 `CUPY_CACHE_DIR`; several GB) and reused by later runs.
 
+### Verify from a model registry bundle
+
+The optional CPU entry point verifies a main proof using a trusted bundle in place of a full model
+checkpoint. zk-Sable per-client proofs already verify without weights. A model publisher or auditor
+can export the bundle offline from its own quantized checkpoint. Export uses CUDA to recompute the
+commitments and prints the bundle's SHA-256 digest. The bundle records the transcript hash,
+Merkle hash, commitment parameters and proof layout settings. Verification rejects a bundle
+whose settings do not match the running process. Use the same settings when exporting the bundle,
+generating the proof and verifying it. Bundles made before these fields were added must be re-exported.
+
+```bash
+python -m scripts.verify_cpu --export-bundle model_FO.pt registry.json --batch 1 --context 4096 --generated 16
+```
+
+The verifier pins the expected digest from the model release or independently rebuilds the bundle.
+Build `expected.json` from the request and reply you want to verify. Each `tokens` row joins the prompt
+with all but the final generated token. Each `targets` row contains the complete reply. The export
+above expects one row with 4,081 prompt tokens and 16 generated tokens.
+
+Save the token IDs from that request and reply as JSON arrays in `prompt_ids.json` and
+`reply_ids.json`.
+
+```python
+import json
+from pathlib import Path
+
+prompt = json.loads(Path("prompt_ids.json").read_text())
+reply = json.loads(Path("reply_ids.json").read_text())
+if len(prompt) != 4081 or len(reply) != 16:
+    raise ValueError("expected 4081 prompt tokens and 16 reply tokens")
+statement = {"tokens": [prompt + reply[:-1]], "targets": [reply]}
+Path("expected.json").write_text(json.dumps(statement), encoding="utf-8")
+```
+
+If the request used a nonzero client nonce, add `nonce` to the statement as a 32-byte hex value.
+The `.proof` file uses the existing `zk.proofio` format.
+
+```bash
+CUDA_VISIBLE_DEVICES= python -m scripts.verify_cpu --verify-bundle registry.json reply.proof expected.json \
+    --bundle-sha256 "$EXPECTED_REGISTRY_SHA256"
+```
+
+Version 1 bundles cover one dense model and proof shape with the default greedy policy, zero
+transcript salt, and default commitment parameters. Batch size, context length, and generated length
+must be powers of two. Context must be at least 128 tokens, and generated length cannot exceed it.
+Verification runs on the host and uses the existing Python dependencies, including CuPy, and `g++`.
+The existing local benchmark command can also verify proofs with a checkpoint.
+
 ## Reproducing the paper
 
 | Paper section | Command |
