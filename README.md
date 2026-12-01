@@ -1,6 +1,6 @@
 # Sable
 
-## zk-Sable (release 2.0.0 draft)
+## zk-Sable (release 2.0.0)
 
 zk-Sable adds per-client zero-knowledge proofs to Sable. A server proves one batch of B sequences with a
 Sable main proof (117 to 540 MiB), then compresses it by recursion into one proof per client of about
@@ -348,11 +348,20 @@ configuration measured in the paper.
 
 ## Citation
 
-    @misc{sable2026,
+    @misc{zksable2026,
       author = {Tomer Solberg},
-      title  = {Sable: A Small-Field Sumcheck Argument for Bit-Exact Inference of Large Language Models},
+      title  = {zk-Sable: Per-Client Zero-Knowledge Proofs of Batched, Bit-Exact LLM Inference with Open Weights},
       year   = {2026},
       note   = {\url{https://github.com/moonmath-ai/Sable}}
+    }
+
+    @misc{sable2026,
+      author        = {Tomer Solberg},
+      title         = {Sable: A Small-Field Sumcheck Argument for Bit-Exact Inference of Large Language Models},
+      year          = {2026},
+      eprint        = {2611.14083},
+      archivePrefix = {arXiv},
+      note          = {\url{https://github.com/moonmath-ai/Sable}}
     }
 
 ## Acknowledgements
