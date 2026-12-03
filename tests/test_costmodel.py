@@ -11,8 +11,8 @@ does a bare ``import costmodel as cm``. Importing them as the ``costmodel``
 namespace package from the repo root would bind the wrong module, so this
 file puts costmodel/ first on sys.path and imports both modules by bare
 name, mirroring how the scripts run.
-
 The exact values pinned here are the spec's published constants
+
 (KoalaBear field, LogUp chunking, query counts). If the model changes,
 these tests SHOULD fail -- update the values and the paper together.
 """
@@ -31,7 +31,9 @@ import costmodel_blackwell as cb
 
 TINY = cm.Model("tiny", 1e6, 1e6, 2, 64, 256, 4, 2, d_h=64, V=1024)
 LLAMA8 = cm.MODELS[0]  # Llama 3.1 8B
-GLM = cm.MODELS[-1]  # GLM-5.3-Flash
+# Look the spec GLM up by name: main (2.0.0) appends a second,
+# deployed "GLM-5.3-Flash*" entry, so MODELS[-1] is no longer this one.
+GLM = next(m for m in cm.MODELS if m.name == "GLM-5.3-Flash")
 
 
 @pytest.fixture(autouse=True)
@@ -174,16 +176,24 @@ class TestModel:
         assert m.extra == {}
 
     def test_models_list(self):
-        assert len(cm.MODELS) == 6
-        assert [m.name for m in cm.MODELS] == [
+        # Presence, not exact count/order: main adds models (e.g. the
+        # deployed "GLM-5.3-Flash*" in 2.0.0) without breaking these tests.
+        names = {m.name for m in cm.MODELS}
+        assert {
             "Llama 3.1 8B",
             "Qwen2.5-32B",
             "Mixtral-8x7B",
             "Llama 3.1 70B",
             "Llama 3.1 405B",
             "GLM-5.3-Flash",
-        ]
-        assert [m.kind for m in cm.MODELS] == ["dense"] * 5 + ["glm"]
+        } <= names
+        kinds = {m.name: m.kind for m in cm.MODELS}
+        assert kinds["Llama 3.1 8B"] == "dense"
+        assert kinds["Qwen2.5-32B"] == "dense"
+        assert kinds["Mixtral-8x7B"] == "dense"
+        assert kinds["Llama 3.1 70B"] == "dense"
+        assert kinds["Llama 3.1 405B"] == "dense"
+        assert kinds["GLM-5.3-Flash"] == "glm"
         assert GLM.extra == {"n_kda": 34, "n_sparse": 11}
 
 
