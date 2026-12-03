@@ -11,8 +11,8 @@ does a bare ``import costmodel as cm``. Importing them as the ``costmodel``
 namespace package from the repo root would bind the wrong module, so this
 file puts costmodel/ first on sys.path and imports both modules by bare
 name, mirroring how the scripts run.
-The exact values pinned here are the spec's published constants
 
+The exact values pinned here are the spec's published constants
 (KoalaBear field, LogUp chunking, query counts). If the model changes,
 these tests SHOULD fail -- update the values and the paper together.
 """
