@@ -1,0 +1,170 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+  fo 1/145 ppl=3.5056 5s
+  fo 2/145 ppl=2.6525 8s
+  fo 3/145 ppl=2.8144 11s
+  fo 4/145 ppl=3.3815 14s
+  fo 5/145 ppl=3.7385 17s
+  fo 6/145 ppl=3.7379 21s
+  fo 7/145 ppl=3.5525 24s
+  fo 8/145 ppl=3.7026 27s
+  fo 9/145 ppl=3.8976 30s
+  fo 10/145 ppl=4.1392 33s
+  fo 11/145 ppl=4.3194 36s
+  fo 12/145 ppl=4.4907 39s
+  fo 13/145 ppl=4.4996 42s
+  fo 14/145 ppl=4.6442 45s
+  fo 15/145 ppl=4.7288 49s
+  fo 16/145 ppl=4.8286 52s
+  fo 17/145 ppl=4.9660 55s
+  fo 18/145 ppl=5.0301 58s
+  fo 19/145 ppl=5.0983 61s
+  fo 20/145 ppl=5.0491 64s
+  fo 21/145 ppl=4.9770 67s
+  fo 22/145 ppl=4.9695 70s
+  fo 23/145 ppl=4.9413 73s
+  fo 24/145 ppl=4.9111 76s
+  fo 25/145 ppl=4.9112 80s
+  fo 26/145 ppl=4.8894 83s
+  fo 27/145 ppl=4.9791 86s
+  fo 28/145 ppl=5.1103 89s
+  fo 29/145 ppl=5.1814 92s
+  fo 30/145 ppl=5.1164 95s
+  fo 31/145 ppl=5.0623 98s
+  fo 32/145 ppl=5.0218 101s
+  fo 33/145 ppl=4.9660 104s
+  fo 34/145 ppl=4.9930 107s
+  fo 35/145 ppl=5.0031 111s
+  fo 36/145 ppl=5.0269 114s
+  fo 37/145 ppl=5.0045 117s
+  fo 38/145 ppl=4.9692 120s
+  fo 39/145 ppl=4.9447 123s
+  fo 40/145 ppl=4.8996 126s
+  fo 41/145 ppl=4.8787 129s
+  fo 42/145 ppl=4.9054 132s
+  fo 43/145 ppl=4.9650 135s
+  fo 44/145 ppl=5.0681 139s
+  fo 45/145 ppl=5.1320 142s
+  fo 46/145 ppl=5.1329 145s
+  fo 47/145 ppl=5.1365 148s
+  fo 48/145 ppl=5.1955 151s
+  fo 49/145 ppl=5.2477 154s
+  fo 50/145 ppl=5.2633 157s
+  fo 51/145 ppl=5.3115 160s
+  fo 52/145 ppl=5.3265 163s
+  fo 53/145 ppl=5.3270 166s
+  fo 54/145 ppl=5.3226 170s
+  fo 55/145 ppl=5.3098 173s
+  fo 56/145 ppl=5.3102 176s
+  fo 57/145 ppl=5.2875 179s
+  fo 58/145 ppl=5.2614 182s
+  fo 59/145 ppl=5.2615 185s
+  fo 60/145 ppl=5.2591 188s
+  fo 61/145 ppl=5.2770 191s
+  fo 62/145 ppl=5.3016 194s
+  fo 63/145 ppl=5.3368 197s
+  fo 64/145 ppl=5.3852 201s
+  fo 65/145 ppl=5.3800 204s
+  fo 66/145 ppl=5.3831 207s
+  fo 67/145 ppl=5.4071 210s
+  fo 68/145 ppl=5.4172 213s
+  fo 69/145 ppl=5.4241 216s
+  fo 70/145 ppl=5.4335 219s
+  fo 71/145 ppl=5.4233 222s
+  fo 72/145 ppl=5.4258 226s
+  fo 73/145 ppl=5.4567 229s
+  fo 74/145 ppl=5.4926 232s
+  fo 75/145 ppl=5.5070 235s
+  fo 76/145 ppl=5.5071 238s
+  fo 77/145 ppl=5.5132 241s
+  fo 78/145 ppl=5.5137 244s
+  fo 79/145 ppl=5.5107 247s
+  fo 80/145 ppl=5.5338 250s
+  fo 81/145 ppl=5.5338 253s
+  fo 82/145 ppl=5.5407 257s
+  fo 83/145 ppl=5.5301 260s
+  fo 84/145 ppl=5.5208 263s
+  fo 85/145 ppl=5.5184 266s
+  fo 86/145 ppl=5.5197 269s
+  fo 87/145 ppl=5.5171 272s
+  fo 88/145 ppl=5.5146 275s
+  fo 89/145 ppl=5.5318 278s
+  fo 90/145 ppl=5.5388 281s
+  fo 91/145 ppl=5.5458 284s
+  fo 92/145 ppl=5.6005 288s
+  fo 93/145 ppl=5.6544 291s
+  fo 94/145 ppl=5.6817 294s
+  fo 95/145 ppl=5.7137 297s
+  fo 96/145 ppl=5.7466 300s
+  fo 97/145 ppl=5.7651 303s
+  fo 98/145 ppl=5.7980 306s
+  fo 99/145 ppl=5.8010 309s
+  fo 100/145 ppl=5.8116 312s
+  fo 101/145 ppl=5.7902 316s
+  fo 102/145 ppl=5.7402 319s
+  fo 103/145 ppl=5.6832 323s
+  fo 104/145 ppl=5.6190 326s
+  fo 105/145 ppl=5.5604 330s
+  fo 106/145 ppl=5.5189 333s
+  fo 107/145 ppl=5.5186 337s
+  fo 108/145 ppl=5.5280 340s
+  fo 109/145 ppl=5.5266 343s
+  fo 110/145 ppl=5.5302 346s
+  fo 111/145 ppl=5.5296 349s
+  fo 112/145 ppl=5.5242 353s
+  fo 113/145 ppl=5.5204 356s
+  fo 114/145 ppl=5.5214 360s
+  fo 115/145 ppl=5.5414 363s
+  fo 116/145 ppl=5.5488 367s
+  fo 117/145 ppl=5.5634 370s
+  fo 118/145 ppl=5.5680 373s
+  fo 119/145 ppl=5.5746 376s
+  fo 120/145 ppl=5.5827 379s
+  fo 121/145 ppl=5.5968 382s
+  fo 122/145 ppl=5.5975 385s
+  fo 123/145 ppl=5.5947 388s
+  fo 124/145 ppl=5.5931 391s
+  fo 125/145 ppl=5.5997 395s
+  fo 126/145 ppl=5.6132 398s
+  fo 127/145 ppl=5.6213 401s
+  fo 128/145 ppl=5.6273 404s
+  fo 129/145 ppl=5.6275 407s
+  fo 130/145 ppl=5.6306 410s
+  fo 131/145 ppl=5.6307 413s
+  fo 132/145 ppl=5.6345 416s
+  fo 133/145 ppl=5.6253 419s
+  fo 134/145 ppl=5.6170 422s
+  fo 135/145 ppl=5.6192 426s
+  fo 136/145 ppl=5.6194 429s
+  fo 137/145 ppl=5.6078 432s
+  fo 138/145 ppl=5.5959 435s
+  fo 139/145 ppl=5.5901 438s
+  fo 140/145 ppl=5.6049 441s
+  fo 141/145 ppl=5.6247 444s
+  fo 142/145 ppl=5.6152 447s
+  fo 143/145 ppl=5.5860 450s
+  fo 144/145 ppl=5.5637 453s
+  fo 145/145 ppl=5.5798 457s
+RESULT {"name": "fo", "windows": 145, "tokens": 296815, "ppl": 5.5798067280571235, "top1": 0.6039081582804103, "seconds": 456.6019253730774}
+	Command being timed: "python -m scripts.acc_attribution <home>/zkbench/acc/wiki fo"
+	User time (seconds): 467.42
+	System time (seconds): 22.95
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:23.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 35428840
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1892
+	Minor (reclaiming a frame) page faults: 8832759
+	Voluntary context switches: 10873
+	Involuntary context switches: 2297
+	Swaps: 0
+	File system inputs: 755000
+	File system outputs: 5528
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

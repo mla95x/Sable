@@ -1,0 +1,29 @@
+  mmlu 16/480 acc=0.7500 9s
+  mmlu 32/480 acc=0.6562 40s
+  mmlu 48/480 acc=0.6458 106s
+  mmlu 64/480 acc=0.6719 172s
+  mmlu 80/480 acc=0.6875 247s
+Command terminated by signal 15
+	Command being timed: "python -m scripts.acc fo mmlu 480"
+	User time (seconds): 320.44
+	System time (seconds): 17.62
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:37.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 31668456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 7875809
+	Voluntary context switches: 3566
+	Involuntary context switches: 1304
+	Swaps: 0
+	File system inputs: 48
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

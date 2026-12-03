@@ -1,0 +1,21 @@
+== start 2026-11-24 22:10:28 commit 732f46b fo 837c0afa6e122a62
+2026-11-24 22:10:53 wiki_fo start
+2026-11-24 22:19:16 wiki_fo exit 0
+2026-11-24 22:19:16 wiki_bf16 start
+2026-11-24 22:26:47 wiki_bf16 exit 0
+2026-11-24 22:26:47 mmlu_fo start
+2026-11-25 00:37:17 mmlu_fo exit 1
+2026-11-25 00:37:17 gsm8k_fo start
+2026-11-25 00:37:49 gsm8k_fo exit 143
+== (void: written by run.sh after gsm8k was stopped for a GPU conflict; not done) 2026-11-25 00:37:49
+== start 2026-11-25 00:38:01 commit 1ef081f fo 837c0afa6e122a62
+2026-11-25 01:03:56 mmlu_fo start
+2026-11-25 02:26:58 mmlu_fo exit 1
+2026-11-25 02:26:58 gsm8k_fo start
+2026-11-25 02:53:17 gsm8k_fo exit 0
+2026-11-25 02:53:17 not done: mmlu_fo
+== note 2026-11-25 02:54:40 mmlu_fo exit 1 = own OOM on the longest prompts (93.8 GiB in-process; (B+1)S^2 cap does not bound the B*S MLP tensors on a 95 GiB GPU); resume with ACC_S2=3e7
+== start 2026-11-25 02:54:40 commit 1ef081f fo 837c0afa6e122a62
+2026-11-25 02:55:05 mmlu_fo start
+2026-11-25 03:27:52 mmlu_fo exit 0
+== DONE 2026-11-25 03:27:52

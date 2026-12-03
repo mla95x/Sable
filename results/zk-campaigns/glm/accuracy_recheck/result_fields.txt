@@ -1,0 +1,7 @@
+Per-window field comparison, earlier run (wt-acc results/glm_ckpt_fo_wikifull.json, 705e2f6) vs the recheck on 2f61cc3
+(result.txt's 'identical records 0' compares whole records: the earlier records carry a 4th field, the argmax
+ token list, which the recheck does not store; the three fields both runs store are compared here)
+NLL sum: equal in 141 / 141 windows, max |diff| 0.0
+scored tokens: equal in 141 / 141 windows, max |diff| 0
+top-1 correct: equal in 141 / 141 windows, max |diff| 0
+record lengths: earlier [4], recheck [3]

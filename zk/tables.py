@@ -36,7 +36,8 @@ STAR8, STAR9, POW, SR, RSQ, RECIP, SILU, EXP, NPOW, EXPT, SRA, RTEXP = range(25,
 POW_OFF = 16
 RSQ_LO = 1 << 14
 RECIP_NUM = 1 << 32
-DYN0 = 64
+DYN0 = 64      # the Qwen pipeline's; a layout sets its own (Layout(dyn0=...), set_layout):
+                # the GLM pipeline's tables (gtables.py) use 128, so each pipeline keeps its tuples
 NV = 6
 LOG_ROWS = 26
 SR_KMIN, SR_KMAX = -16, 24
@@ -77,33 +78,63 @@ def npow_row(E):
 
 
 class Layout:
-    """(tag -> (base row, lo, size))."""
+    """(tag -> (base row, lo, size)).  sizes overrides the sizes of the standard tags (0 drops
+    a tag); extra appends (tag, lo, size) entries (model-specific tables, e.g. gtables.py)."""
 
-    def __init__(self):
+    def __init__(self, sizes=None, extra=(), log_rows=None, dyn0=None):
         self.ent = {}
+        self.log_rows = LOG_ROWS if log_rows is None else log_rows
+        self.dyn0 = DYN0 if dyn0 is None else dyn0      # the first dynamic tag of this layout's pipeline
         off = 0
         for k in range(25):
             self.ent[k] = (off, 0, 1 << k)
             off += 1 << k
-        for tag, lo, size in ((STAR8, 0, 255), (STAR9, 0, 361), (POW, 0, 31 + POW_OFF),
-                              (SR, 0, SR_KMAX - SR_KMIN + 1), (RSQ, 0, (1 << 16) - RSQ_LO), (RECIP, 0, 1 << 15),
-                              (SILU, 0, (1 << 15) + 1), (EXP, 0, 1 << 23), (NPOW, 0, 31), (EXPT, 0, 1 << 24),
-                              (SRA, 0, SR_KMAX - SR_KMIN + 1), (RTEXP, 0, 1 << 16)):
+        std = ((STAR8, 0, 255), (STAR9, 0, 361), (POW, 0, 31 + POW_OFF),
+               (SR, 0, SR_KMAX - SR_KMIN + 1), (RSQ, 0, (1 << 16) - RSQ_LO), (RECIP, 0, 1 << 15),
+               (SILU, 0, (1 << 15) + 1), (EXP, 0, 1 << 23), (NPOW, 0, 31), (EXPT, 0, 1 << 24),
+               (SRA, 0, SR_KMAX - SR_KMIN + 1), (RTEXP, 0, 1 << 16))
+        for tag, lo, size in tuple((t, l, (sizes or {}).get(t, z)) for t, l, z in std) + tuple(extra):
+            assert tag < self.dyn0 and tag not in self.ent
+            if size == 0:
+                continue
             self.ent[tag] = (off, lo, size)
             off += size
         self.rows = off
-        assert off <= 1 << LOG_ROWS
+        assert off <= 1 << self.log_rows, (off, self.log_rows)
 
     def dev(self):
-        base = torch.zeros(DYN0, dtype=torch.int64)
-        lo = torch.zeros(DYN0, dtype=torch.int64)
-        size = torch.zeros(DYN0, dtype=torch.int64)
+        base = torch.zeros(self.dyn0, dtype=torch.int64)
+        lo = torch.zeros(self.dyn0, dtype=torch.int64)
+        size = torch.zeros(self.dyn0, dtype=torch.int64)
         for t, (b, l, s) in self.ent.items():
             base[t], lo[t], size[t] = b, l, s
         return base.to(_dev()), lo.to(_dev()), size.to(_dev())
 
 
 LAYOUT = Layout()
+
+
+def set_layout(L):
+    """Make L the global table layout (and its row count the multiplicity column size)."""
+    global LAYOUT, LOG_ROWS, _DEV, DYN0
+    LAYOUT, LOG_ROWS, _DEV, DYN0 = L, L.log_rows, None, L.dyn0
+
+
+def build_columns(values, device="cuda"):
+    """Columns (tag, v0..v5) of the global table from values: tag -> list of int tensors
+    (v0, v1, ...) of the tag's size (default for range tags: v0 = 0..2^k - 1)."""
+    N = 1 << LOG_ROWS
+    cols = [torch.zeros(N, dtype=torch.int32, device=device) for _ in range(NV + 1)]
+    for tag, (b, lo, size) in LAYOUT.ent.items():
+        vals = values.get(tag)
+        if vals is None:
+            assert tag < 25, f"no values for table tag {tag}"
+            vals = [torch.arange(size, device=device)]
+        cols[0][b:b + size] = tag
+        for i, v in enumerate(vals):
+            assert v.numel() == size, (tag, i, v.numel(), size)
+            cols[1 + i][b:b + size] = (v.to(device=device, dtype=torch.int64) % P).to(torch.int32)
+    return cols
 
 
 def build_table(exp_vals, silu_vals, samp_vals=None, router_vals=None):
@@ -271,16 +302,31 @@ def _mult_kernel(n, cols, lookups):
 _DEV = None
 
 
+def _static(dom):
+    return [i for i, (l, dy) in enumerate(zip(dom.lookups, dom.dyn)) if not dy and l[2] is None]
+
+
+def count_cols(dom):
+    """The columns count() reads: those of the static lookups' tags and first values."""
+    return set(k for i in _static(dom) for q in (dom.lookups[i][0], dom.lookups[i][1][0]) for k in q.vars())
+
+
 def count(dom, chunks, Tab):
-    """Add the static-table lookups of a domain (with data) into their chunks' multiplicities."""
+    """Add the static-table lookups of a domain (with data) into their chunks' multiplicities.  Column
+    data may be a callable (produced here, only for the columns read) or, for the others, None."""
     global _DEV
     if _DEV is None:
         _DEV = LAYOUT.dev()
-    idx = [i for i, (l, dy) in enumerate(zip(dom.lookups, dom.dyn)) if not dy and l[2] is None]
+    idx = _static(dom)
     if not idx:
         return
     total = dom.K << dom.n
-    cols = [Tab(c.data, c.kind, c.c, shared=c.shared) for c in dom.cols]
+    used = count_cols(dom)
+    for k in used:
+        if callable(dom.cols[k].data):
+            dom.cols[k].data = dom.cols[k].data()
+    pad = torch.zeros(1, dtype=torch.int32, device=_dev())          # a column the kernel does not read
+    cols = [Tab(c.data if k in used else pad, c.kind, c.c, shared=c.shared) for k, c in enumerate(dom.cols)]
     group = []
     for i in idx:
         if group and not chunks.fits(total):
@@ -316,7 +362,7 @@ def check_counts():
     errs = list(_ERRS)
     _ERRS.clear()
     allv = torch.stack([e for e, _, _ in errs]).cpu().tolist()
-    for e, (_, name, ls) in zip(allv, errs):
-        if e[0] or e[1]:
-            raise ValueError(f"domain {name}: lookup {ls[e[2]]} out of table (tag {e[3]}, v {e[4]}); "
-                             f"dynamic-tag hits {e[0]}, misses {e[1]}")
+    bad = [f"domain {name}: lookup {ls[e[2]]} out of table (tag {e[3]}, v {e[4]}); "
+           f"dynamic-tag hits {e[0]}, misses {e[1]}" for e, (_, name, ls) in zip(allv, errs) if e[0] or e[1]]
+    if bad:
+        raise ValueError(f"{len(bad)} domain(s) with lookups out of table:\n  " + "\n  ".join(bad))

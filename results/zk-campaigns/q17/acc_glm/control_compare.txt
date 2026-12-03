@@ -1,0 +1,3 @@
+q3: RESULT ppl 7.932986317212113 top1 0.54938598116672 (reference 7.932986317212113 0.54938598116672): equal; npz arrays {'preds': True, 'window_nll': True}: EQUAL
+a3b: RESULT ppl 8.618420345051701 top1 0.5539949126560315 (reference 8.618420345051701 0.5539949126560315): equal; npz arrays {'preds': True, 'window_nll': True}: EQUAL
+CONTROLS EQUAL

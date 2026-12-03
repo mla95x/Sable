@@ -1,4 +1,4 @@
-"""Cost model for the corrected spec (corrected.tex).
+"""Cost model for the design specification whose text is the calibration corpus (docs/spec/calibration_corpus.txt).
 
 Every projection in the spec is printed by this script. Units: H100-seconds
 (one H100 SXM at the stated efficiencies). Run: python3 costmodel.py
@@ -41,6 +41,9 @@ C_WOPEN = 2e-11
 TABLE_FIXED = 6 * 2**24  # table-side LogUp leaves and multiplicity commits
 # KDA tables: tau_qd, tau_lambda, tau_sig, tau_mul8, tau_dec, tau_SiLU8.
 TABLE_KDA = 2**24 + 2 * 2**23 + 2**21 + 2**20 + 2**17
+# Deployed GLM-5.3-Flash: tau_qd (40961 x 363), tau_dec, tau_mul8, SiLU16 (several scales),
+# exp over 2^24 differences, router sigmoid, mHC tables, epsilon tables.
+TABLE_GLM53 = 14.9e6 + 2**20 + 3.0e6 + 6 * 2**17 + 2**24 + 2**16 + 2**14
 # LogUp is sound only if no tuple can occur p times: lookups are split into
 # chunks of at most 2^30, each with its own multiplicities and table side.
 LOGUP_CHUNK = 2**30
@@ -74,11 +77,17 @@ G_BASE = {
     "samp":  (2, 5, 3),  # per (generated token, vocab id): logit + p
     "idx":   (15, 0, 15),  # selected index: 15 bits, each with b(1-b) = 0
     "bit":   (1, 0, 1),    # one Boolean address bit (expert or slot index)
+    # GLM-5.3-Flash as deployed (glm53_*, zk/glm_model.py)
+    "div":   (1, 3, 1),    # Div(a, s): quotient; remainder bounds and quotient range
+    "mix":   (4, 5, 3),    # mHC post-mix per stream element: limbs of X', carry, flag
+    "col":   (2, 3, 2),    # mHC collapse per channel: carry, rounding remainder
+    "limb":  (1, 2, 0),    # 12-bit limb split of a 24-bit value
 }
 # Multi-column range table T_R: one lookup per bound instead of two.
 G_TUPLE = dict(G_BASE, req=(1, 2, 2), reqs=(2, 2, 3), norm=(1, 2, 1),
                sr=(1, 2, 1), mul=(3, 5, 3), relu=(2, 3, 2), cmp=(2, 2, 4),
-               samp=(2, 3, 2))
+               samp=(2, 3, 2), div=(1, 2, 1), mix=(4, 4, 3), col=(2, 2, 2),
+               limb=(1, 1, 0))
 # Fused gadgets (Section 11.2).
 G_FUSED = dict(G_TUPLE,
                srq=(3, 2, 3),    # accumulator -> static saturating 8-bit
@@ -228,6 +237,109 @@ def glm_mixer_per_token(m: Model, layer: str, fused=False):
     return t
 
 
+# ------------------------------------------------ GLM-5.3-Flash as deployed
+# The checkpoint differs from the "GLM-5.3-Flash" row's assumptions (Section 3.5, 3.6):
+# 4 residual streams mixed by mHC (per-token Sinkhorn), KDA with the delta rule, MLA with
+# 64 heads x 256 (absorbed into a 512-dim latent), an indexer that pools 4 keys by a
+# softmax gate and selects 512 pools (2048 keys) plus the tail, and 3 dense layers.
+# Counts follow the integer function in zk/glm_model.py.
+GLM53_HC, GLM53_SINK = 4, 40                     # streams; Sinkhorn normalizations
+
+
+def glm53_hc_per_token(m: Model):
+    """One mHC sub-block (pre + post) per token."""
+    t = [0, 0, 0]
+    d, n = m.d, GLM53_HC
+    acc(t, "req", n * d); acc(t, "norm", n * d)    # norm of the flattened streams
+    acc(t, "reqs", (2 + n) * n)                    # 24 logits, 12-bit
+    acc(t, "lut", 2 * n + n * n)                   # pre, post, comb exponentials
+    acc(t, "div", GLM53_SINK * n * n)              # softmax + 39 Sinkhorn steps
+    acc(t, "limb", n * d)                          # 12-bit limbs of the streams
+    acc(t, "col", d)                               # collapse sum_i pre_i X_i
+    acc(t, "req", d); acc(t, "norm", d)            # the sub-block's RMSNorm
+    acc(t, "limb", d)                              # limbs of the sub-block output
+    acc(t, "mix", n * d)                           # X'_j = post_j y + sum_i comb_ij X_i
+    return t
+
+
+GLM53_KDA_LUT = (3 * 128                         # q~, k~ (query side), k~ (key side)
+                 + (4.5 + 3.5) * 128             # same-sub-chunk pairs (q, k)
+                 + 2 * 7.5 * 128                 # q and k versions per earlier sub-chunk
+                 + 120 + 2 * 128 + 16 + 128 + 16 + 1)   # G, q0 / k0, decays, k_end
+
+
+def glm53_mixer_per_token(m: Model, layer: str):
+    t = [0, 0, 0]
+    d, H = m.d, 64
+    w = H * 128
+    if layer == "kda":
+        acc(t, "reqs", 3 * w)                      # conv inputs, 12-bit static
+        acc(t, "sr", 3 * w); acc(t, "lut", 3 * w)  # conv output shift, SiLU (16-bit)
+        acc(t, "req", 2 * w); acc(t, "sr", 2 * w)  # q, k: 12-bit per head, unit vectors
+        acc(t, "req", 2 * 128)                     # f_a, g_a (rank 128)
+        acc(t, "reqs", 2 * w + H)                  # f_b, g_b, b logits
+        acc(t, "lut", 2 * w + H)                   # lambda, gate sigmoid, beta
+        acc(t, "lut", H * GLM53_KDA_LUT)           # decayed q / k versions and pairs
+        acc(t, "req", H * 128)                     # Requant8 of score rows (q and k sides)
+        acc(t, "sr", 2 * w); acc(t, "reqs", w)     # prediction P (aligned, saturated)
+        acc(t, "reqs", w)                          # pseudo-values U
+        acc(t, "sr", 2 * w)                        # output alignment
+        acc(t, "mul", w); acc(t, "sr", w); acc(t, "req", w)   # state per chunk element
+        acc(t, "commit", w)                        # H
+        acc(t, "req", w); acc(t, "norm", w)        # o_norm (with epsilon)
+        acc(t, "sr", w); acc(t, "req", w)          # head alignment, o_proj input
+    else:
+        acc(t, "req", 1536); acc(t, "norm", 1536)  # q_a and its RMSNorm
+        acc(t, "req", 512); acc(t, "sr", 512)      # latent, RMSNorm to a static scale
+        acc(t, "reqs", 64 * 512)                   # absorbed queries q~
+        acc(t, "reqs", 32 * 128 + 32 + 128)        # indexer q, head weights, gate logits
+        acc(t, "req", 2 * 128); acc(t, "sr", 128); acc(t, "reqs", 128)   # LayerNorm key
+        acc(t, "lut", 128); acc(t, "div", 128 / 4)  # pooling softmax, pooled key
+        acc(t, "req", 64 * 512)                    # N per (token, head)
+        acc(t, "req", 64 * 512)                    # o_proj input over the token row
+    acc(t, "sr", d)                                # O projection
+    return t
+
+
+def glm53_mlp_per_token(m: Model, moe: bool):
+    t = [0, 0, 0]
+    if moe:
+        acc(t, "reqs", 288); acc(t, "lut", 288); acc(t, "cmp", 288)    # router, top-8
+        acc(t, "bit", 8 * 9); acc(t, "div", 8)
+        f = 9 * 2048
+    else:
+        f = 12288
+    acc(t, "reqs", 2 * f); acc(t, "lut", f)        # gate (saturated) -> SiLU; up clamp
+    acc(t, "req", f)                               # up, 8-bit per row
+    acc(t, "req", f)                               # m = SiLU(g) up
+    if moe:
+        acc(t, "req", f)                           # router-scaled token row
+    acc(t, "sr", m.d)                              # down projection
+    return t
+
+
+def glm53_work(m: Model, S: int, B: int, relu_per_head=True):
+    """(committed, lookups, relation terms, MACs) of the deployed GLM-5.3-Flash."""
+    tot = [0.0, 0.0, 0.0]
+    L, n_kda, n_sp, n_dense = m.L, m.extra["n_kda"], m.extra["n_sparse"], 3
+    for f, n in ((glm53_hc_per_token(m), 2 * L), (glm53_mixer_per_token(m, "kda"), n_kda),
+                 (glm53_mixer_per_token(m, "mla"), n_sp), (glm53_mlp_per_token(m, False), n_dense),
+                 (glm53_mlp_per_token(m, True), L - n_dense)):
+        for i in range(3):
+            tot[i] += f[i] * n * S * B
+    cand = S * S / 8                               # causal complete pools
+    if relu_per_head:
+        acc(tot, "relu", n_sp * 32 * cand * B)
+    acc(tot, "cmp", n_sp * cand * B)
+    pools = sum_min_slots(S / 4, 512) * 4          # selected keys (4 per pool)
+    slots = pools + 1.5 * S                        # plus the tail (0..3 tokens)
+    acc(tot, "slot_h", n_sp * 64 * slots * B)
+    acc(tot, "bit", n_sp * pools / 4 * math.ceil(math.log2(max(2, S / 4))) * B)
+    acc(tot, "idx", n_sp * 65 * S * B)
+    macs = 2 * m.N_active * S * B + n_sp * 32 * 128 * cand * 2 * B + n_sp * 64 * slots * 1024 * B
+    return tot, macs
+
+
 def units_for(mode, prof):
     u = dict(MODES[mode])
     if prof["rate_half"]:
@@ -271,6 +383,11 @@ def proof_work(m: Model, S: int, G_out: int, B: int = 1, mode="P",
         acc(tot, "score", ents)
         acc(tot, "idx", m.L * m.n_h * S * B)            # row-maximum index
         macs += 2 * m.N_active * S * B + 2 * m.d_h * ents * 2
+    elif m.kind == "glm53":
+        t53, macs53 = glm53_work(m, S, B, relu_per_head)
+        for i in range(3):
+            tot[i] += t53[i]
+        macs += macs53
     else:
         n_kda, n_sp = m.extra["n_kda"], m.extra["n_sparse"]
         for layer, n in (("kda", n_kda), ("sparse", n_sp)):
@@ -291,7 +408,8 @@ def proof_work(m: Model, S: int, G_out: int, B: int = 1, mode="P",
             + n_sp * 64 * slots * 1024 * B
     acc(tot, "samp", m.V * G_out * B)
     C, Lk, R = tot
-    table_rows = (TABLE_FIXED + (TABLE_KDA if m.kind == "glm" else 0)) \
+    table_rows = (TABLE_FIXED + (TABLE_KDA if m.kind == "glm" else 0)
+                  + (TABLE_GLM53 if m.kind == "glm53" else 0)) \
         * (TUPLE_TABLE_ROWS if prof["tuple"] else 1)
     # Upper bound: every chunk beyond the first pays the largest table side.
     table_rows += MAX_TABLE[prof["tuple"]] * max(0, math.ceil(Lk / LOGUP_CHUNK) - 1)
@@ -436,13 +554,18 @@ MODELS = [
     Model("Llama 3.1 405B", 405e9, 405e9, 126, 16384, 53248, 128, 8),
     Model("GLM-5.3-Flash", 320e9, 18e9, 45, 4096, 9 * 2048, 64, 64, V=151552,
           kind="glm", extra=dict(n_kda=34, n_sparse=11)),
+    Model("GLM-5.3-Flash*", 320e9, 18e9, 45, 4096, 9 * 2048, 64, 64, V=154880,
+          kind="glm53", extra=dict(n_kda=34, n_sparse=11)),
 ]
+
+GLM_SPEC = next(m for m in MODELS if m.name == "GLM-5.3-Flash")
+GLM_ACT = next(m for m in MODELS if m.name == "GLM-5.3-Flash*")
 
 # ------------------------------------------------------------- machines
 # H100-equivalents of proving throughput.
 H100 = 1.0
 RTX_PER_CARD = 0.75          # band 0.5-1.2: bandwidth 0.53x, int ALU higher
-EPS_8 = {"dense": 0.80, "glm": 0.75}
+EPS_8 = {"dense": 0.80, "glm": 0.75, "glm53": 0.75}
 USD_PER_H100_HOUR = 2.50
 
 
@@ -673,7 +796,7 @@ def projections(prof, label):
 
 
 def glm_sweep(prof, label):
-    glm = MODELS[-1]
+    glm = GLM_SPEC
     n = node8("glm")
     print(f"\n== GLM context sweep, 8x RTX, Mode P, {label} ==")
     for S in (4096, 16384, 65536, 131072, 262144, 1 << 20):
@@ -683,8 +806,24 @@ def glm_sweep(prof, label):
               f"{fmt_t(w2/n):>8s} {S*n/w2:6.0f} tok/s")
 
 
+def glm53_sweep(prof, label):
+    """GLM-5.3-Flash as deployed (mHC, delta-rule KDA, MLA 64 x 256, k-pool indexer)."""
+    n = node8("glm53")
+    print(f"\n== GLM-5.3-Flash* (deployed architecture) context sweep, 8x RTX, Mode P, {label} ==")
+    for S in (4096, 16384, 65536, 131072):
+        w, info = proof_work(GLM_ACT, S, 512, prof=prof, breakdown=True)
+        w0, _ = proof_work(GLM_SPEC, S, 512, prof=prof)
+        print(f"S={S:7d} {fmt_t(w/n):>8s} {S*n/w:6.0f} tok/s  ({w/w0:.2f}x the spec row)  "
+              f"commit {info['committed'] / S:8.0f}/tok lookups {info['lookups'] / S:8.0f}/tok")
+    t = [glm53_hc_per_token(GLM_ACT), glm53_mixer_per_token(GLM_ACT, "kda"),
+         glm53_mixer_per_token(GLM_ACT, "mla"), glm53_mlp_per_token(GLM_ACT, True)]
+    print("  per token and layer (commit, lookups, rel): mHC x2", [round(2 * x) for x in t[0]],
+          "KDA", [round(x) for x in t[1]], "MLA (local)", [round(x) for x in t[2]],
+          "MoE", [round(x) for x in t[3]])
+
+
 def bills(prof, label):
-    glm = MODELS[-1]
+    glm = GLM_SPEC
     n = node8("glm")
     reqs = [(1024, 256), (8192, 512), (32768, 512), (131072, 1024)]
     print(f"\n== serving bills (with recursion), {label} ==")
@@ -770,11 +909,13 @@ if __name__ == "__main__":
                             proof_work(m, 16384, 512)[0], 2))
     glm_sweep(BASE, "BASE")
     glm_sweep(OPT, "OPT")
+    glm53_sweep(BASE, "BASE")
+    glm53_sweep(OPT, "OPT")
     bills(BASE, "BASE")
     bills(OPT, "OPT")
     print("\n== breakdown at 16K, Mode P ==")
     for prof, label in ((BASE, "BASE"), (OPT, "OPT")):
-        for m in (MODELS[0], MODELS[1], MODELS[-1]):
+        for m in (MODELS[0], MODELS[1], GLM_SPEC):
             _, info = proof_work(m, 16384, 512, prof=prof, breakdown=True)
             print(label, m.name, {k: round(v, 3) for k, v in info.items()
                                   if k in ("commit", "lookup", "rel", "forward",
@@ -785,8 +926,8 @@ if __name__ == "__main__":
           {m.name: proof_work(m, 16384, 512, prof=OPT)[1]["chunks"] for m in MODELS})
     n = node8("glm")
     print("\nweight claim reduction per proof + opening, 8xRTX, GLM:",
-          fmt_t(MODELS[-1].N_total * C_WRED / n), "+",
-          fmt_t(MODELS[-1].N_total * C_WOPEN / n),
+          fmt_t(GLM_SPEC.N_total * C_WRED / n), "+",
+          fmt_t(GLM_SPEC.N_total * C_WOPEN / n),
           " 405B:", fmt_t(405e9 * (C_WRED + C_WOPEN) / node8('dense')))
     for mode, prof in (("P", BASE), ("P", OPT)):
         print("queries", "rate 1/2" if prof["rate_half"] else "rate 1/4",

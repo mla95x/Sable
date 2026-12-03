@@ -1,0 +1,24 @@
+13:27:44 F_O loaded from <home>/zkbench/fo/llm_sumcheck_qwen32b_FO.pt in 40s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+13:27:50 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 6s
+13:28:03 fo wiki_4096 window 63/72: nll 7507.4953 (1.83333/token, ppl 6.2547) top1 0.6027 12.3s peak GPU 43.9 GiB
+13:28:15 fo wiki_4096 window 64/72: nll 7312.3851 (1.78569/token, ppl 5.9637) top1 0.5968 12.1s peak GPU 43.9 GiB
+13:28:28 fo wiki_4096 window 65/72: nll 6841.1991 (1.67062/token, ppl 5.3155) top1 0.5961 13.2s peak GPU 43.9 GiB
+13:28:40 fo wiki_4096 window 66/72: nll 7035.7302 (1.71813/token, ppl 5.5741) top1 0.6188 12.1s peak GPU 43.9 GiB
+13:28:52 fo wiki_4096 window 67/72: nll 5931.1765 (1.44839/token, ppl 4.2563) top1 0.6410 11.8s peak GPU 43.9 GiB
+13:29:05 fo wiki_4096 window 68/72: nll 6958.5314 (1.69928/token, ppl 5.4700) top1 0.6149 12.8s peak GPU 43.9 GiB
+13:29:17 fo wiki_4096 window 69/72: nll 5534.6854 (1.35157/token, ppl 3.8635) top1 0.6757 12.6s peak GPU 43.9 GiB
+13:29:30 fo wiki_4096 window 70/72: nll 7275.4233 (1.77666/token, ppl 5.9101) top1 0.6112 12.8s peak GPU 43.9 GiB
+13:29:43 fo wiki_4096 window 71/72: nll 7353.5165 (1.79573/token, ppl 6.0239) top1 0.5980 13.3s peak GPU 43.9 GiB
+13:29:56 fo wiki_4096 window 72/72: nll 4018.4626 (0.98131/token, ppl 2.6679) top1 0.7455 12.9s peak GPU 43.9 GiB
+13:29:57 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 5.17710608176056, "se_ppl": 0.20243067133162387, "seconds": 777.6939396858215}
+13:29:58 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 2s
+13:31:14 fo wiki_16384 window 1/18: nll 19027.6575 (1.16143/token, ppl 3.1945) top1 0.7084 75.5s peak GPU 63.8 GiB
+13:32:29 fo wiki_16384 window 2/18: nll 27860.2098 (1.70056/token, ppl 5.4770) top1 0.5888 75.3s peak GPU 63.8 GiB
+13:33:43 fo wiki_16384 window 3/18: nll 24438.1204 (1.49168/token, ppl 4.4445) top1 0.6354 74.2s peak GPU 63.8 GiB
+13:34:57 fo wiki_16384 window 4/18: nll 25739.7057 (1.57112/token, ppl 4.8120) top1 0.6275 73.9s peak GPU 63.8 GiB
+13:36:11 fo wiki_16384 window 5/18: nll 22433.9959 (1.36935/token, ppl 3.9328) top1 0.6540 74.0s peak GPU 63.8 GiB
+13:37:22 fo wiki_16384 window 6/18: nll 29868.2528 (1.82312/token, ppl 6.1912) top1 0.5744 70.7s peak GPU 63.8 GiB
+13:38:33 fo wiki_16384 window 7/18: nll 27063.4893 (1.65193/token, ppl 5.2170) top1 0.6062 70.6s peak GPU 63.8 GiB
+13:39:42 fo wiki_16384 window 8/18: nll 26646.0772 (1.62645/token, ppl 5.0858) top1 0.6031 69.9s peak GPU 63.8 GiB
+13:40:53 fo wiki_16384 window 9/18: nll 26529.0314 (1.61930/token, ppl 5.0496) top1 0.6163 70.8s peak GPU 63.8 GiB

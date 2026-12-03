@@ -1,4 +1,4 @@
-"""End-to-end proving benchmark of the F_O model of SABLE_ARCH (default Qwen2.5-32B-Instruct; the paper's Section "Evaluation").
+"""End-to-end proving benchmark of Qwen2.5-32B-Instruct F_O (the paper's Section "Evaluation").
 
 usage: python -m scripts.bench_e2e B S RUNSPEC [RUNSPEC ...]
   B, S      batch (sequences) and sequence length; every sequence generates 16 tokens
@@ -12,6 +12,8 @@ usage: python -m scripts.bench_e2e B S RUNSPEC [RUNSPEC ...]
             verify also verify the first proof (GPU verifier) and record its time
 Environment: SABLE_FO_MODEL (required), BENCH_OUT (JSON-lines output, default bench_e2e.jsonl),
 BENCH_L (prove only the first BENCH_L layers; the per-layer work is identical across layers),
+BENCH_DECODE_CACHE (a directory: the decode of a (model, shape, prompt) is saved there and reused by a later process,
+e.g. the BLAKE3 run after the Poseidon2 run of the same pair; the timed proofs do not include the decode),
 SABLE_HF_SNAPSHOT / SABLE_DATA for the wiki prompts (see scripts/paths.py), BENCH_SAVE (with verify: also
 save the verified proof, its statement and the fixed-unit digests to this path prefix, for the host
 verifier scripts/verify_cpu.py).
@@ -54,6 +56,52 @@ def wiki_tokens(B, S):
     return torch.tensor([ids[b * S:(b + 1) * S] for b in range(B)])
 
 
+def _decode_key(B, S, kind, theta, base, u):
+    """Identity of a decode: the zk sources (content), the ZK_* settings except the transcript hash (the decode is the
+    model's forward pass, which no hash setting reaches), the F_O file (path, size, mtime), the shape, the prompt and
+    the sampling values."""
+    import hashlib
+    from zk.recur import codeid
+    h = hashlib.sha256(b"decode-v1\0")
+    root = os.path.join(codeid._ROOT, "zk")
+    for dp, _, fs in sorted(os.walk(root)):
+        for f in sorted(fs):
+            if f.endswith(codeid._EXT):
+                p = os.path.join(dp, f)
+                h.update(os.path.relpath(p, root).encode() + b"\0" + hashlib.sha256(open(p, "rb").read()).digest())
+    for kv in codeid.settings():
+        if not kv.startswith("ZK_HASH="):
+            h.update(b"env\0" + kv.encode() + b"\0")
+    fo = paths.fo_model()
+    st = os.stat(fo)
+    h.update(f"{os.path.abspath(fo)}\0{st.st_size}\0{st.st_mtime_ns}\0{B}\0{S}\0{NGEN}\0{kind}\0{theta}\0".encode())
+    h.update(base.to(torch.int64).cpu().numpy().tobytes())
+    if u is not None:
+        h.update(torch.as_tensor(u).to(torch.int64).cpu().numpy().tobytes())
+    return h.hexdigest()[:24]
+
+
+def decode_cached(M, base, policy, u, kind, theta):
+    """llm.decode, reused across processes through BENCH_DECODE_CACHE (a directory): the BLAKE3 run of a pair reads
+    the decode of its Poseidon2 run (same prompt and model) instead of repeating ngen forward passes. The decode is the
+    statement (tokens, targets), which the proof then proves; the proof reads nothing else of it."""
+    d = os.environ.get("BENCH_DECODE_CACHE")
+    f = os.path.join(d, f"decode_{_decode_key(base.shape[0], base.shape[1], kind, theta, base, u)}.pt") if d else None
+    if f and os.path.exists(f):
+        tokens, targets = torch.load(f)
+        p = base.shape[1] - NGEN + 1
+        if not torch.equal(tokens[:, :p].cpu(), base[:, :p].cpu()):
+            raise RuntimeError(f"{f}: cached decode has another prompt")
+        print(f"decode reused from {f}", flush=True)
+        return tokens.cuda(), targets.cuda()
+    tokens, targets = llm.decode(M, base.cuda(), NGEN, policy, u)
+    if f:
+        os.makedirs(d, exist_ok=True)
+        torch.save((tokens.cpu(), targets.cpu()), f + ".tmp")
+        os.replace(f + ".tmp", f)
+    return tokens, targets
+
+
 def record(out, rec):
     print(json.dumps(rec), flush=True)
     with open(out, "a") as f:
@@ -92,6 +140,7 @@ def main():
     print(f"C_W {time.time() - t0:.1f}s", flush=True)
     nc = bytes(range(32))                           # the statement's nonce
     first = True
+    decoded = {}                                    # (kind, theta) -> tokens, targets: reused across specs
     for spec in specs:
         parts = spec.split(":")
         kind, theta, count = parts[0], int(parts[1]), int(parts[2])
@@ -104,10 +153,12 @@ def main():
             raise SystemExit(f"unknown prompt kind {kind!r}")
         policy = llm.Policy(theta=theta)
         u = mdl.prf_u(llm.sampling_seed(base, NGEN, cw, policy, nc), B * NGEN) if theta else None
-        t1 = time.time()
-        tokens, targets = llm.decode(M, base.cuda(), NGEN, policy, u)
-        torch.cuda.empty_cache()
-        print(f"{spec}: decode {time.time() - t1:.0f}s", flush=True)
+        if (kind, theta) not in decoded:
+            t1 = time.time()
+            decoded[kind, theta] = decode_cached(M, base, policy, u, kind, theta)
+            torch.cuda.empty_cache()
+            print(f"{spec}: decode {time.time() - t1:.0f}s", flush=True)
+        tokens, targets = decoded[kind, theta]
         for i in range(count + (1 if first else 0)):
             torch.cuda.reset_peak_memory_stats()
             rss_reset()

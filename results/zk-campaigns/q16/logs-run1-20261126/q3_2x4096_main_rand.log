@@ -1,0 +1,35 @@
+loaded 32s
+C_W 4.4s
+rand:0:0:verify: decode 551s
+[run] commit done alloc=7.8 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.5 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=7.8 GiB
+[W1125 08:23:47.471727496 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+{"B": 2, "S": 4096, "kind": "rand", "theta": 0, "warmup": true, "prove": 218.47, "mib": 232.52, "gpu_gib": 53.37, "host_gib": 101.96, "lookups": 277968241056, "chunks": 267, "times": {"setup.W": 0.09, "wit": 25.68, "cnt.mo": 1.19, "cnt.mlp": 4.41, "cnt.mi": 1.01, "cnt.ao": 4.17, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 4.29, "cnt.in": 1.53, "count": 16.61, "commit": 3.27, "grind": 0.32, "fin": 0.35, "mo": 0.67, "mlp": 1.14, "mi": 0.37, "ao": 0.84, "a.tdom": 0.92, "a.rowmax": 0.05, "a.accred": 0.09, "a.nd": 0.27, "a.open": 0.44, "att": 2.59, "in": 1.38, "open.W": 0.11, "seg": 0.52, "embed": 0.67, "table": 2.68, "pcs": 27.32}}
+{"B": 2, "S": 4096, "kind": "rand", "theta": 0, "verify_gpu": 43.1}
+done
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=<home>/zkbench/q16/main/bench_rand.jsonl BENCH_SAVE=<home>/zkbench/q16/main/q3_2x4096_rand python -m scripts.bench_e2e 2 4096 rand:0:0:verify"
+	User time (seconds): 744.61
+	System time (seconds): 159.19
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:29.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 108896752
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 36104904
+	Voluntary context switches: 14495
+	Involuntary context switches: 8160
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 548584
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

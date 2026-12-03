@@ -73,3 +73,17 @@ extern "C" __global__ void tr_send_cols(B3S* st, const uint32_t* __restrict__ sr
   }
   b3w_store(f);
 }
+
+#ifdef TR_P2
+// proof of work (p2s_grind_ok): the first passing candidate k in [start, start + count), atomically
+// min-ed into *res (initially all ones); candidate k is the nonce (k / p) 2^32 + k % p, whose two
+// 32-bit words are field elements (the recursive verifier absorbs them as such); with circuit != 0, only
+// nonces whose squeezed elements differ from p - 1 (p2s_grind_ok2), which a recursive layer can decompose
+extern "C" __global__ void tr_grind(const B3S* st, unsigned long long start, unsigned long long count, int bits,
+                                    int circuit, unsigned long long* res) {
+  const unsigned long long i = blockIdx.x * (unsigned long long)blockDim.x + threadIdx.x;
+  if (i >= count) return;
+  const unsigned long long k = start + i;
+  if (p2s_grind_ok2(st, ((k / P2S_P) << 32) | (k % P2S_P), bits, circuit != 0)) atomicMin(res, k);
+}
+#endif

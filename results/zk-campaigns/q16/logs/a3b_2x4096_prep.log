@@ -1,0 +1,64 @@
+load structure 30s (recorded statement is this proof's: True)
+    [build] Poseidon2: 62.8s, RSS 15.2 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 21.20s, sources 4.16s, levels (saved) 2.33s, upload 2.00s, kernel 0.16s
+    [build] node values: 30.1s, RSS 31.7 GiB
+    [build] algebra: 7.8s, RSS 38.9 GiB
+  [prep] capturing p2perm0 (13s)
+  [prep] capturing p2perm1 (19s)
+  [prep] capturing p2perm2 (19s)
+  [prep] capturing p2perm3 (19s)
+  [prep] capturing p2perm4 (19s)
+  [prep] capturing p2perm5 (19s)
+  [prep] capturing p2const (22s)
+  [prep] capturing p2pub (22s)
+  [prep] capturing p2elem (22s)
+  [prep] capturing p2words (35s)
+  [prep] capturing p2limb (36s)
+  [prep] capturing p2chal (38s)
+  [prep] capturing p2dec (38s)
+  [prep] capturing p2root (38s)
+  [prep] capturing p2table (38s)
+  [prep] capturing alglin (66s)
+  [prep] capturing algmul4 (82s)
+  [prep] capturing algmul8 (84s)
+  [prep] capturing algbmul (85s)
+  [prep] capturing alginv (88s)
+  [prep] capturing algsrc (105s)
+  [prep] capturing algsel (126s)
+  [prep] capturing algrelay (128s)
+  [prep] capturing algassert (128s)
+  [prep] captured 24 domains, 242 fixed columns (8.6 GiB) in 128s
+    [build] capture (once per shape): 127.6s, RSS 45.4 GiB
+    [build] assemble: 1.6s, RSS 45.5 GiB
+  build from the per-shape skeleton 230s, 51 domains, 10.6G cells
+build 230s, peak RSS 53 GiB
+<home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+setup (verification key, once per shape) 2s
+layer-1 prove 15s, proof 5.0 MiB (48,548 messages)
+layer-1 transcript sha256 60c14253f4e70763
+layer-1 verify 3.5s: True
+layer-1 prove (warm) 14s
+	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=<home>/zkbench/q16/prep/a3b_2x4096 python -m scripts.layer1_cached prove <home>/zkbench/q16/chains/a3b_2x4096 <home>/zkbench/q16/cache/cache_a3b_2x4096.pkl <home>/zkbench/q16/store"
+	User time (seconds): 272.12
+	System time (seconds): 69.49
+	Percent of CPU this job got: 110%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:09.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 55166320
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 594
+	Minor (reclaiming a frame) page faults: 6611039
+	Voluntary context switches: 8314
+	Involuntary context switches: 2729
+	Swaps: 0
+	File system inputs: 1876960
+	File system outputs: 53788912
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -4,8 +4,8 @@ NormScale   (NPOW, 2 E_h + 15, E+, 2^E+, 2^E-, 1, ng), (E+, rho), (16, ng Sigma)
 attention   (SR, E, s, ...), (tR, rhoD), (RECIP, delta - 2^15, recip), D - s delta - rhoD = 0,
 denominator fk Boolean, (4, fk (E - 7) + (1 - fk) (6 - E)), (5, E + 5), (5, 14 - E), (22, (1 - fk) D).
 For E < 0 the relation is 2^E- X = delta mod p. Without the bounds (16, ng Sigma) and (22, (1 - fk) D),
-an X with 2^E- X >= p whose residue lands in the mantissa interval has a second witness (a review of
-the MLSys submission found Sigma = 130050, E = -14, delta = 32767). With them, 2^E- X < 2^30 < p, the
+an X with 2^E- X >= p whose residue lands in the mantissa interval has a second witness (e.g.
+Sigma = 130050, E = -14, delta = 32767). With them, 2^E- X < 2^30 < p, the
 relation holds over the integers, and every X has exactly one witness."""
 import random
 from zk.field import P
@@ -75,7 +75,7 @@ if __name__ == "__main__":
         (E, delta, rho), = ns_witnesses(sig)
         assert E == 2 * mdl.fdiv(sig.bit_length() - 15, 2) and (sig << max(-E, 0)) == (delta << max(E, 0)) + rho
     print(f"NormScale: {len(sigs)} honest Sigma, each with exactly one witness")
-    for sig in (130050, 130051, 130052):                 # the review's instance
+    for sig in (130050, 130051, 130052):                 # the instance above
         assert ns_ok(sig, -14, (sig << 14) % P, 0, bound=False)
         assert not ns_ok(sig, -14, (sig << 14) % P, 0)
     forged = 0

@@ -1,0 +1,16 @@
+2026-11-29 21:10:01 record rand start: commit 0888e0e
+2026-11-29 21:24:52 record rand rc=0 fingerprint e6124a5d2ab1ca42 (WikiText e6124a5d2ab1ca42)
+2026-11-29 22:10:02 chain start (PG-19 done, rand record done)
+2026-11-29 22:15:56 prep rand rc=0
+2026-11-29 22:18:56 run rand (outer layers recorded from the random-token proof) rc=0
+2026-11-29 22:18:56 rand: client key digest ab796a86383ed31cd64b130c893dbf0e28e961112b7e880ef280f3a3690549c5 (WikiText-recorded: ab796a86383ed31cd64b130c893dbf0e28e961112b7e880ef280f3a3690549c5)
+2026-11-29 22:18:56 rand: final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.87s: True
+2026-11-29 22:20:27 cross (WikiText proof with the keys and preparations recorded from the random-token proof) rc=0
+2026-11-29 22:20:28 cross layer1.proof sha256 c7044f819d562b9b (q16: layer1 c7044f819d562b9b, layer2 0ef8dd9e0d5fbafd)
+2026-11-29 22:20:28 cross layer2.proof sha256 0ef8dd9e0d5fbafd (q16: layer1 c7044f819d562b9b, layer2 0ef8dd9e0d5fbafd)
+2026-11-29 22:20:28 cross: client key digest ab796a86383ed31cd64b130c893dbf0e28e961112b7e880ef280f3a3690549c5
+2026-11-29 22:20:28 cross: final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.98s: True
+2026-11-29 22:20:28 layer-1 key files EQUAL (1)
+2026-11-29 22:20:28 outer key files EQUAL (1)
+2026-11-29 22:20:28 == keyind done; FP8 jobs start
+2026-11-29 22:20:28 p2_q3_wiki_fp8 start

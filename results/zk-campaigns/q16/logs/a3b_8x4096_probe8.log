@@ -1,0 +1,156 @@
+loaded 81s
+C_W 4.4s
+rand:0:0: decode 849s
+[run] commit done alloc=4.8 GiB
+[run] prove fin
+[run] prove layer 47 alloc=5.8 GiB
+[W1126 02:06:36.690781920 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[run] prove layer 46 alloc=28.7 GiB
+[W1126 02:06:57.872285886 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[run] prove layer 45 alloc=28.7 GiB
+[W1126 02:07:02.238776245 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20578304, total: 101973819392).
+[run] prove layer 44 alloc=28.7 GiB
+[W1126 02:07:07.076677091 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+[run] prove layer 43 alloc=28.4 GiB
+[W1126 02:07:11.988386075 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12189696, total: 101973819392).
+[run] prove layer 42 alloc=28.4 GiB
+[run] prove layer 41 alloc=28.4 GiB
+[run] prove layer 40 alloc=28.5 GiB
+[W1126 02:07:25.881652766 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+[run] prove layer 39 alloc=28.5 GiB
+[W1126 02:07:30.664902134 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20578304, total: 101973819392).
+[W1126 02:07:31.181260682 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[run] prove layer 38 alloc=28.5 GiB
+[W1126 02:07:35.561778888 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+[W1126 02:07:36.073572930 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3801088, total: 101973819392).
+[run] prove layer 37 alloc=28.5 GiB
+[W1126 02:07:40.370357872 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[W1126 02:07:41.043469778 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18481152, total: 101973819392).
+[run] prove layer 36 alloc=28.5 GiB
+[W1126 02:07:45.427637794 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10092544, total: 101973819392).
+[W1126 02:07:46.103302438 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[run] prove layer 35 alloc=28.5 GiB
+[W1126 02:07:50.400074280 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5898240, total: 101973819392).
+[W1126 02:07:50.912584251 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12189696, total: 101973819392).
+[run] prove layer 34 alloc=28.5 GiB
+[W1126 02:07:55.279453697 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+[W1126 02:07:55.793380251 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5898240, total: 101973819392).
+[run] prove layer 33 alloc=28.5 GiB
+[W1126 02:08:00.101599092 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20578304, total: 101973819392).
+[W1126 02:08:00.617746100 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3801088, total: 101973819392).
+[run] prove layer 32 alloc=28.5 GiB
+[W1126 02:08:04.009244175 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+[W1126 02:08:05.532994288 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20578304, total: 101973819392).
+[run] prove layer 31 alloc=28.5 GiB
+[W1126 02:08:09.843269910 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[W1126 02:08:10.356306600 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18481152, total: 101973819392).
+[run] prove layer 30 alloc=28.5 GiB
+[W1126 02:08:14.697200818 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[W1126 02:08:15.208274593 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[run] prove layer 29 alloc=28.5 GiB
+[W1126 02:08:19.503545921 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[W1126 02:08:19.016379238 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12189696, total: 101973819392).
+[run] prove layer 28 alloc=28.5 GiB
+[W1126 02:08:24.409553870 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+[W1126 02:08:24.923309645 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[run] prove layer 27 alloc=28.5 GiB
+[W1126 02:08:29.321174778 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20578304, total: 101973819392).
+[W1126 02:08:29.833769535 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5898240, total: 101973819392).
+[run] prove layer 26 alloc=28.5 GiB
+[W1126 02:08:34.130728033 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16384000, total: 101973819392).
+[W1126 02:08:34.643852426 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+[run] prove layer 25 alloc=28.5 GiB
+[W1126 02:08:39.054587726 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[W1126 02:08:39.762374780 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20578304, total: 101973819392).
+[run] prove layer 24 alloc=28.5 GiB
+[W1126 02:08:44.083760608 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10092544, total: 101973819392).
+[W1126 02:08:44.768225677 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[run] prove layer 23 alloc=28.5 GiB
+[W1126 02:08:49.126692968 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[W1126 02:08:49.639860739 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[run] prove layer 22 alloc=28.5 GiB
+[W1126 02:08:53.940643288 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+[W1126 02:08:54.458069407 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[run] prove layer 21 alloc=28.5 GiB
+[W1126 02:08:58.812176580 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22675456, total: 101973819392).
+[W1126 02:08:59.492855856 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3801088, total: 101973819392).
+[run] prove layer 20 alloc=28.5 GiB
+[W1126 02:09:03.775767026 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18481152, total: 101973819392).
+[W1126 02:09:04.294387867 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20578304, total: 101973819392).
+[run] prove layer 19 alloc=28.5 GiB
+[W1126 02:09:08.642120935 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 14286848, total: 101973819392).
+[W1126 02:09:09.169304010 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18481152, total: 101973819392).
+[run] prove layer 18 alloc=28.5 GiB
+[W1126 02:09:13.451384375 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10092544, total: 101973819392).
+[W1126 02:09:13.615081694 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12189696, total: 101973819392).
+[W1126 02:09:13.615176744 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12189696, total: 101973819392).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 141, in <module>
+    main()
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 118, in main
+    msgs = llm.prove(M, sh, tokens, targets, C_W=cw, policy=policy, nc=nc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3931, in prove
+    pr.run()
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3285, in run
+    return self._run()
+           ^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3405, in _run
+    self.prove_layer(l)
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3436, in prove_layer
+    self.layer_body(l)
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3459, in layer_body
+    self.layer_steps(l)
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3619, in layer_steps
+    mp.steps()
+  File "<home>/Sable-gpubuild/zk/moe.py", line 407, in steps
+    self.expert_elem()
+  File "<home>/Sable-gpubuild/zk/moe.py", line 569, in expert_elem
+    db.run()
+  File "<home>/Sable-gpubuild/zk/llm.py", line 783, in run
+    self.ctx.run_domain(self.dom, self.routes)
+  File "<home>/Sable-gpubuild/zk/proto.py", line 377, in run_domain
+    cl = dm.prove(self.tr, dom, self.Z, self.beta)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/domain.py", line 263, in prove
+    return _prove(tr, dom, Z, beta, label)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/domain.py", line 345, in _prove
+    return _prove_dev(tr, dom, Z, beta, label)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/domain.py", line 386, in _prove_dev
+    layers, tt = gkr.build(G, top, K, n, drop_leaves=drop, nxt=nxt)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/gkr.py", line 268, in build
+    layers[k] = nxt if (nxt is not None and k == n - 2) else _pairs(G, layers[k + 1], k, K << k)
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/gkr.py", line 248, in _pairs
+    po = torch.empty((D, total), dtype=torch.int32, device=_dev())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 24.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 11.62 MiB is free. Including non-PyTorch memory, this process has 94.77 GiB memory in use. Of the allocated memory 92.69 GiB is allocated by PyTorch, and 908.44 MiB is reserved by PyTorch but unallocated.
+Command exited with non-zero status 1
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=<home>/zkbench/q16/main/bench_probe8.jsonl python -m scripts.bench_e2e 8 4096 rand:0:0"
+	User time (seconds): 1065.81
+	System time (seconds): 137.24
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:19.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 97161164
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 42
+	Minor (reclaiming a frame) page faults: 32284770
+	Voluntary context switches: 39994
+	Involuntary context switches: 9489
+	Swaps: 0
+	File system inputs: 61648608
+	File system outputs: 42520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

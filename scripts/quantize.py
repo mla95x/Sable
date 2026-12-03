@@ -1,5 +1,5 @@
 """Quantize the checkpoint of SABLE_ARCH (default Qwen2.5-32B-Instruct) into F_O and save the integer model (deterministic: two runs give
-bit-identical files).  Calibration uses the first 1,024 tokens of docs/spec/corrected.tex, widened to every
+bit-identical files).  Calibration uses the first 1,024 tokens of docs/spec/calibration_corpus.txt, widened to every
 vocabulary token at position 0 (first_token_calibrate).
 
 usage: python -m scripts.quantize [OUT]        (OUT defaults to $SABLE_FO_MODEL)

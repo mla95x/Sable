@@ -1,0 +1,40 @@
+18:05:06 F_O loaded from <home>/zkbench/fo/sable_qwen3_32b_FO_qks.pt in 155s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+18:05:10 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 5s
+18:05:11 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 7.304904037793746, "se_ppl": 0.21943626076618028, "seconds": 1193.5605149269104}
+18:05:12 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 1s
+18:07:03 fo wiki_16384 window 8/18: nll 30072.6047 (1.83560/token, ppl 6.2689) top1 0.5799 110.2s peak GPU 63.6 GiB
+18:08:52 fo wiki_16384 window 9/18: nll 29124.3966 (1.77772/token, ppl 5.9164) top1 0.5953 109.8s peak GPU 64.2 GiB
+18:10:43 fo wiki_16384 window 10/18: nll 32788.3001 (2.00136/token, ppl 7.3991) top1 0.5446 110.1s peak GPU 64.2 GiB
+18:12:33 fo wiki_16384 window 11/18: nll 28470.5433 (1.73781/token, ppl 5.6849) top1 0.5943 110.2s peak GPU 64.2 GiB
+18:14:19 fo wiki_16384 window 12/18: nll 37750.9421 (2.30428/token, ppl 10.0169) top1 0.5014 106.8s peak GPU 64.2 GiB
+18:16:07 fo wiki_16384 window 13/18: nll 32998.7923 (2.01421/token, ppl 7.4948) top1 0.5467 107.3s peak GPU 64.2 GiB
+18:17:56 fo wiki_16384 window 14/18: nll 31684.2806 (1.93397/token, ppl 6.9169) top1 0.5600 109.2s peak GPU 64.2 GiB
+18:19:45 fo wiki_16384 window 15/18: nll 31656.6049 (1.93228/token, ppl 6.9053) top1 0.5694 109.4s peak GPU 64.2 GiB
+18:21:35 fo wiki_16384 window 16/18: nll 30210.0294 (1.84399/token, ppl 6.3217) top1 0.5860 109.5s peak GPU 64.2 GiB
+18:23:24 fo wiki_16384 window 17/18: nll 30973.0299 (1.89056/token, ppl 6.6231) top1 0.5787 108.8s peak GPU 64.2 GiB
+18:25:13 fo wiki_16384 window 18/18: nll 30690.9211 (1.87334/token, ppl 6.5100) top1 0.5833 109.1s peak GPU 64.2 GiB
+18:25:13 RESULT fo wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 6.746761110605453, "se_ppl": 0.2669347580439583, "seconds": 1971.107863664627}
+	Command being timed: "python -m q17scripts.ppl_long fo <home>/zkbench/q17/ppl/q3/fo wiki:4096 wiki:16384"
+	User time (seconds): 1212.32
+	System time (seconds): 32.49
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 22:54.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 35267828
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 30
+	Minor (reclaiming a frame) page faults: 9098566
+	Voluntary context switches: 43157
+	Involuntary context switches: 4935
+	Swaps: 0
+	File system inputs: 68918592
+	File system outputs: 3176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

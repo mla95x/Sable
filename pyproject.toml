@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sable-prover"
-version = "1.0.0"
+version = "2.0.0"
 description = "Sable: a GPU prover and verifier for bit-exact LLM inference"
 readme = "README.md"
 license = "MIT"
@@ -30,6 +30,14 @@ eval = [
     "safetensors>=0.8.0",
     "huggingface_hub>=2.2.0",
     "triton>=3.8.0",
+]
+# the GLM-5.3-Flash pipeline (scripts_glm_*.py, zk/recur_glm's layer-1 segment cache)
+glm = [
+    "zstandard>=0.25.0",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "tokenizers>=0.23.3",
+    "huggingface_hub>=2.2.0",
 ]
 dev = ["pytest>=9.2.0", "ruff>=0.17.3"]
 

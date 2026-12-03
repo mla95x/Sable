@@ -1,0 +1,201 @@
+2026-11-28 11:40:43 start pid 1260250: disk baseline 315 GiB (df 315), 0 jobs done
+2026-11-28 11:40:43 launch rec_q25_1x4096 pid 1260256 attempt 1 (MemAvailable 196 GiB, df 315 GiB)
+2026-11-28 11:41:33 launch rec_a3b_1x4096 pid 1260890 attempt 1 (MemAvailable 174 GiB, df 315 GiB)
+2026-11-28 11:55:24 exit rec_a3b_1x4096 rc 0 mark None after 14 min
+2026-11-28 11:55:24 no new record while ['prep_a3b_1x4096'] waits for host memory
+2026-11-28 11:59:05 exit rec_q25_1x4096 rc 0 mark None after 18 min
+2026-11-28 11:59:05 launch rec_q3_1x4096 pid 1268025 attempt 1 (MemAvailable 208 GiB, df 268 GiB)
+2026-11-28 11:59:15 no new record while ['prep_q25_1x4096'] waits for host memory
+2026-11-28 12:00:15 no new record while ['prep_q25_1x4096', 'prep_a3b_1x4096'] waits for host memory
+2026-11-28 12:00:25 no new record while ['prep_q25_1x4096'] waits for host memory
+2026-11-28 12:02:45 no new record while ['prep_q25_1x4096', 'prep_a3b_1x4096'] waits for host memory
+2026-11-28 12:02:55 no new record while ['prep_q25_1x4096'] waits for host memory
+2026-11-28 12:17:36 no new record while ['prep_q25_1x4096', 'prep_a3b_1x4096'] waits for host memory
+2026-11-28 12:23:07 exit rec_q3_1x4096 rc 0 mark None after 24 min
+2026-11-28 12:23:07 launch rec_a3b_1x16384 pid 1276891 attempt 1 (MemAvailable 208 GiB, df 235 GiB)
+2026-11-28 12:23:17 stop rec_a3b_1x16384 (scheduler stopping)
+2026-11-28 12:23:18 exit rec_a3b_1x16384 rc -15 mark I after 0 min
+2026-11-28 12:23:19 stopped
+2026-11-28 12:23:22 start pid 1276999: disk baseline 315 GiB (df 235), 3 jobs done
+2026-11-28 12:23:22 launch rec_a3b_1x16384 pid 1277005 attempt 2 (MemAvailable 208 GiB, df 235 GiB)
+2026-11-28 12:23:32 no new record while ['prep_q25_1x4096', 'prep_a3b_1x4096', 'prep_q3_1x4096'] waits for host memory
+2026-11-28 12:36:03 launch prep_q25_1x4096 pid 1281954 attempt 1 (MemAvailable 170 GiB, df 235 GiB)
+2026-11-28 12:48:13 exit prep_q25_1x4096 rc 0 mark None after 12 min
+2026-11-28 12:48:13 launch runa_q25_1x4096 pid 1286808 attempt 1 (MemAvailable 158 GiB, df 202 GiB)
+2026-11-28 12:48:23 exit runa_q25_1x4096 rc 1 mark None after 0 min
+2026-11-28 12:48:23 launch runa_q25_1x4096 pid 1286896 attempt 2 (MemAvailable 158 GiB, df 202 GiB)
+2026-11-28 12:48:33 exit runa_q25_1x4096 rc 1 mark None after 0 min
+2026-11-28 12:48:33 launch runa_q25_1x4096 pid 1287006 attempt 3 (MemAvailable 158 GiB, df 202 GiB)
+2026-11-28 12:48:43 exit runa_q25_1x4096 rc 1 mark None after 0 min
+2026-11-28 12:48:53 launch runa_q25_1x4096 pid 1287195 attempt 4 (MemAvailable 158 GiB, df 202 GiB)
+2026-11-28 12:53:23 exit runa_q25_1x4096 rc 0 mark None after 5 min
+2026-11-28 12:53:23 timed_q25_1x4096 waits for rec_a3b_1x16384 (no new non-preemptible job meanwhile)
+2026-11-28 12:53:23 launch p1_q25_fo pid 1289653 attempt 1 (MemAvailable 156 GiB, df 198 GiB)
+2026-11-28 13:07:24 exit rec_a3b_1x16384 rc 0 mark None after 44 min
+2026-11-28 13:07:24 stop p1_q25_fo (timed_q25_1x4096 needs the machine alone)
+2026-11-28 13:07:34 exit p1_q25_fo rc -15 mark P after 14 min
+2026-11-28 13:07:34 launch timed_q25_1x4096 pid 1296428 attempt 1 (MemAvailable 210 GiB, df 152 GiB)
+2026-11-28 13:16:24 exit timed_q25_1x4096 rc 0 mark None after 9 min
+2026-11-28 13:16:24 launch rec_q25_2x4096 pid 1300540 attempt 1 (MemAvailable 209 GiB, df 217 GiB)
+2026-11-28 13:16:24 launch prep_a3b_1x4096 pid 1300544 attempt 1 (MemAvailable 209 GiB, df 217 GiB)
+2026-11-28 13:24:04 exit prep_a3b_1x4096 rc 0 mark None after 8 min
+2026-11-28 13:24:04 launch runa_a3b_1x4096 pid 1303729 attempt 1 (MemAvailable 167 GiB, df 203 GiB)
+2026-11-28 13:26:54 exit runa_a3b_1x4096 rc 0 mark None after 3 min
+2026-11-28 13:26:54 timed_a3b_1x4096 waits for rec_q25_2x4096 (no new non-preemptible job meanwhile)
+2026-11-28 13:26:54 launch p1_q25_fo pid 1305103 attempt 2 (MemAvailable 165 GiB, df 199 GiB)
+2026-11-28 13:41:04 exit rec_q25_2x4096 rc 0 mark None after 25 min
+2026-11-28 13:41:04 stop p1_q25_fo (timed_a3b_1x4096 needs the machine alone)
+2026-11-28 13:41:14 exit p1_q25_fo rc -15 mark P after 14 min
+2026-11-28 13:41:14 launch timed_a3b_1x4096 pid 1310479 attempt 1 (MemAvailable 209 GiB, df 165 GiB)
+2026-11-28 13:46:14 exit timed_a3b_1x4096 rc 0 mark None after 5 min
+2026-11-28 13:46:14 launch rec_a3b_2x4096 pid 1312330 attempt 1 (MemAvailable 209 GiB, df 210 GiB)
+2026-11-28 13:46:14 launch prep_q3_1x4096 pid 1312334 attempt 1 (MemAvailable 209 GiB, df 210 GiB)
+2026-11-28 13:59:14 exit prep_q3_1x4096 rc 0 mark None after 13 min
+2026-11-28 13:59:14 launch runa_q3_1x4096 pid 1317833 attempt 1 (MemAvailable 161 GiB, df 170 GiB)
+2026-11-28 14:03:04 exit runa_q3_1x4096 rc 0 mark None after 4 min
+2026-11-28 14:03:04 timed_q3_1x4096 waits for rec_a3b_2x4096 (no new non-preemptible job meanwhile)
+2026-11-28 14:03:04 launch p1_q25_fo pid 1319652 attempt 3 (MemAvailable 174 GiB, df 165 GiB)
+2026-11-28 14:04:14 exit rec_a3b_2x4096 rc 0 mark None after 18 min
+2026-11-28 14:04:14 stop p1_q25_fo (timed_q3_1x4096 needs the machine alone)
+2026-11-28 14:04:24 exit p1_q25_fo rc -15 mark P after 1 min
+2026-11-28 14:04:24 launch timed_q3_1x4096 pid 1320175 attempt 1 (MemAvailable 208 GiB, df 143 GiB)
+2026-11-28 14:12:35 exit timed_q3_1x4096 rc 0 mark None after 8 min
+2026-11-28 14:12:35 launch rec_q3_2x4096 pid 1322957 attempt 1 (MemAvailable 210 GiB, df 220 GiB)
+2026-11-28 14:12:35 prep_a3b_1x16384 waits for host memory (MemAvailable 210 GiB); preemptible GPU jobs may fill the GPU meanwhile
+2026-11-28 14:12:35 launch prep_q25_2x4096 pid 1322961 attempt 1 (MemAvailable 210 GiB, df 220 GiB)
+2026-11-28 14:35:05 exit prep_q25_2x4096 rc 0 mark None after 23 min
+2026-11-28 14:35:05 launch runa_q25_2x4096 pid 1333523 attempt 1 (MemAvailable 140 GiB, df 183 GiB)
+2026-11-28 14:39:25 exit runa_q25_2x4096 rc 0 mark None after 4 min
+2026-11-28 14:39:25 timed_q25_2x4096 waits for rec_q3_2x4096 (no new non-preemptible job meanwhile)
+2026-11-28 14:39:25 launch p1_q25_fo pid 1335683 attempt 4 (MemAvailable 149 GiB, df 176 GiB)
+2026-11-28 14:43:05 exit rec_q3_2x4096 rc 0 mark None after 31 min
+2026-11-28 14:43:05 stop p1_q25_fo (timed_q25_2x4096 needs the machine alone)
+2026-11-28 14:43:15 exit p1_q25_fo rc -15 mark P after 4 min
+2026-11-28 14:43:15 launch timed_q25_2x4096 pid 1337518 attempt 1 (MemAvailable 209 GiB, df 134 GiB)
+2026-11-28 14:51:45 exit timed_q25_2x4096 rc 0 mark None after 9 min
+2026-11-28 14:51:45 launch rec_a3b_4x4096 pid 1341662 attempt 1 (MemAvailable 210 GiB, df 213 GiB)
+2026-11-28 14:51:45 launch prep_a3b_1x16384 pid 1341666 attempt 1 (MemAvailable 210 GiB, df 213 GiB)
+2026-11-28 15:09:25 exit prep_a3b_1x16384 rc 0 mark None after 18 min
+2026-11-28 15:09:25 launch runa_a3b_1x16384 pid 1349504 attempt 1 (MemAvailable 155 GiB, df 157 GiB)
+2026-11-28 15:15:36 exit rec_a3b_4x4096 rc 0 mark None after 24 min
+2026-11-28 15:16:36 exit runa_a3b_1x16384 rc 0 mark None after 7 min
+2026-11-28 15:16:36 launch timed_a3b_1x16384 pid 1352665 attempt 1 (MemAvailable 209 GiB, df 116 GiB)
+2026-11-28 15:26:56 exit timed_a3b_1x16384 rc 0 mark None after 10 min
+2026-11-28 15:26:56 launch prep_a3b_2x4096 pid 1357503 attempt 1 (MemAvailable 209 GiB, df 230 GiB)
+2026-11-28 15:36:06 exit prep_a3b_2x4096 rc 0 mark None after 9 min
+2026-11-28 15:36:06 launch runa_a3b_2x4096 pid 1362031 attempt 1 (MemAvailable 208 GiB, df 204 GiB)
+2026-11-28 15:39:56 exit runa_a3b_2x4096 rc 0 mark None after 4 min
+2026-11-28 15:39:56 launch timed_a3b_2x4096 pid 1363718 attempt 1 (MemAvailable 209 GiB, df 198 GiB)
+2026-11-28 15:45:16 exit timed_a3b_2x4096 rc 0 mark None after 5 min
+2026-11-28 15:45:16 launch rec_q3_4x4096 pid 1365945 attempt 1 (MemAvailable 210 GiB, df 252 GiB)
+2026-11-28 15:45:16 prep_q3_2x4096 waits for host memory (MemAvailable 210 GiB); preemptible GPU jobs may fill the GPU meanwhile
+2026-11-28 15:45:16 prep_a3b_4x4096 waits for host memory (MemAvailable 210 GiB); preemptible GPU jobs may fill the GPU meanwhile
+2026-11-28 15:45:16 launch p1_q25_fo pid 1365949 attempt 5 (MemAvailable 210 GiB, df 252 GiB)
+2026-11-28 15:45:26 no new record while ['prep_q3_2x4096', 'prep_a3b_4x4096'] waits for host memory
+2026-11-28 15:57:49 exit p1_q25_fo rc 0 mark None after 13 min
+2026-11-28 15:57:49 launch p1_q3_fo pid 1370991 attempt 1 (MemAvailable 166 GiB, df 252 GiB)
+2026-11-28 16:34:48 exit rec_q3_4x4096 rc 0 mark None after 50 min
+2026-11-28 16:34:48 stop p1_q3_fo (prep_q3_2x4096 (Part 3 GPU step) has priority)
+2026-11-28 16:34:58 exit p1_q3_fo rc -15 mark P after 37 min
+2026-11-28 16:34:58 launch prep_q3_2x4096 pid 1385308 attempt 1 (MemAvailable 209 GiB, df 192 GiB)
+2026-11-28 16:51:48 exit prep_q3_2x4096 rc 0 mark None after 17 min
+2026-11-28 16:51:48 launch runa_q3_2x4096 pid 1392440 attempt 1 (MemAvailable 209 GiB, df 143 GiB)
+2026-11-28 16:56:58 exit runa_q3_2x4096 rc 0 mark None after 5 min
+2026-11-28 16:56:58 launch timed_q3_2x4096 pid 1394711 attempt 1 (MemAvailable 209 GiB, df 135 GiB)
+2026-11-28 17:04:49 exit timed_q3_2x4096 rc 0 mark None after 8 min
+2026-11-28 17:04:49 launch prep_a3b_4x4096 pid 1398547 attempt 1 (MemAvailable 210 GiB, df 234 GiB)
+2026-11-28 17:49:19 exit prep_a3b_4x4096 rc 0 mark None after 45 min
+2026-11-28 17:49:19 launch runa_a3b_4x4096 pid 1415261 attempt 1 (MemAvailable 209 GiB, df 200 GiB)
+2026-11-28 17:55:19 exit runa_a3b_4x4096 rc 0 mark None after 6 min
+2026-11-28 17:55:19 launch timed_a3b_4x4096 pid 1417836 attempt 1 (MemAvailable 210 GiB, df 188 GiB)
+2026-11-28 18:02:19 exit timed_a3b_4x4096 rc 0 mark None after 7 min
+2026-11-28 18:02:19 launch rec_q25_4x4096 pid 1421606 attempt 1 (MemAvailable 210 GiB, df 262 GiB)
+2026-11-28 18:02:19 prep_q3_4x4096 waits for host memory (MemAvailable 210 GiB); preemptible GPU jobs may fill the GPU meanwhile
+2026-11-28 18:02:19 launch p1_q3_fo pid 1421610 attempt 2 (MemAvailable 210 GiB, df 262 GiB)
+2026-11-28 18:02:29 no new record while ['prep_q3_4x4096'] waits for host memory
+2026-11-28 18:25:22 exit p1_q3_fo rc 0 mark None after 23 min
+2026-11-28 18:25:22 launch p1_a3b_fo pid 1430121 attempt 1 (MemAvailable 157 GiB, df 262 GiB)
+2026-11-28 18:47:05 exit rec_q25_4x4096 rc 0 mark None after 45 min
+2026-11-28 18:47:05 stop p1_a3b_fo (prep_q3_4x4096 (Part 3 GPU step) has priority)
+2026-11-28 18:47:15 exit p1_a3b_fo rc -15 mark P after 22 min
+2026-11-28 18:47:15 launch prep_q3_4x4096 pid 1438495 attempt 1 (MemAvailable 209 GiB, df 212 GiB)
+2026-11-28 19:22:06 exit prep_q3_4x4096 rc 0 mark None after 35 min
+2026-11-28 19:22:06 launch runa_q3_4x4096 pid 1449535 attempt 1 (MemAvailable 209 GiB, df 137 GiB)
+2026-11-28 19:33:06 exit runa_q3_4x4096 rc 0 mark None after 11 min
+2026-11-28 19:33:06 launch timed_q3_4x4096 pid 1453170 attempt 1 (MemAvailable 210 GiB, df 123 GiB)
+2026-11-28 19:50:06 exit timed_q3_4x4096 rc 0 mark None after 17 min
+2026-11-28 19:50:06 launch prep_q25_4x4096 pid 1458703 attempt 1 (MemAvailable 210 GiB, df 272 GiB)
+2026-11-28 20:09:56 exit prep_q25_4x4096 rc 0 mark None after 20 min
+2026-11-28 20:09:56 launch runa_q25_4x4096 pid 1464699 attempt 1 (MemAvailable 209 GiB, df 207 GiB)
+2026-11-28 20:17:56 exit runa_q25_4x4096 rc 0 mark None after 8 min
+2026-11-28 20:17:56 launch timed_q25_4x4096 pid 1467162 attempt 1 (MemAvailable 210 GiB, df 193 GiB)
+2026-11-28 20:27:57 exit timed_q25_4x4096 rc 0 mark None after 10 min
+2026-11-28 20:27:57 launch rec_q25_1x16384 pid 1471768 attempt 1 (MemAvailable 210 GiB, df 322 GiB)
+2026-11-28 20:27:57 launch p1_q25_bf16 pid 1471772 attempt 1 (MemAvailable 210 GiB, df 322 GiB)
+2026-11-28 20:37:37 exit p1_q25_bf16 rc 0 mark None after 10 min
+2026-11-28 20:37:37 launch p1_q3_bf16 pid 1475568 attempt 1 (MemAvailable 170 GiB, df 322 GiB)
+2026-11-28 20:46:47 exit p1_q3_bf16 rc 0 mark None after 9 min
+2026-11-28 20:46:47 launch p1_a3b_bf16 pid 1478376 attempt 1 (MemAvailable 165 GiB, df 322 GiB)
+2026-11-28 20:50:57 exit p1_a3b_bf16 rc 0 mark None after 4 min
+2026-11-28 20:50:57 launch p2_q3_wiki_bf16 pid 1479746 attempt 1 (MemAvailable 162 GiB, df 322 GiB)
+2026-11-28 20:53:57 exit p2_q3_wiki_bf16 rc 0 mark None after 3 min
+2026-11-28 20:53:57 launch p2_a3b_wiki_bf16 pid 1480710 attempt 1 (MemAvailable 160 GiB, df 322 GiB)
+2026-11-28 20:54:57 exit p2_a3b_wiki_bf16 rc 0 mark None after 1 min
+2026-11-28 20:54:57 launch p2_q3_mmlu_bf16 pid 1481116 attempt 1 (MemAvailable 160 GiB, df 322 GiB)
+2026-11-28 21:40:38 exit p2_q3_mmlu_bf16 rc 0 mark None after 46 min
+2026-11-28 21:40:38 launch p2_a3b_mmlu_bf16 pid 1495561 attempt 1 (MemAvailable 133 GiB, df 322 GiB)
+2026-11-28 21:52:38 exit p2_a3b_mmlu_bf16 rc 0 mark None after 12 min
+2026-11-28 21:52:38 launch p2_q3_gsm8k_bf16 pid 1500540 attempt 1 (MemAvailable 111 GiB, df 322 GiB)
+2026-11-28 22:13:08 exit rec_q25_1x16384 rc 0 mark None after 105 min
+2026-11-28 22:13:08 no new record while ['prep_q25_1x16384'] waits for host memory
+2026-11-29 00:35:00 exit p2_q3_gsm8k_bf16 rc 0 mark None after 162 min
+2026-11-29 00:35:00 launch prep_q25_1x16384 pid 1556012 attempt 1 (MemAvailable 210 GiB, df 239 GiB)
+2026-11-29 01:08:11 exit prep_q25_1x16384 rc 0 mark None after 33 min
+2026-11-29 01:08:11 launch runa_q25_1x16384 pid 1565527 attempt 1 (MemAvailable 209 GiB, df 136 GiB)
+2026-11-29 01:21:01 exit runa_q25_1x16384 rc 0 mark None after 13 min
+2026-11-29 01:21:01 launch timed_q25_1x16384 pid 1569254 attempt 1 (MemAvailable 209 GiB, df 122 GiB)
+2026-11-29 01:50:11 exit timed_q25_1x16384 rc 0 mark None after 29 min
+2026-11-29 01:50:11 launch p1_a3b_fo pid 1578130 attempt 2 (MemAvailable 210 GiB, df 346 GiB)
+2026-11-29 02:04:02 exit p1_a3b_fo rc 0 mark None after 14 min
+2026-11-29 02:04:02 launch p1_summary pid 1582261 attempt 1 (MemAvailable 210 GiB, df 346 GiB)
+2026-11-29 02:04:02 launch p2_q3_wiki_fo pid 1582265 attempt 1 (MemAvailable 210 GiB, df 346 GiB)
+2026-11-29 02:04:12 exit p1_summary rc 0 mark None after 0 min
+2026-11-29 02:09:52 stop p2_q3_wiki_fo (scheduler stopping)
+2026-11-29 02:09:53 exit p2_q3_wiki_fo rc -15 mark I after 6 min
+2026-11-29 02:09:54 stopped
+2026-11-29 02:09:54 start pid 1584387: disk baseline 378 GiB (df 377), 56 jobs done
+2026-11-29 02:09:54 launch rec_q3_1x16384 pid 1584393 attempt 1 (MemAvailable 210 GiB, df 377 GiB)
+2026-11-29 02:09:54 launch p2_a3b_gsm8k_bf16 pid 1584404 attempt 1 (MemAvailable 210 GiB, df 377 GiB)
+2026-11-29 03:57:36 exit p2_a3b_gsm8k_bf16 rc 0 mark None after 108 min
+2026-11-29 03:57:36 launch p1x_q25_bf16 pid 1616118 attempt 1 (MemAvailable 59 GiB, df 377 GiB)
+2026-11-29 04:09:36 exit rec_q3_1x16384 rc 0 mark None after 120 min
+2026-11-29 04:09:36 stop p1x_q25_bf16 (prep_q3_1x16384 (Part 3 GPU step) has priority)
+2026-11-29 04:09:46 exit p1x_q25_bf16 rc -15 mark P after 12 min
+2026-11-29 04:09:46 launch prep_q3_1x16384 pid 1619705 attempt 1 (MemAvailable 210 GiB, df 271 GiB)
+2026-11-29 05:13:27 exit prep_q3_1x16384 rc 0 mark None after 64 min
+2026-11-29 05:13:27 launch runa_q3_1x16384 pid 1638237 attempt 1 (MemAvailable 210 GiB, df 136 GiB)
+2026-11-29 05:39:53 exit runa_q3_1x16384 rc 0 mark None after 26 min
+2026-11-29 05:39:53 launch timed_q3_1x16384 pid 1646323 attempt 1 (MemAvailable 210 GiB, df 120 GiB)
+2026-11-29 06:19:14 exit timed_q3_1x16384 rc 0 mark None after 39 min
+2026-11-29 06:19:14 launch e2e_summary pid 1658327 attempt 1 (MemAvailable 211 GiB, df 377 GiB)
+2026-11-29 06:19:14 launch p2_q3_wiki_fo pid 1658328 attempt 2 (MemAvailable 211 GiB, df 377 GiB)
+2026-11-29 06:19:24 exit e2e_summary rc 0 mark None after 0 min
+2026-11-29 06:32:24 exit p2_q3_wiki_fo rc 0 mark None after 13 min
+2026-11-29 06:32:24 launch p2_a3b_wiki_fo pid 1663715 attempt 1 (MemAvailable 210 GiB, df 377 GiB)
+2026-11-29 06:56:34 exit p2_a3b_wiki_fo rc 0 mark None after 24 min
+2026-11-29 06:56:34 launch p2_q3_mmlu_fo pid 1672541 attempt 1 (MemAvailable 210 GiB, df 377 GiB)
+2026-11-29 12:10:58 exit p2_q3_mmlu_fo rc 0 mark None after 314 min
+2026-11-29 19:35:36 launch p1x_q25_fo pid 2098787 attempt 1 (MemAvailable 209 GiB, df 327 GiB)
+2026-11-29 20:16:27 exit p1x_q25_fo rc 0 mark None after 41 min
+2026-11-29 20:16:27 launch p1x_q25_bf16 pid 2119609 attempt 2 (MemAvailable 209 GiB, df 327 GiB)
+2026-11-29 20:26:07 exit p1x_q25_bf16 rc 0 mark None after 10 min
+2026-11-29 20:26:07 launch p1x_q3_fo pid 2124327 attempt 1 (MemAvailable 209 GiB, df 327 GiB)
+2026-11-29 21:27:18 exit p1x_q3_fo rc 0 mark None after 61 min
+2026-11-29 21:27:18 launch p1x_q3_bf16 pid 2163850 attempt 1 (MemAvailable 208 GiB, df 308 GiB)
+2026-11-29 21:37:28 exit p1x_q3_bf16 rc 0 mark None after 10 min
+2026-11-29 21:37:28 launch p1x_a3b_fo pid 2171438 attempt 1 (MemAvailable 209 GiB, df 308 GiB)
+2026-11-29 22:05:18 exit p1x_a3b_fo rc 0 mark None after 28 min
+2026-11-29 22:05:18 launch p1x_a3b_bf16 pid 2183661 attempt 1 (MemAvailable 209 GiB, df 308 GiB)
+2026-11-29 22:09:48 exit p1x_a3b_bf16 rc 0 mark None after 5 min
+2026-11-29 22:09:48 launch p1x_summary pid 2186717 attempt 1 (MemAvailable 208 GiB, df 308 GiB)
+2026-11-29 22:09:58 exit p1x_summary rc 0 mark None after 0 min

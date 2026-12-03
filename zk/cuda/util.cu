@@ -382,6 +382,26 @@ extern "C" __global__ void rowdot_i8(const int8_t* X, int64_t L, const uint32_t*
   rowdot_impl<int8_t>(X, L, e, en, nch, CH, part);
 }
 
+// Short rows (L <= 32): one thread per row, the result stored at once: out (ext SoA, stride on) [row]
+// = sum_j e[j] X[row * L + j]  (rowdot_impl gives a block to each row: mostly idle threads for short rows)
+template <typename T>
+__device__ void rowdot_small_impl(const T* __restrict__ X, int64_t R, int64_t L, const uint32_t* __restrict__ e,
+                                  int64_t en, uint32_t* __restrict__ out, int64_t on) {
+  for (int64_t row = GID; row < R; row += GSTRIDE) {
+    EF acc = ef_zero();
+    for (int64_t j = 0; j < L; j++) acc = add(acc, mulb(ef_load(e, j, en), tofield<T>(X[row * L + j])));
+    ef_store(out, row, on, acc);
+  }
+}
+extern "C" __global__ void rowdot_small_b(const uint32_t* X, int64_t R, int64_t L, const uint32_t* e, int64_t en,
+                                          uint32_t* out, int64_t on) {
+  rowdot_small_impl<uint32_t>(X, R, L, e, en, out, on);
+}
+extern "C" __global__ void rowdot_small_i8(const int8_t* X, int64_t R, int64_t L, const uint32_t* e, int64_t en,
+                                           uint32_t* out, int64_t on) {
+  rowdot_small_impl<int8_t>(X, R, L, e, en, out, on);
+}
+
 // Several tables at once over int16 rows (one read of X): part[(row * nch + ch) * ns + s] (AoS D
 // words) = sum_{j in chunk ch} e_s[j] X[row * L + j], with e_s = e + s * EXT_D * L (SoA, stride L).
 #define RM_MAX 8

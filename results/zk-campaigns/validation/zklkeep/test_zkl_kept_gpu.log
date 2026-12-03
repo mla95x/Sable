@@ -1,0 +1,10 @@
+[writers] 2 domains: 1 memory tags, 4 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 200: 2; table-tag lookups:  (total 0); all < p = 2,130,706,433; 0.0s on 24 threads
+[writers] final-layer key 0144b5b4aa4ce42e: passed the check when this code first made it (kept record, summary 91f989d6ea39c3ba); not re-run
+[writers] 2 domains: 1 memory tags, 4 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 200: 2; table-tag lookups:  (total 0); all < p = 2,130,706,433; 0.0s on 24 threads
+[writers] 2 domains: 1 memory tags, 4 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 200: 2; table-tag lookups:  (total 0); all < p = 2,130,706,433; 0.0s on 24 threads
+[writers] final-layer key 0000000000000000: passed the check when this code first made it (kept record, summary 91f989d6ea39c3ba); not re-run
+  honest, first: (1, 1)
+  honest, kept: (1, 1, True, True)
+  default path, same key: True
+  forged, honest digest in the record: refused: writers: memory tag 200: 1 writer rows repeat a (tag, id) of another live writer (identifi
+  control (constant key digest): forged: accepted

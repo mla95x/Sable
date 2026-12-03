@@ -1,0 +1,37 @@
+Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   5%|▍         | 37/771 [00:00<00:02, 366.74it/s]Loading weights:  10%|▉         | 74/771 [00:00<00:05, 123.64it/s]Loading weights:  16%|█▌        | 121/771 [00:00<00:03, 194.29it/s]Loading weights:  20%|█▉        | 151/771 [00:00<00:03, 199.73it/s]Loading weights:  29%|██▉       | 222/771 [00:01<00:02, 238.82it/s]Loading weights:  32%|███▏      | 250/771 [00:01<00:02, 197.67it/s]Loading weights:  35%|███▌      | 273/771 [00:01<00:02, 174.90it/s]Loading weights:  64%|██████▍   | 496/771 [00:01<00:00, 541.03it/s]Loading weights:  74%|███████▍  | 571/771 [00:02<00:00, 260.80it/s]Loading weights: 100%|██████████| 771/771 [00:02<00:00, 333.38it/s]
+11:51:05 BF16 loaded from <home>/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 437s, attention sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+11:51:08 wiki S=2048: 145 windows ({'tokens': 298938}), tokenized in 3s
+11:51:11 bf16 wiki_2048 window 1/2: nll 2400.9755 (1.17292/token, ppl 3.2314) top1 0.7450 2.9s peak GPU 63.4 GiB
+11:51:12 bf16 wiki_2048 window 2/2: nll 1019.4788 (0.49804/token, ppl 1.6455) top1 0.8754 0.4s peak GPU 63.4 GiB
+11:51:12 RESULT bf16 wiki_2048 {"windows": 2, "undefined": [], "tokens": 4094, "ppl": 2.305920154766783, "se_ppl": 0.778119459796232, "seconds": 3.309309482574463}
+11:51:13 wiki S=4096: 72 windows ({'tokens': 298938}), tokenized in 2s
+11:51:14 bf16 wiki_4096 window 1/2: nll 3201.0363 (0.78169/token, ppl 2.1852) top1 0.8186 0.8s peak GPU 63.4 GiB
+11:51:15 bf16 wiki_4096 window 2/2: nll 4903.9221 (1.19754/token, ppl 3.3120) top1 0.7153 0.8s peak GPU 63.4 GiB
+11:51:15 RESULT bf16 wiki_4096 {"windows": 2, "undefined": [], "tokens": 8190, "ppl": 2.6902023538396036, "se_ppl": 0.5593537846190656, "seconds": 1.6061432361602783}
+11:51:16 wiki S=16384: 18 windows ({'tokens': 298938}), tokenized in 1s
+11:51:20 bf16 wiki_16384 window 1/1: nll 17162.8398 (1.04760/token, ppl 2.8508) top1 0.7396 3.7s peak GPU 68.2 GiB
+11:51:20 RESULT bf16 wiki_16384 {"windows": 1, "undefined": [], "tokens": 16383, "ppl": 2.850802544606492, "se_ppl": null, "seconds": 3.6750833988189697}
+	Command being timed: "python -m q17scripts.ppl_long bf16 <home>/zkbench/q17/val/p1/q25/bf16 wiki:2048:2 wiki:4096:2 wiki:16384:1"
+	User time (seconds): 39.08
+	System time (seconds): 38.80
+	Percent of CPU this job got: 16%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:42.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5324120
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2718
+	Minor (reclaiming a frame) page faults: 1712955
+	Voluntary context switches: 185407
+	Involuntary context switches: 348
+	Swaps: 0
+	File system inputs: 128478656
+	File system outputs: 576
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

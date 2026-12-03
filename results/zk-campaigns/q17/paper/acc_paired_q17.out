@@ -1,0 +1,4 @@
+q3 gsm8k: bf16 94.01 fo 92.19 diff -1.82 se 0.68 only fo 29 only bf16 53
+a3b gsm8k: bf16 92.42 fo 91.36 diff -1.06 se 0.71 only fo 37 only bf16 51
+q3 mmlu: bf16 81.82 fo 80.40 diff -1.42 se 0.23 only fo 437 only bf16 636
+a3b mmlu: bf16 79.62 fo 78.02 diff -1.60 se 0.23 only fo 400 only bf16 624

@@ -1,0 +1,70 @@
+load structure 5s
+    [build] Poseidon2: 16.3s, RSS 17.1 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 32.29s, levels (cached) 10.04s, upload 32.42s, kernel 1.09s
+    [build] node values: 75.9s, RSS 56.6 GiB
+    [build] algebra: 172.8s, RSS 79.4 GiB
+    [build] assemble: 43.3s, RSS 122.6 GiB
+  build from the per-shape skeleton 308s, 216 domains, 51.5G cells
+  statement map 0.0s
+layer 1: build 308s, peak RSS 129 GiB
+    [build] Poseidon2: 55.6s, RSS 125.7 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 4.10s, levels (cached) 0.01s, upload 3.11s, kernel 1.04s
+    [build] node values: 8.3s, RSS 126.7 GiB
+    [build] algebra: 3.1s, RSS 126.7 GiB
+    [build] assemble: 9.4s, RSS 126.7 GiB
+  build from the per-shape skeleton 76s, 216 domains, 51.5G cells
+layer 1: build (fixed columns resident) 76s, peak RSS 133 GiB
+layer 1: public input and aux 0.0s
+[logup] layer: D = 11,954,498,060 = 2^33.4768 lookup slots (bound 2^33.48), 14-bit grinding: 103.478 bits (target 103.4)
+[writers] 216 domains: 9 memory tags, 2,829,955,371 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 7,651,588, 79: 3,124,758, 82: 1,244,827,511, 83: 134,388,996, 84: 15,345,628, 90: 379,390,554, 92: 209,214, 93: 1,673,712, 94: 1,600,655,360; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 67.6s on 5 threads
+<home>/Sable-k8b/zk/recur/layer.py:130: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+layer 1: setup (computed) 76.1s
+layer 1: prove 84s, proof 31.89 MiB (206,298 messages)
+layer 1: prove (warm) 62.3s
+layer 2: record 170s: 53,344,973 algebra ops, public input 4 values, peak RSS 133 GiB
+layer 2: build 88s, 918,824 permutations, 23 domains, 2.64G cells
+  [outprep] saved layer2.prep 12.1s
+    [build] node values on the GPU (per-shape inputs): shape arrays 8.67s, sources 2.26s, levels (saved) 1.24s, upload 1.56s, kernel 2.77s
+    [fill] Poseidon2 0.9s, node values 16.5s, algebra 1.7s, capture (once per shape) 18.2s, domains 1.5s
+  [outprep] captured the skeleton layer2.prep.skel 40.3s
+[logup] layer: D = 532,493,132 = 2^28.9882 lookup slots (bound 2^33.48), 14-bit grinding: 107.967 bits (target 103.4)
+[writers] 23 domains: 9 memory tags, 151,287,797 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 512,012, 79: 17,877, 82: 91,531,046, 83: 10,371,359, 84: 1,094,396, 90: 15,454,274, 92: 2,124, 93: 16,992, 94: 73,505,920; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 14.4s on 1 threads
+layer 2: setup (computed) 14.8s
+layer 2: prove 409s, proof 2.02 MiB (26,955 messages)
+layer 2: prove (warm) 4.9s
+layer 3 (zero knowledge, client 0): record + build 13s
+  [outprep] saved layer3.zk0.prep 0.3s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.19s, sources 0.06s, levels (saved) 0.02s, upload 0.02s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.3s, algebra 0.0s, capture (once per shape) 0.6s, domains 0.1s
+  [outprep] captured the skeleton layer3.zk0.prep.skel 1.2s
+[logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+[writers] 23 domains: 9 memory tags, 11,207,450 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 51,960, 79: 17,877, 82: 3,251,504, 83: 677,676, 84: 116,788, 90: 1,695,118, 92: 2,124, 93: 16,992, 94: 7,010,400; table-tag lookups: 7: 1,024, 8: 8 (total 1,032); all < p = 2,130,706,433; 0.6s on 24 threads
+layer 3 (zero knowledge, client 0): setup 1s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 57, 'W': 93, 'H': 30}
+layer 3 (zero knowledge, client 0): prove 88.7s, proof 858 KiB (133 messages)
+layer 3 (zero knowledge, client 0): prove (warm) 2.4s, proof 858 KiB (133 messages)
+final verify, client 0 (zero-knowledge layer 3 + its commitments) 1.01s: True
+  client 0's key: 103 KiB, digest b00093aa84927ce827c949cded1c9e60a955965900a5f4dfda8b85b28cf949dd
+	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=<home>/zkbench/takeover/r16_prep ZK_OUTPREP=<home>/zkbench/takeover/r16_outprep ZK_L1STORE=<home>/zkbench/takeover/r16_store python -m scripts.outer_cached <home>/zkbench/q16/chains/q3_1x16384 <home>/zkbench/takeover/r16_cache.pkl <home>/zkbench/takeover/runs/r16 3 zk"
+	User time (seconds): 1879.69
+	System time (seconds): 274.13
+	Percent of CPU this job got: 143%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 25:03.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 139657980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4581
+	Minor (reclaiming a frame) page faults: 26530592
+	Voluntary context switches: 181765
+	Involuntary context switches: 12369
+	Swaps: 0
+	File system inputs: 97772320
+	File system outputs: 58213840
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

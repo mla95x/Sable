@@ -20,7 +20,7 @@ class GOps:
         self.f = {n: self.mod.get_function(n) for n in (
             "ext_fold", "ext_fold_many", "fold_list_p", "base_fold", "ext_fold_p", "ext_fold_many_p", "base_fold_p", "eh_build", "ext_fold_hi", "ext_fold_hi_p", "comb_coefs", "tail_expand", "eq_expand", "ext_mul_vec", "ext_scale",
             "ext_axpy", "base_axpy", "ext_dot_partial", "base_ext_dot_partial", "to_field",
-            "eq_segments", "eq_outer", "gkr_pair", "gkr_pair_list", "base_inv", "cw_fold", "rowdot_b", "rowdot_i8", "rowdot_m16", "coldot_b", "coldot_i8")}
+            "eq_segments", "eq_outer", "gkr_pair", "gkr_pair_list", "base_inv", "cw_fold", "rowdot_b", "rowdot_i8", "rowdot_small_b", "rowdot_small_i8", "rowdot_m16", "coldot_b", "coldot_i8")}
 
     # host <-> device ------------------------------------------------------
     def const(self, a):
@@ -263,6 +263,15 @@ class GOps:
 
     def rowdot(self, X, e, R, L):
         """out[:, r] = sum_j e[:, j] X[r L + j]; X int32 field or int8 (R*L,), e (D, L) -> (D, R)."""
+        if not (X.is_cuda and X.dtype in (torch.int32, torch.int8) and X.is_contiguous() and X.numel() >= R * L):
+            raise TypeError(f"rowdot: X must be a contiguous int32 / int8 device tensor of R L entries "
+                            f"({X.dtype}, {X.device}, {X.numel()} for {R} x {L}); int16: rowdot_multi")
+        if L <= 32:                     # short rows: a thread per row (rowdot_b's block per row idles)
+            out = torch.empty((self.D, R), dtype=torch.int32, device="cuda")
+            fn = self.f["rowdot_small_i8" if X.dtype == torch.int8 else "rowdot_small_b"]
+            kern.launch(fn, min((R + NT - 1) // NT, 1 << 20), NT,
+                        [ptr(X), i64(R), i64(L), ptr(e), i64(e.stride(0)), ptr(out), i64(out.stride(0))])
+            return out
         CH = 1 << 16
         nch = (L + CH - 1) // CH
         part = torch.empty((R * nch, self.D), dtype=torch.int32, device="cuda")

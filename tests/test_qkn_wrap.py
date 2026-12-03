@@ -1,4 +1,4 @@
-"""Regression for the QK-norm head-row ShiftQ8 wrap (found in the Qwen3 audit): with the unscaled minimality
+"""Regression for the QK-norm head-row ShiftQ8 wrap: with the unscaled minimality
 relation 4 asel - 255 s, an exponent up to 22 let the relation reach 2^30.4, so a prover could claim e = 22
 for any head row with limbs (4 asel - 255 2^22) mod p and the verifier accepted.  The head rows now take
 the quartered relation (e >= 2, asel - 255 s / 4 in two 14-bit limbs).  The same forgery (every Q / K head

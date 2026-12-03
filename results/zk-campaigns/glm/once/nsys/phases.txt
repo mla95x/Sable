@@ -1,0 +1,113 @@
+request 4096@nsys: NVTX window 160.83 s, rank 0 = pid 1418108
+timers of this (traced) request: {'build': 0.0, 'calib+forward': 45.2, 'setup': 45.2, 'commit': 16.2, 'prove': 72.2, 'pcs': 26.0, 'total': 160.5}
+untraced sweep, mean of 3 measured requests (<home>/<user>/glm_runs/bench2/1x4k/main.log): {'build': 0.0, 'calib+forward': 43.4, 'setup': 43.4, 'commit': 16.0, 'prove': 64.5, 'pcs': 24.4, 'total': 149.3}
+
+phase          nsys window s  timer s    diff untraced s traced/untraced
+calib+forward          45.22     45.2    0.0%       43.4            4.1%
+commit                 16.77     16.2    3.5%       16.0            1.5%
+prove                  72.47     72.2    0.4%       64.5           12.0%
+pcs                    26.03     26.0    0.1%       24.4            6.4%
+request               160.83    160.5    0.2%      149.3
+5% check: prove: traced vs untraced +12.0% (tracing overhead or run-to-run spread); pcs: traced vs untraced +6.4% (tracing overhead or run-to-run spread)
+
+== calib+forward: 45.22 s window
+  process          GPU busy s  busy %  kernel s  launches
+  rank0 pid 1418108      13.02   28.8%     13.03    283810
+  pid 1418460           22.22   49.1%     22.23    497835
+  pid 1418461           11.56   25.6%     11.56    265631
+  pid 1418462           15.69   34.7%     15.69    351051
+  pid 1418463           15.18   33.6%     15.19    374524
+  pid 1418464           11.44   25.3%     11.44    292594
+  pid 1418465           19.53   43.2%     19.54    386419
+  pid 1418466           15.00   33.2%     15.00    361187
+  copies CUDA_MEMCPY_KIND_HTOD: n=23876 2222.1 GB 42.62 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOH: n=74086 395.9 GB 9.40 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOD: n=291850 1543.7 GB 0.84 s (summed over processes)
+     28.64 s   1096454  vectorized_elementwise_kernel
+     25.76 s    348865  elementwise_kernel
+     25.61 s      6036  p2_leaf_chunk
+     10.12 s     11937  fft_pass_kernel
+      7.20 s    577343  unrolled_elementwise_kernel
+      4.80 s      3194  mk
+      4.71 s    124607  reduce_kernel
+      4.13 s    257659  Kernel2
+      3.08 s      3360  kda_u
+      2.67 s     93858  index_elementwise_kernel
+      2.16 s      7383  CatArrayBatchedCopy_vectorized
+      1.58 s     44817  f32_i8
+
+== commit: 16.77 s window
+  process          GPU busy s  busy %  kernel s  launches
+  rank0 pid 1418108       4.26   25.4%      4.26     69010
+  pid 1418461            6.81   40.6%      6.82    112357
+  pid 1418462            2.37   14.1%      2.37     29328
+  pid 1418463            7.03   41.9%      7.03    114140
+  pid 1418464           10.64   63.4%     10.64    186142
+  pid 1418466            7.12   42.5%      7.13    114585
+  copies CUDA_MEMCPY_KIND_HTOD: n=6765 397.2 GB 7.95 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOH: n=18700 213.8 GB 3.85 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOD: n=32459 113.9 GB 0.11 s (summed over processes)
+      9.65 s    227764  vectorized_elementwise_kernel
+      7.13 s     81664  elementwise_kernel
+      5.18 s       758  p2_leaf_chunk
+      3.57 s    118646  unrolled_elementwise_kernel
+      2.72 s      1763  mk
+      2.40 s      1423  fft_pass_kernel
+      1.95 s     29270  reduce_kernel
+      1.46 s     47565  Kernel2
+      0.90 s       992  kda_u
+      0.85 s     24960  index_elementwise_kernel
+      0.84 s     35022  f32_i64
+      0.48 s      1332  CatArrayBatchedCopy_vectorized
+
+== prove: 72.47 s window
+  process          GPU busy s  busy %  kernel s  launches
+  rank0 pid 1418108      29.83   41.2%     29.83    924048
+  pid 1418460           35.63   49.2%     35.63   1109427
+  pid 1418461           27.94   38.6%     27.94    862120
+  pid 1418462           28.00   38.6%     28.00    869049
+  pid 1418463           35.54   49.0%     35.54   1111187
+  pid 1418464           35.44   48.9%     35.44   1111285
+  pid 1418465           32.35   44.6%     32.35    971556
+  pid 1418466           35.70   49.3%     35.70   1109921
+  copies CUDA_MEMCPY_KIND_HTOD: n=534147 1666.8 GB 44.34 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOH: n=78606 696.8 GB 16.51 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOD: n=348403 1503.3 GB 0.90 s (summed over processes)
+    104.40 s   1096437  sc_round
+     28.54 s   1290491  vectorized_elementwise_kernel
+     23.75 s   1434874  elementwise_kernel
+     14.19 s     99159  tr_send_cols
+     13.91 s     97052  lincomb
+     10.73 s    188395  f32_i64
+     10.28 s    585301  unrolled_elementwise_kernel
+      6.97 s    404503  tr_chal
+      6.06 s      4870  leaf
+      5.20 s    174628  reduce_kernel
+      4.93 s      1596  rowdot_i8
+      3.93 s     86261  gkr_pair_list
+
+== pcs: 26.03 s window
+  process          GPU busy s  busy %  kernel s  launches
+  rank0 pid 1418108       9.90   38.0%      9.90    175331
+  pid 1418460           10.68   41.0%     10.68    206447
+  pid 1418461            8.53   32.8%      8.53    154091
+  pid 1418462            8.59   33.0%      8.59    163581
+  pid 1418463           10.69   41.0%     10.69    208311
+  pid 1418464           10.70   41.1%     10.70    208417
+  pid 1418465            9.70   37.2%      9.70    171682
+  pid 1418466           10.68   41.0%     10.68    206520
+  copies CUDA_MEMCPY_KIND_HTOD: n=30744 1044.3 GB 20.95 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOH: n=64381 477.1 GB 10.88 s (summed over processes)
+  copies CUDA_MEMCPY_KIND_DTOD: n=102936 1492.0 GB 0.66 s (summed over processes)
+     25.84 s    553322  vectorized_elementwise_kernel
+     15.16 s    138213  elementwise_kernel
+      7.86 s     13387  fft_pass_kernel
+      6.96 s    269090  unrolled_elementwise_kernel
+      4.46 s     71660  reduce_kernel
+      3.29 s      6803  p2_leaf_chunk
+      2.82 s    102979  Kernel2
+      2.75 s      8396  CatArrayBatchedCopy_vectorized
+      2.36 s      2592  kda_u
+      2.30 s     62385  index_elementwise_kernel
+      1.73 s     49944  f32_i8
+      1.27 s       121  tr_grind

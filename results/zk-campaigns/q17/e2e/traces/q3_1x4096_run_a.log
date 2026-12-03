@@ -1,0 +1,64 @@
+load structure 3s
+    [build] Poseidon2: 8.6s, RSS 6.9 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 1.70s, levels (cached) 0.65s, upload 2.95s, kernel 0.16s
+    [build] node values: 5.5s, RSS 16.5 GiB
+    [build] algebra: 0.7s, RSS 19.7 GiB
+    [build] assemble: 13.6s, RSS 34.9 GiB
+  build from the per-shape skeleton 28s, 75 domains, 15.2G cells
+  statement map 2.4s
+layer 1: build 31s, peak RSS 41 GiB
+    [build] Poseidon2: 7.4s, RSS 40.9 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.45s, levels (cached) 0.00s, upload 0.60s, kernel 0.17s
+    [build] node values: 1.2s, RSS 40.9 GiB
+    [build] algebra: 1.0s, RSS 40.9 GiB
+    [build] assemble: 2.6s, RSS 40.9 GiB
+  build from the per-shape skeleton 12s, 75 domains, 15.2G cells
+layer 1: build (fixed columns resident) 12s, peak RSS 43 GiB
+layer 1: public input and aux 0.0s
+<home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+layer 1: setup (computed) 2.5s
+layer 1: prove 23s, proof 9.30 MiB (64,563 messages)
+layer 1: prove (warm) 21.6s
+layer 2: record 52s: 14,567,397 algebra ops, public input 4 values, peak RSS 43 GiB
+layer 2: build 20s, 295,259 permutations, 23 domains, 0.82G cells
+  [outprep] saved layer2.prep 3.3s
+    [build] node values on the GPU (per-shape inputs): shape arrays 2.24s, sources 0.48s, levels (saved) 0.32s, upload 0.22s, kernel 0.62s
+    [fill] Poseidon2 0.3s, node values 3.9s, algebra 0.4s, capture (once per shape) 3.6s, domains 0.4s
+  [outprep] captured the skeleton layer2.prep.skel 8.9s
+layer 2: setup (computed) 0.1s
+layer 2: prove 3s, proof 1.43 MiB (25,426 messages)
+layer 2: prove (warm) 3.0s
+layer 3 (zero knowledge, client 0): record + build 10s
+  [outprep] saved layer3.zk0.prep 0.2s
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.10s, sources 0.03s, levels (saved) 0.01s, upload 0.02s, kernel 0.00s
+    [fill] Poseidon2 0.1s, node values 0.2s, algebra 0.0s, capture (once per shape) 0.5s, domains 0.0s
+  [outprep] captured the skeleton layer3.zk0.prep.skel 0.8s
+layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 41, 'W': 86, 'H': 25}
+layer 3 (zero knowledge, client 0): prove 2.3s, proof 819 KiB (133 messages)
+layer 3 (zero knowledge, client 0): prove (warm) 2.4s, proof 819 KiB (133 messages)
+final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.85s: True
+  client 0's key: 103 KiB, digest 013f7b1bcb2b0d3840d005969a24d2bffa09cf6dd287fe124f472e1005c07fa7
+	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=<home>/zkbench/q17/e2e/prep/q3_1x4096 ZK_OUTPREP=<home>/zkbench/q17/e2e/outprep/q3_1x4096 ZK_L1STORE=<home>/zkbench/q17/e2e/store/q3_1x4096 python -m scripts.outer_cached <home>/zkbench/q16/chains/q3_1x4096 <home>/zkbench/q17/e2e/cache/cache_q3_1x4096.pkl <home>/zkbench/q17/e2e/runs/q3_1x4096_a 3 zk"
+	User time (seconds): 305.03
+	System time (seconds): 41.25
+	Percent of CPU this job got: 154%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:44.31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 45149384
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 5814517
+	Voluntary context switches: 3021
+	Involuntary context switches: 1590
+	Swaps: 0
+	File system inputs: 1958328
+	File system outputs: 21851320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,29 @@
+trace 1018s, RSS 62 GiB
+structure fingerprint fc505863e6433bdd
+assignment message sha256 fc1e534f834498fe
+tracer state freed, RSS 23 GiB
+plans 419s: 7,505,169 permutations, 200,863,405 algebra ops, peak RSS 65 GiB
+saved 89s, 34.3 GiB
+	Command being timed: "env ZK_WD_SILENT=10800 python -m scripts.layer1_cached record <home>/zkbench/q16/chains/q25_2x4096 <home>/zkbench/q16/cache/cache_q25_2x4096.pkl"
+	User time (seconds): 1677.51
+	System time (seconds): 102.24
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 28:47.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 68005228
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 26808040
+	Voluntary context switches: 69014
+	Involuntary context switches: 9099
+	Swaps: 0
+	File system inputs: 69072432
+	File system outputs: 71884328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

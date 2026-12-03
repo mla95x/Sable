@@ -10,7 +10,7 @@ ending in claims m~_i(pt) for every chunk.  Multiplicities stay on the host
 as uint8 with a sparse list of entries >= 255."""
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from .fe import fe
 from .ext import gops
 from . import gkr
@@ -20,7 +20,13 @@ from . import sumcheck as sc
 from .sumcheck import Tab, FULL
 from .ext import dev as _dev
 
-LIMIT = 1 << 30
+LIMIT = 1 << 30                   # the paper's chunk bound (sec. 4.3; with 11-bit lookup grinding)
+# GLM proofs: chunks of up to this many lookups (< P, int32 counts; half the multiplicity units), which
+# doubles the LogUp error term, offset by one more bit of lookup grinding (glmproof.GRIND_LOOKUP)
+GLM_LIMIT = (1 << 31) - (1 << 25)
+# a GLM dynamic LogUp set's terms at most (docs/zk/commitment-unique-decoding.md): 2^31.5, so its
+# compression term with the 12-bit lookup grinding stays >= 103.4 bits (123.95474 - 1 - 31.5 + 11.99999 = 103.45473)
+GLM_DYN_LIMIT = int(2 ** 31.5)
 
 
 class Chunks:
@@ -70,7 +76,7 @@ class Chunks:
                 self._side.wait_event(ev)
                 m.record_stream(self._side)
                 big = (m >= 255).nonzero().view(-1)          # syncs the side stream only
-                u8 = torch.empty(m.shape, dtype=torch.uint8, pin_memory=True)
+                u8 = _shared_host(m.numel())
                 u8.copy_(m.clamp(max=255).to(torch.uint8), non_blocking=True)
                 self.store[i] = (u8, big.cpu().pin_memory(), m[big].cpu().pin_memory())
                 self._side.synchronize()
@@ -91,18 +97,56 @@ class Chunks:
         return len(self.store)
 
     def assign_bytes(self):
-        lines = [f"{d}\t{l}\t{c}" for (d, l), c in self.assign.items()]
-        return ("\n".join(lines)).encode()
+        return _assign_bytes(self.assign)
+
+
+def _shared_host(n):
+    """A uint8 host buffer in shared memory, page-locked (cudaHostRegister): the device copy into it runs
+    at full speed, and sending it to another process (glmdist's coordinator) passes its handle instead of
+    copying it into shared memory first (as torch does for pinned memory)."""
+    import weakref
+    t = torch.empty(n, dtype=torch.uint8).share_memory_()
+    if int(torch.cuda.cudart().cudaHostRegister(t.data_ptr(), n, 0)) != 0:
+        return torch.empty(n, dtype=torch.uint8, pin_memory=True)
+    weakref.finalize(t, _host_unregister, t.data_ptr())
+    return t
+
+
+def _host_unregister(ptr):
+    torch.cuda.cudart().cudaHostUnregister(ptr)
+
+
+def _assign_bytes(assign):
+    return "\n".join(f"{d}\t{l}\t{c}" for (d, l), c in assign.items()).encode()
 
 
 def parse_assign(b):
+    """Verifier: the chunk assignment {(domain, lookup): chunk} of the message b.  Refused unless b is the canonical
+    encoding of the result (Chunks.assign_bytes: no repeated lookup, no other spelling of an integer), so an
+    assignment has one accepted message; bytes that are not UTF-8 raise UnicodeDecodeError, a ValueError."""
     out = {}
     if not b:
         return out
-    for ln in b.decode().split("\n"):
+    for ln in bytes(b).decode().split("\n"):
         d, l, c = ln.split("\t")
         out[(d, int(l))] = int(c)
+    if _assign_bytes(out) != bytes(b):
+        raise ValueError("lookup chunk assignment: not in canonical form")
     return out
+
+
+def check_assign(assign):
+    """Verifier: the number of multiplicity chunks of an assignment.  Chunk indices are 0..n-1 and every chunk holds
+    at least one lookup (an honest prover opens a chunk only to put a lookup in it: Chunks.take).  Defense in depth:
+    an unused chunk (m_i = 0) gives no soundness gain (the false chunks are fixed before Z, beta), but it would make the
+    message malleable and the verifier's work unbounded but by the lookups (docs/zk/assignment-pin.md).
+    The per-chunk lookup bound is checked at the end (proto.check_sets)."""
+    chunks = set(assign.values())
+    n = len(chunks)
+    if chunks != set(range(n)):
+        raise ValueError(f"lookup chunk assignment: chunk indices {sorted(chunks)[:8]} are not 0..{n - 1} "
+                         f"(an unused or out-of-range chunk)")
+    return n
 
 
 def _one(D):
@@ -178,7 +222,8 @@ def table_side(ctx, tcols, chunks, S, tmle):
             tv = tr.send(tv.T).T
         else:
             tv = tr.send(None).T
-            assert tv.shape == (D, tb.NV + 1)
+            if not (tv.shape == (D, tb.NV + 1)):
+                raise ValueError("proof: message shape")
         for j in range(tv.shape[1]):
             ctx.claim(f"tab{j}", pt, {0: tv[:, j]})
         tvs.append(tv)
@@ -191,7 +236,7 @@ def table_side(ctx, tcols, chunks, S, tmle):
                 qv = F.sub(qv, F.mul(F.c(bp), F.c(tv[:, j])))
             qf.append(np.array(qv, dtype=np.int64).reshape(D, 1))
         # finals [M0, M1, Q0, Q1] with the numerator sign folded into the terms
-        if not np.array_equal(red % P, sc.eval_terms(G.E, terms, [fm[0], fm[1], qf[0], qf[1]])):
+        if not np.array_equal(fred(red), sc.eval_terms(G.E, terms, [fm[0], fm[1], qf[0], qf[1]])):
             raise ValueError("LogUp: table leaf sumcheck failed")
     t = tr.challenge()
     pt = np.concatenate([rho, t.reshape(D, 1)], axis=1)
@@ -203,7 +248,8 @@ def table_side(ctx, tcols, chunks, S, tmle):
         tr.send(mv.T)
     else:
         mv = tr.send(None).T
-        assert mv.shape == (D, ncnk)
+        if not (mv.shape == (D, ncnk)):
+            raise ValueError("proof: message shape")
         s = F.zero
         for i in range(ncnk):
             s = F.add(s, F.mul(F.c(gam[:, i]), F.c(mv[:, i])))

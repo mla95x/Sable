@@ -1,0 +1,64 @@
+1795874368.533 load structure 3s
+1795874377.113     [build] Poseidon2: 8.6s, RSS 6.9 GiB
+1795874382.597     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 1.70s, levels (cached) 0.65s, upload 2.95s, kernel 0.16s
+1795874382.597     [build] node values: 5.5s, RSS 16.5 GiB
+1795874383.314     [build] algebra: 0.7s, RSS 19.7 GiB
+1795874396.874     [build] assemble: 13.6s, RSS 34.9 GiB
+1795874396.875   build from the per-shape skeleton 28s, 75 domains, 15.2G cells
+1795874399.302   statement map 2.4s
+1795874399.302 layer 1: build 31s, peak RSS 41 GiB
+1795874407.089     [build] Poseidon2: 7.4s, RSS 40.9 GiB
+1795874408.316     [build] node values on the GPU (per-shape inputs): shape arrays 0.00s, sources 0.45s, levels (cached) 0.00s, upload 0.60s, kernel 0.17s
+1795874408.318     [build] node values: 1.2s, RSS 40.9 GiB
+1795874409.277     [build] algebra: 1.0s, RSS 40.9 GiB
+1795874411.843     [build] assemble: 2.6s, RSS 40.9 GiB
+1795874411.843   build from the per-shape skeleton 12s, 75 domains, 15.2G cells
+1795874411.845 layer 1: build (fixed columns resident) 12s, peak RSS 43 GiB
+1795874412.584 layer 1: public input and aux 0.0s
+1795874412.586 <home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+1795874412.586   g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+1795874415.075 layer 1: setup (computed) 2.5s
+1795874437.592 layer 1: prove 23s, proof 9.30 MiB (64,563 messages)
+1795874459.164 layer 1: prove (warm) 21.6s
+1795874519.859 layer 2: record 52s: 14,567,397 algebra ops, public input 4 values, peak RSS 43 GiB
+1795874540.348 layer 2: build 20s, 295,259 permutations, 23 domains, 0.82G cells
+1795874543.660   [outprep] saved layer2.prep 3.3s
+1795874547.805     [build] node values on the GPU (per-shape inputs): shape arrays 2.24s, sources 0.48s, levels (saved) 0.32s, upload 0.22s, kernel 0.62s
+1795874552.251     [fill] Poseidon2 0.3s, node values 3.9s, algebra 0.4s, capture (once per shape) 3.6s, domains 0.4s
+1795874552.574   [outprep] captured the skeleton layer2.prep.skel 8.9s
+1795874552.948 layer 2: setup (computed) 0.1s
+1795874556.036 layer 2: prove 3s, proof 1.43 MiB (25,426 messages)
+1795874558.989 layer 2: prove (warm) 3.0s
+1795874569.384 layer 3 (zero knowledge, client 0): record + build 10s
+1795874569.582   [outprep] saved layer3.zk0.prep 0.2s
+1795874569.810     [build] node values on the GPU (per-shape inputs): shape arrays 0.10s, sources 0.03s, levels (saved) 0.01s, upload 0.02s, kernel 0.00s
+1795874570.360     [fill] Poseidon2 0.1s, node values 0.2s, algebra 0.0s, capture (once per shape) 0.5s, domains 0.0s
+1795874570.380   [outprep] captured the skeleton layer3.zk0.prep.skel 0.8s
+1795874570.797 layer 3 (zero knowledge, client 0): setup 0s; extended domains ['p2pub', 'p2limb', 'p2dec', 'p2table'], NV 20, round degree 11, columns of 2^21: {'F': 41, 'W': 86, 'H': 25}
+1795874573.117 layer 3 (zero knowledge, client 0): prove 2.3s, proof 819 KiB (133 messages)
+1795874575.489 layer 3 (zero knowledge, client 0): prove (warm) 2.4s, proof 819 KiB (133 messages)
+1795874576.540 final verify, client 0 (zero-knowledge layer 3 + its commitments) 0.85s: True
+1795874576.540   client 0's key: 103 KiB, digest 013f7b1bcb2b0d3840d005969a24d2bffa09cf6dd287fe124f472e1005c07fa7
+1795874579.199 	Command being timed: "env ZK_L1GPU=1 ZK_L1RESIDENT=1 ZK_L1PREP=<home>/zkbench/q17/e2e/prep/q3_1x4096 ZK_OUTPREP=<home>/zkbench/q17/e2e/outprep/q3_1x4096 ZK_L1STORE=<home>/zkbench/q17/e2e/store/q3_1x4096 python -m scripts.outer_cached <home>/zkbench/q16/chains/q3_1x4096 <home>/zkbench/q17/e2e/cache/cache_q3_1x4096.pkl <home>/zkbench/q17/e2e/runs/q3_1x4096_a 3 zk"
+1795874579.199 	User time (seconds): 305.03
+1795874579.199 	System time (seconds): 41.25
+1795874579.199 	Percent of CPU this job got: 154%
+1795874579.199 	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:44.31
+1795874579.199 	Average shared text size (kbytes): 0
+1795874579.199 	Average unshared data size (kbytes): 0
+1795874579.199 	Average stack size (kbytes): 0
+1795874579.199 	Average total size (kbytes): 0
+1795874579.199 	Maximum resident set size (kbytes): 45149384
+1795874579.199 	Average resident set size (kbytes): 0
+1795874579.199 	Major (requiring I/O) page faults: 2
+1795874579.199 	Minor (reclaiming a frame) page faults: 5814517
+1795874579.199 	Voluntary context switches: 3021
+1795874579.199 	Involuntary context switches: 1590
+1795874579.199 	Swaps: 0
+1795874579.199 	File system inputs: 1958328
+1795874579.200 	File system outputs: 21851320
+1795874579.200 	Socket messages sent: 0
+1795874579.200 	Socket messages received: 0
+1795874579.200 	Signals delivered: 0
+1795874579.200 	Page size (bytes): 4096
+1795874579.200 	Exit status: 0

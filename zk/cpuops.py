@@ -3,18 +3,20 @@ tensors of canonical values), computed exactly on the host with numpy (field.Ext
 verified without a GPU (llm.verify(..., cpu=True))."""
 import numpy as np
 import torch
-from .field import P, Ext
+from .field import P, Ext, fred
 
 
 def _np(t):
     """torch int32 field tensor -> numpy int64 (same shape)."""
     if isinstance(t, np.ndarray):
-        return np.asarray(t, dtype=np.int64) % P
+        return fred(np.asarray(t, dtype=np.int64))
     return t.detach().cpu().contiguous().numpy().view(np.uint32).astype(np.int64)
 
 
 def _t(a):
-    return torch.from_numpy(np.ascontiguousarray(np.asarray(a, dtype=np.int64) % P).astype(np.int32))
+    # fred: a canonical array itself (the recursive verifier's hooks keep its provenance; a % P copy resolved by
+    # value would make a message's zeros constants of the recorded proof)
+    return torch.from_numpy(np.ascontiguousarray(fred(np.asarray(a, dtype=np.int64))).astype(np.int32))
 
 
 class CPUOps:

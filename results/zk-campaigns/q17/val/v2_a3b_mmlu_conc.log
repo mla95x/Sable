@@ -1,0 +1,34 @@
+  mmlu 16/160 acc=0.7500 65s
+  mmlu 32/160 acc=0.6562 80s
+  mmlu 48/160 acc=0.6458 89s
+  mmlu 64/160 acc=0.6719 97s
+  mmlu 80/160 acc=0.6750 108s
+  mmlu 96/160 acc=0.6979 118s
+  mmlu 112/160 acc=0.6964 127s
+  mmlu 128/160 acc=0.7188 135s
+  mmlu 144/160 acc=0.7083 143s
+  mmlu 160/160 acc=0.7000 153s
+RESULT {"n": 160, "acc": 0.7, "macro_acc": 0.7066666666666667, "seconds": 153.29229855537415, "variant": "fo", "task": "mmlu", "limit": 160}
+	Command being timed: "python -m scripts.acc fo mmlu 160"
+	User time (seconds): 164.27
+	System time (seconds): 28.07
+	Percent of CPU this job got: 70%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:33.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 31669476
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 45
+	Minor (reclaiming a frame) page faults: 7877879
+	Voluntary context switches: 28027
+	Involuntary context switches: 1063
+	Swaps: 0
+	File system inputs: 57476032
+	File system outputs: 296
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,61 @@
+2026-11-30 07:20:30 == start (boot or restart) commit 900e1d6
+2026-11-30 07:20:30 r16_record start
+2026-11-30 07:20:30 p2_a3b_gsm8k_fp8 start (attempt 3)
+2026-11-30 09:18:15 r16_record exit 0, wall 1:57:45, peak RSS 162 GiB
+2026-11-30 09:18:15 r16 record fingerprint 33b006060f8c0f33 (expected 33b006060f8c0f33)
+2026-11-30 10:30:04 p2_q3_gsm8k_fp8 deferred to the end (user decision 10:35): marker set so the GPU lane goes on to the 4x4K test
+2026-11-30 11:31:11 p2_a3b_gsm8k_fp8 exit 0
+2026-11-30 11:33:01 r16_prep start
+2026-11-30 12:14:10 r16_prep: [logup] layer: D = 11,954,498,060 = 2^33.4768 lookup slots (bound 2^33.48), 14-bit grinding: 103.478 bits (target 103.4)
+2026-11-30 12:14:10 r16_prep exit 0, wall 41:08.55, peak RSS 165 GiB
+2026-11-30 12:14:10 r16 l1digest 8b3a03b2909c8370 (expected 8b3a03b2909c8370)
+2026-11-30 12:15:38 r16_run start
+2026-11-30 12:40:41 r16_run: [logup] layer: D = 11,954,498,060 = 2^33.4768 lookup slots (bound 2^33.48), 14-bit grinding: 103.478 bits (target 103.4)
+2026-11-30 12:40:41 r16_run: [logup] layer: D = 532,493,132 = 2^28.9882 lookup slots (bound 2^33.48), 14-bit grinding: 107.967 bits (target 103.4)
+2026-11-30 12:40:41 r16_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 12:40:41 r16_run exit 0, wall 25:03.18, peak RSS 133 GiB
+2026-11-30 12:40:41 r16 layer1.proof 1f1f52fb675eb00d layer2.proof 206cb9463cb443fa (expected 1f1f52fb675eb00d, 206cb9463cb443fa); final verify, client 0 (zero-knowledge layer 3 + its commitments) 1.01s: True
+2026-11-30 12:41:16 kW_record start
+2026-11-30 12:41:16 kR_record start
+2026-11-30 13:30:22 kR_record exit 0, wall 49:06.19, peak RSS 93 GiB
+2026-11-30 13:30:22 kW_record exit 0, wall 49:06.25, peak RSS 93 GiB
+2026-11-30 13:30:22 kW record fingerprint 1aa1b96dfb7d4d43 (expected 1aa1b96dfb7d4d43)
+2026-11-30 13:30:22 kR record fingerprint 1aa1b96dfb7d4d43 (expected 1aa1b96dfb7d4d43)
+2026-11-30 13:32:18 kR_prep start
+2026-11-30 13:48:28 kR_prep: [logup] layer: D = 6,130,574,860 = 2^32.5134 lookup slots (bound 2^33.48), 14-bit grinding: 104.441 bits (target 103.4)
+2026-11-30 13:48:28 kR_prep exit 0, wall 16:09.74, peak RSS 94 GiB
+2026-11-30 13:48:28 kR_run start
+2026-11-30 13:57:58 kR_run: [logup] layer: D = 6,130,574,860 = 2^32.5134 lookup slots (bound 2^33.48), 14-bit grinding: 104.441 bits (target 103.4)
+2026-11-30 13:57:58 kR_run: [logup] layer: D = 397,488,972 = 2^28.5663 lookup slots (bound 2^33.48), 14-bit grinding: 108.388 bits (target 103.4)
+2026-11-30 13:57:58 kR_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 13:57:58 kR_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 13:57:58 kR_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 13:57:58 kR_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 13:57:58 kR_run exit 0, wall 9:29.66, peak RSS 77 GiB
+2026-11-30 14:00:19 kW_prep start
+2026-11-30 14:10:08 kW_prep: [logup] layer: D = 6,130,574,860 = 2^32.5134 lookup slots (bound 2^33.48), 14-bit grinding: 104.441 bits (target 103.4)
+2026-11-30 14:10:08 kW_prep exit 0, wall 9:49.12, peak RSS 94 GiB
+2026-11-30 14:10:08 kW_run start
+2026-11-30 14:18:43 kW_run: [logup] layer: D = 6,130,574,860 = 2^32.5134 lookup slots (bound 2^33.48), 14-bit grinding: 104.441 bits (target 103.4)
+2026-11-30 14:18:43 kW_run: [logup] layer: D = 397,488,972 = 2^28.5663 lookup slots (bound 2^33.48), 14-bit grinding: 108.388 bits (target 103.4)
+2026-11-30 14:18:43 kW_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:18:43 kW_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:18:43 kW_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:18:43 kW_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:18:43 kW_run exit 0, wall 8:34.54, peak RSS 76 GiB
+2026-11-30 14:18:51 kX_run start
+2026-11-30 14:26:43 kX_run: [logup] layer: D = 6,130,574,860 = 2^32.5134 lookup slots (bound 2^33.48), 14-bit grinding: 104.441 bits (target 103.4)
+2026-11-30 14:26:43 kX_run: [logup] layer: D = 397,488,972 = 2^28.5663 lookup slots (bound 2^33.48), 14-bit grinding: 108.388 bits (target 103.4)
+2026-11-30 14:26:43 kX_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:26:43 kX_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:26:43 kX_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:26:43 kX_run: [logup] final layer: D = 41,489,664 = 2^25.3062 lookup slots (bound 2^26.00), 14-bit grinding: 111.648 bits (target 110.9)
+2026-11-30 14:26:43 kX_run exit 0, wall 7:52.58, peak RSS 78 GiB
+2026-11-30 14:26:43 cross layer1.proof 887cb44e2d8aecdf layer2.proof 5ca631b80482b79e (expected 887cb44e2d8aecdf, 5ca631b80482b79e); verified 4/4
+2026-11-30 14:26:43 client 0 key digest W 7acb4dc1a7ac6c0a R 7acb4dc1a7ac6c0a X 7acb4dc1a7ac6c0a
+2026-11-30 14:26:43 client 1 key digest W f7f75ad582729784 R f7f75ad582729784 X f7f75ad582729784
+2026-11-30 14:26:43 client 2 key digest W de1cb5671aee508b R de1cb5671aee508b X de1cb5671aee508b
+2026-11-30 14:26:43 client 3 key digest W 46047df5d626a11e R 46047df5d626a11e X 46047df5d626a11e
+2026-11-30 14:26:43 4x4K prep key files EQUAL (1)
+2026-11-30 14:26:43 4x4K outprep key files EQUAL (1)
+2026-11-30 14:26:43 == takeover DONE

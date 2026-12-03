@@ -1,8 +1,9 @@
-"""GPU Reed-Solomon encoding and BLAKE3 Merkle trees."""
+"""GPU Reed-Solomon encoding and Merkle trees (BLAKE3, or Poseidon2 with zk/mhash.py)."""
 import numpy as np
 import torch
 from . import rs
 from .gpu import module
+from . import mhash
 
 _TW = {}
 
@@ -71,14 +72,22 @@ def leaf_hashes(cw, D=8):
     return out
 
 
+def node_hash(cur, nxt, D=8):
+    """cur (2m, 8) int32 digests -> nxt (m, 8): the hash of each pair (zk/mhash.py)."""
+    if mhash.poseidon():
+        from . import p2gpu
+        p2gpu.node_hash(cur, nxt)
+    else:
+        module(D).node_hash(cur, nxt)
+
+
 def merkle_levels(leaves, D=8, keep=True):
     """leaves: (N, 8) int32.  Returns list of levels, leaves first, root last."""
-    m = module(D)
     levels = [leaves]
     cur = leaves
     while cur.shape[0] > 1:
         nxt = torch.empty((cur.shape[0] // 2, 8), dtype=torch.int32, device=cur.device)
-        m.node_hash(cur, nxt)
+        node_hash(cur, nxt, D)
         if keep:
             levels.append(nxt)
         else:

@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/771 [00:00<?, ?it/s]Loading weights:   3%|▎         | 25/771 [00:00<00:03, 192.48it/s]Loading weights:   6%|▌         | 45/771 [00:00<00:04, 162.96it/s]Loading weights:   8%|▊         | 62/771 [00:00<00:06, 104.35it/s]Loading weights:  10%|▉         | 76/771 [00:00<00:06, 107.99it/s]Loading weights:  15%|█▍        | 113/771 [00:00<00:05, 131.31it/s]Loading weights:  16%|█▋        | 127/771 [00:01<00:06, 98.10it/s] Loading weights:  19%|█▉        | 150/771 [00:01<00:05, 119.47it/s]Loading weights:  36%|███▌      | 275/771 [00:01<00:01, 307.27it/s]Loading weights:  44%|████▍     | 343/771 [00:01<00:01, 305.55it/s]Loading weights:  49%|████▉     | 377/771 [00:01<00:01, 287.14it/s]Loading weights:  53%|█████▎    | 407/771 [00:01<00:01, 267.53it/s]Loading weights:  56%|█████▋    | 434/771 [00:02<00:01, 218.63it/s]Loading weights: 100%|██████████| 771/771 [00:02<00:00, 357.30it/s]
+04:07:33 BF16 loaded from <home>/.cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd in 572s, attention sdpa
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (136936 > 131072). Running this sequence through the model will result in indexing errors
+04:08:37 pg19 S=16384: 92 windows ({'file': '/huggingface_cache/hub/datasets--emozilla--pg19-test/snapshots/c5e39bf32e33f9111323aa68d7d9000d22722035/data/test-00000-of-00001-29a571947c0b5ccc.parquet', 'books': 100}), tokenized in 64s
+04:09:00 bf16 pg19_16384 window 1/32: nll 29464.9739 (1.79851/token, ppl 6.0406) top1 0.5871 22.3s peak GPU 68.2 GiB
+04:09:04 bf16 pg19_16384 window 2/32: nll 46271.5560 (2.82436/token, ppl 16.8502) top1 0.4320 3.7s peak GPU 68.2 GiB
+04:09:08 bf16 pg19_16384 window 3/32: nll 35720.0294 (2.18031/token, ppl 8.8491) top1 0.5233 3.7s peak GPU 68.2 GiB
+04:09:11 bf16 pg19_16384 window 4/32: nll 43475.5270 (2.65370/token, ppl 14.2065) top1 0.4599 3.7s peak GPU 68.2 GiB
+04:09:15 bf16 pg19_16384 window 5/32: nll 32162.3895 (1.96316/token, ppl 7.1218) top1 0.5260 3.7s peak GPU 68.2 GiB
+04:09:19 bf16 pg19_16384 window 6/32: nll 32265.9912 (1.96948/token, ppl 7.1669) top1 0.5358 3.7s peak GPU 68.2 GiB
+04:09:22 bf16 pg19_16384 window 7/32: nll 36558.4210 (2.23149/token, ppl 9.3137) top1 0.5154 3.7s peak GPU 68.2 GiB
+04:09:26 bf16 pg19_16384 window 8/32: nll 36104.2759 (2.20376/token, ppl 9.0591) top1 0.5013 3.7s peak GPU 68.2 GiB
+04:09:30 bf16 pg19_16384 window 9/32: nll 23285.7834 (1.42134/token, ppl 4.1427) top1 0.6186 3.7s peak GPU 68.2 GiB
+04:09:34 bf16 pg19_16384 window 10/32: nll 37049.3383 (2.26145/token, ppl 9.5970) top1 0.5113 3.7s peak GPU 68.2 GiB

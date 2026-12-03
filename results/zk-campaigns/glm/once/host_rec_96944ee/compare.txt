@@ -1,0 +1,10 @@
+# host recursion build (bench3/once/host_rec/1x4k/out, ZK_L1GPU=0 ZK_OUTGPU=0) vs the GPU build (zk/rerec/1x4k/outd1: the re-recording's outer chain on main proof A, offset 4096, glm53-zk 96944ee)
+layer1.proof host b14fcb235f738d6e4c3b95d8dbda257e8b86f4ef7b3ae9793881187e60e05a4f gpu b14fcb235f738d6e4c3b95d8dbda257e8b86f4ef7b3ae9793881187e60e05a4f EQUAL
+layer2.proof host c2e5ab4ffa2ce33f8900e74503d3d224d45e437d73a336a0f3e812ad30b4343c gpu c2e5ab4ffa2ce33f8900e74503d3d224d45e437d73a336a0f3e812ad30b4343c EQUAL
+layer3.proof host 435ddb0269b25323f07def7c928e281943a8d89772cfeefb85078b5813f0b376 gpu 435ddb0269b25323f07def7c928e281943a8d89772cfeefb85078b5813f0b376 EQUAL
+# once.log:
+2026-11-29_10:55:57 host_rec 1x4k: layer 1 and outer layers built on the host (ZK_L1GPU=0 ZK_OUTGPU=0), offset 4096 (timeout 21600 s)
+2026-11-29_11:05:29 host_rec 1x4k FAILED: 11:05:21 OSError: [Errno 28] No space left on device (layer 1 resumes from out/layer1.pkl if it was written)
+2026-11-29_11:45:05 host_rec 1x4k: layer 1 and outer layers built on the host (ZK_L1GPU=0 ZK_OUTGPU=0), offset 4096 (timeout 21600 s)
+2026-11-29_11:58:16 host_rec 1x4k: layers 1-3 equal to the GPU build's (<home>/<user>/glm_runs/zk/rerec/1x4k/outd1)
+2026-11-29_11:58:16 host_rec 1x4k: layer 1: build 425s, peak RSS 756 GiB layer 1: build 444s, peak RSS 756 GiB layer 1: prove 114s, proof 46.75 MiB (899 messages, 8 rank forks) 

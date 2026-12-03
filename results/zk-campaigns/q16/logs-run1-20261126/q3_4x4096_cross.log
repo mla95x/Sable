@@ -1,0 +1,38 @@
+load structure 79s (recorded statement is this proof's: False)
+    [build] Poseidon2: 72.1s, RSS 27.3 GiB
+    [build] node values on the GPU (per-shape inputs): shape arrays 0.05s, sources 1.19s, levels (recomputed) 38.24s, upload 23.98s, kernel 0.56s
+    [build] node values: 64.2s, RSS 37.2 GiB
+    [build] algebra: 1.7s, RSS 46.2 GiB
+    [build] assemble: 3.9s, RSS 46.9 GiB
+  build from the per-shape skeleton 142s, 122 domains, 26.2G cells
+build 142s, peak RSS 51 GiB
+<home>/Sable-gpubuild/zk/recur/layer.py:63: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  g = torch.from_numpy(np.ascontiguousarray(t)).cuda(non_blocking=True)
+setup (verification key, once per shape) 5s
+layer-1 prove 35s, proof 11.2 MiB (109,917 messages)
+layer-1 transcript sha256 b9804f8bd02e0a79
+layer-1 verify 6.3s: True
+layer-1 prove (warm) 35s
+	Command being timed: "env ZK_L1GPU=1 ZK_L1PREP=<home>/zkbench/q16/prep/q3_4x4096 python -m scripts.layer1_cached prove <home>/zkbench/q16/main/q3_4x4096_rand <home>/zkbench/q16/cache/cache_q3_4x4096.pkl <home>/zkbench/q16/store"
+	User time (seconds): 266.26
+	System time (seconds): 52.87
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:26.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 53258296
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2192
+	Minor (reclaiming a frame) page faults: 13128153
+	Voluntary context switches: 149134
+	Involuntary context switches: 2331
+	Swaps: 0
+	File system inputs: 27938528
+	File system outputs: 2442808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

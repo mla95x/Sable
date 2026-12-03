@@ -1,0 +1,171 @@
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s]Loading weights:   1%|          | 5/531 [00:00<00:31, 16.72it/s]Loading weights:   3%|▎         | 16/531 [00:00<00:18, 28.06it/s]Loading weights:   5%|▌         | 27/531 [00:00<00:15, 32.61it/s]Loading weights:   7%|▋         | 38/531 [00:01<00:14, 33.24it/s]Loading weights:   9%|▉         | 49/531 [00:01<00:13, 36.64it/s]Loading weights:  11%|█▏        | 60/531 [00:01<00:11, 39.32it/s]Loading weights:  13%|█▎        | 71/531 [00:01<00:11, 41.21it/s]Loading weights:  15%|█▌        | 82/531 [00:02<00:10, 42.18it/s]Loading weights:  18%|█▊        | 93/531 [00:02<00:10, 42.30it/s]Loading weights:  20%|█▉        | 104/531 [00:02<00:09, 47.17it/s]Loading weights:  22%|██▏       | 115/531 [00:02<00:08, 50.14it/s]Loading weights:  24%|██▎       | 126/531 [00:03<00:07, 51.08it/s]Loading weights:  26%|██▌       | 137/531 [00:03<00:08, 48.56it/s]Loading weights:  28%|██▊       | 148/531 [00:03<00:08, 46.89it/s]Loading weights:  30%|██▉       | 159/531 [00:03<00:08, 45.25it/s]Loading weights:  32%|███▏      | 170/531 [00:04<00:07, 45.36it/s]Loading weights:  34%|███▍      | 181/531 [00:04<00:07, 44.88it/s]Loading weights:  36%|███▌      | 192/531 [00:04<00:07, 44.60it/s]Loading weights:  38%|███▊      | 203/531 [00:04<00:07, 43.45it/s]Loading weights:  40%|████      | 214/531 [00:05<00:07, 44.01it/s]Loading weights:  42%|████▏     | 225/531 [00:05<00:06, 45.17it/s]Loading weights:  44%|████▍     | 236/531 [00:05<00:06, 44.58it/s]Loading weights:  47%|████▋     | 247/531 [00:05<00:06, 43.47it/s]Loading weights:  49%|████▊     | 258/531 [00:06<00:06, 43.98it/s]Loading weights:  51%|█████     | 269/531 [00:06<00:06, 42.59it/s]Loading weights:  53%|█████▎    | 280/531 [00:06<00:05, 43.22it/s]Loading weights:  55%|█████▍    | 291/531 [00:06<00:05, 43.89it/s]Loading weights:  57%|█████▋    | 302/531 [00:07<00:05, 43.87it/s]Loading weights:  59%|█████▉    | 313/531 [00:07<00:05, 42.79it/s]Loading weights:  61%|██████    | 324/531 [00:07<00:04, 43.44it/s]Loading weights:  63%|██████▎   | 335/531 [00:07<00:04, 44.11it/s]Loading weights:  65%|██████▌   | 346/531 [00:08<00:04, 45.27it/s]Loading weights:  67%|██████▋   | 357/531 [00:08<00:04, 38.42it/s]Loading weights:  69%|██████▉   | 368/531 [00:08<00:04, 39.69it/s]Loading weights:  71%|███████▏  | 379/531 [00:08<00:03, 41.03it/s]Loading weights:  73%|███████▎  | 390/531 [00:09<00:03, 43.55it/s]Loading weights:  76%|███████▌  | 401/531 [00:09<00:03, 42.93it/s]Loading weights:  78%|███████▊  | 412/531 [00:09<00:02, 45.43it/s]Loading weights:  80%|███████▉  | 423/531 [00:09<00:02, 44.51it/s]Loading weights:  82%|████████▏ | 434/531 [00:10<00:02, 46.24it/s]Loading weights:  84%|████████▍ | 445/531 [00:10<00:01, 47.61it/s]Loading weights:  86%|████████▌ | 456/531 [00:10<00:01, 44.91it/s]Loading weights:  88%|████████▊ | 467/531 [00:11<00:01, 36.39it/s]Loading weights:  90%|█████████ | 478/531 [00:11<00:01, 38.04it/s]Loading weights:  92%|█████████▏| 489/531 [00:11<00:01, 39.15it/s]Loading weights:  94%|█████████▍| 500/531 [00:11<00:00, 35.90it/s]Loading weights:  96%|█████████▌| 511/531 [00:12<00:00, 37.80it/s]Loading weights:  98%|█████████▊| 522/531 [00:12<00:00, 39.53it/s]Loading weights: 100%|██████████| 531/531 [00:12<00:00, 42.78it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+  wiki 1/145 ppl=6.3840 3s
+  wiki 2/145 ppl=7.7809 5s
+  wiki 3/145 ppl=8.9546 8s
+  wiki 4/145 ppl=9.2180 10s
+  wiki 5/145 ppl=8.9121 12s
+  wiki 6/145 ppl=7.9712 14s
+  wiki 7/145 ppl=7.2051 17s
+  wiki 8/145 ppl=7.1455 19s
+  wiki 9/145 ppl=7.2975 21s
+  wiki 10/145 ppl=7.4965 24s
+  wiki 11/145 ppl=7.5760 26s
+  wiki 12/145 ppl=7.7201 29s
+  wiki 13/145 ppl=7.7762 31s
+  wiki 14/145 ppl=7.9288 33s
+  wiki 15/145 ppl=8.0509 35s
+  wiki 16/145 ppl=8.2067 37s
+  wiki 17/145 ppl=8.4227 39s
+  wiki 18/145 ppl=8.5174 41s
+  wiki 19/145 ppl=8.4910 44s
+  wiki 20/145 ppl=8.4056 46s
+  wiki 21/145 ppl=8.4104 48s
+  wiki 22/145 ppl=8.4913 50s
+  wiki 23/145 ppl=8.4855 52s
+  wiki 24/145 ppl=8.5202 54s
+  wiki 25/145 ppl=8.5392 56s
+  wiki 26/145 ppl=8.5875 58s
+  wiki 27/145 ppl=8.6745 60s
+  wiki 28/145 ppl=8.8312 62s
+  wiki 29/145 ppl=8.8952 64s
+  wiki 30/145 ppl=8.8297 67s
+  wiki 31/145 ppl=8.7248 69s
+  wiki 32/145 ppl=8.5932 71s
+  wiki 33/145 ppl=8.4272 73s
+  wiki 34/145 ppl=8.4089 75s
+  wiki 35/145 ppl=8.3525 77s
+  wiki 36/145 ppl=8.3600 80s
+  wiki 37/145 ppl=8.2522 82s
+  wiki 38/145 ppl=8.1278 85s
+  wiki 39/145 ppl=8.0379 87s
+  wiki 40/145 ppl=7.9070 89s
+  wiki 41/145 ppl=7.8255 91s
+  wiki 42/145 ppl=7.8248 93s
+  wiki 43/145 ppl=7.9114 96s
+  wiki 44/145 ppl=8.0563 98s
+  wiki 45/145 ppl=8.1453 100s
+  wiki 46/145 ppl=8.1754 102s
+  wiki 47/145 ppl=8.1998 104s
+  wiki 48/145 ppl=8.2670 106s
+  wiki 49/145 ppl=8.3113 108s
+  wiki 50/145 ppl=8.2987 110s
+  wiki 51/145 ppl=8.3386 113s
+  wiki 52/145 ppl=8.3248 115s
+  wiki 53/145 ppl=8.2892 117s
+  wiki 54/145 ppl=8.2588 119s
+  wiki 55/145 ppl=8.2132 122s
+  wiki 56/145 ppl=8.1983 124s
+  wiki 57/145 ppl=8.1438 126s
+  wiki 58/145 ppl=8.0736 128s
+  wiki 59/145 ppl=8.0534 130s
+  wiki 60/145 ppl=8.0237 133s
+  wiki 61/145 ppl=8.0417 135s
+  wiki 62/145 ppl=8.0771 137s
+  wiki 63/145 ppl=8.1218 139s
+  wiki 64/145 ppl=8.1983 141s
+  wiki 65/145 ppl=8.1732 143s
+  wiki 66/145 ppl=8.1458 145s
+  wiki 67/145 ppl=8.1606 147s
+  wiki 68/145 ppl=8.1475 149s
+  wiki 69/145 ppl=8.1292 151s
+  wiki 70/145 ppl=8.1327 153s
+  wiki 71/145 ppl=8.0880 155s
+  wiki 72/145 ppl=8.0704 157s
+  wiki 73/145 ppl=8.1100 159s
+  wiki 74/145 ppl=8.1536 161s
+  wiki 75/145 ppl=8.1614 163s
+  wiki 76/145 ppl=8.1571 166s
+  wiki 77/145 ppl=8.1607 168s
+  wiki 78/145 ppl=8.1631 170s
+  wiki 79/145 ppl=8.1606 172s
+  wiki 80/145 ppl=8.1983 175s
+  wiki 81/145 ppl=8.2107 177s
+  wiki 82/145 ppl=8.2179 179s
+  wiki 83/145 ppl=8.1935 181s
+  wiki 84/145 ppl=8.1718 183s
+  wiki 85/145 ppl=8.1687 185s
+  wiki 86/145 ppl=8.1597 187s
+  wiki 87/145 ppl=8.1403 190s
+  wiki 88/145 ppl=8.1316 192s
+  wiki 89/145 ppl=8.1463 194s
+  wiki 90/145 ppl=8.1563 196s
+  wiki 91/145 ppl=8.1647 198s
+  wiki 92/145 ppl=8.2420 200s
+  wiki 93/145 ppl=8.3205 202s
+  wiki 94/145 ppl=8.3606 204s
+  wiki 95/145 ppl=8.4047 206s
+  wiki 96/145 ppl=8.4556 208s
+  wiki 97/145 ppl=8.4745 211s
+  wiki 98/145 ppl=8.5141 213s
+  wiki 99/145 ppl=8.5215 215s
+  wiki 100/145 ppl=8.5440 217s
+  wiki 101/145 ppl=8.5252 219s
+  wiki 102/145 ppl=8.5126 221s
+  wiki 103/145 ppl=8.5179 224s
+  wiki 104/145 ppl=8.4989 226s
+  wiki 105/145 ppl=8.4964 228s
+  wiki 106/145 ppl=8.4890 230s
+  wiki 107/145 ppl=8.4992 232s
+  wiki 108/145 ppl=8.5125 234s
+  wiki 109/145 ppl=8.5072 236s
+  wiki 110/145 ppl=8.5102 238s
+  wiki 111/145 ppl=8.4961 240s
+  wiki 112/145 ppl=8.4773 243s
+  wiki 113/145 ppl=8.4573 245s
+  wiki 114/145 ppl=8.4515 247s
+  wiki 115/145 ppl=8.4692 249s
+  wiki 116/145 ppl=8.4810 251s
+  wiki 117/145 ppl=8.5014 254s
+  wiki 118/145 ppl=8.5053 256s
+  wiki 119/145 ppl=8.5019 258s
+  wiki 120/145 ppl=8.5049 260s
+  wiki 121/145 ppl=8.5170 263s
+  wiki 122/145 ppl=8.5037 265s
+  wiki 123/145 ppl=8.4849 267s
+  wiki 124/145 ppl=8.4670 269s
+  wiki 125/145 ppl=8.4668 272s
+  wiki 126/145 ppl=8.4736 274s
+  wiki 127/145 ppl=8.4762 276s
+  wiki 128/145 ppl=8.4781 278s
+  wiki 129/145 ppl=8.4735 280s
+  wiki 130/145 ppl=8.4742 282s
+  wiki 131/145 ppl=8.4721 284s
+  wiki 132/145 ppl=8.4700 287s
+  wiki 133/145 ppl=8.4673 289s
+  wiki 134/145 ppl=8.4656 291s
+  wiki 135/145 ppl=8.4849 293s
+  wiki 136/145 ppl=8.4871 295s
+  wiki 137/145 ppl=8.4592 298s
+  wiki 138/145 ppl=8.4324 300s
+  wiki 139/145 ppl=8.4154 302s
+  wiki 140/145 ppl=8.4321 304s
+  wiki 141/145 ppl=8.4631 306s
+  wiki 142/145 ppl=8.4643 309s
+  wiki 143/145 ppl=8.4666 311s
+  wiki 144/145 ppl=8.4633 313s
+  wiki 145/145 ppl=8.4842 315s
+RESULT {"tokens": 296815, "ppl": 8.48418712734254, "top1": 0.5608341896467497, "seconds": 315.09666204452515, "variant": "fp8", "task": "wiki", "limit": null}
+	Command being timed: "env ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc fp8 wiki"
+	User time (seconds): 365.58
+	System time (seconds): 109.20
+	Percent of CPU this job got: 136%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:48.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 114913524
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 24
+	Minor (reclaiming a frame) page faults: 24983772
+	Voluntary context switches: 131601
+	Involuntary context switches: 3016
+	Swaps: 0
+	File system inputs: 9096
+	File system outputs: 5120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,4 +1,4 @@
-"""Accuracy of F_O against the BF16 checkpoint of SABLE_ARCH and two deployed quantizations.
+"""Accuracy of F_O against BF16 Qwen2.5-32B-Instruct and two deployed quantizations.
 
 usage: python -m scripts.acc VARIANT TASK [limit]
   VARIANT: fo (F_O, zk/evalfo.py), bf16, fp8 (W8A8 FP8 e4m3, per-tensor scales, activations
@@ -7,14 +7,11 @@ usage: python -m scripts.acc VARIANT TASK [limit]
   TASK:    wiki (WikiText-2 test, windows of 2048 tokens over the first ACC_MAXTOK tokens, default
            32768, 0 for the whole split: perplexity,
            top-1 accuracy, greedy predictions saved for agreement), mmlu (5-shot, test split),
-           gsm8k (8-shot, greedy, at most ACC_GEN new tokens (default 256), exact match of the final number).
+           gsm8k (8-shot, greedy, at most 256 new tokens, exact match of the final number).
 Writes results/acc_{VARIANT}_{TASK}.json (and .npz with the wiki predictions and per-window NLL).
 ACC_STRIDE=k evaluates every k-th MMLU or GSM8K item (all subjects at 1/k of the cost); ACC_DETAIL=1 also
 saves the four answer logits of every MMLU item (nats, acc_{VARIANT}_mmlu_logits.npz) and the GSM8K
-generations (texts in the json), for the analysis of where F_O's task accuracy goes.
-GSM8K serving: ACC_SERVE=1 generates by continuous batching (F_O: zk.fofast.FastEngine.serve, exact per
-sequence; baselines: transformers continuous batching), ACC_SMAX the serving context, ACC_ANSWER_STOP=1 also
-stops a reply after its first complete '#### N' (the extracted answer cannot change)."""
+generations (texts in the json), for the analysis of where F_O's task accuracy goes."""
 import json
 import math
 import os

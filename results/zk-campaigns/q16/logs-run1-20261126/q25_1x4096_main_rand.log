@@ -1,0 +1,34 @@
+loaded 46s
+C_W 4.3s
+rand:0:0:verify: decode 198s
+[run] commit done alloc=7.8 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.1 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=7.6 GiB
+{"B": 1, "S": 4096, "kind": "rand", "theta": 0, "warmup": true, "prove": 113.32, "mib": 149.9, "gpu_gib": 36.84, "host_gib": 100.33, "lookups": 107646648528, "chunks": 103, "times": {"setup.W": 0.09, "wit": 8.93, "cnt.mo": 0.64, "cnt.mlp": 1.28, "cnt.mi": 0.04, "cnt.ao": 3.53, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 1.86, "cnt.in": 0.5, "count": 7.85, "commit": 1.63, "grind": 0.32, "fin": 0.25, "mo": 0.39, "mlp": 0.6, "mi": 0.37, "ao": 0.71, "a.tdom": 0.54, "a.rowmax": 0.06, "a.accred": 0.09, "a.nd": 0.21, "a.open": 0.47, "att": 2.06, "in": 0.77, "open.W": 0.04, "seg": 0.5, "embed": 0.24, "table": 1.1, "pcs": 16.29}}
+{"B": 1, "S": 4096, "kind": "rand", "theta": 0, "verify_gpu": 30.2}
+done
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=1 BENCH_OUT=<home>/zkbench/q16/main/bench_rand.jsonl BENCH_SAVE=<home>/zkbench/q16/main/q25_1x4096_rand python -m scripts.bench_e2e 1 4096 rand:0:0:verify"
+	User time (seconds): 328.79
+	System time (seconds): 115.53
+	Percent of CPU this job got: 108%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:50.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 106503180
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 35408521
+	Voluntary context switches: 8672
+	Involuntary context switches: 4216
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 355760
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

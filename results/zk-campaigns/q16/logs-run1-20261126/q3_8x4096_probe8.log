@@ -1,0 +1,60 @@
+loaded 88s
+C_W 4.5s
+rand:0:0: decode 2108s
+[W1126 01:48:48.277853443 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+[W1126 01:48:48.295142400 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7995392, total: 101973819392).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 141, in <module>
+    main()
+  File "<home>/Sable-gpubuild/scripts/bench_e2e.py", line 118, in main
+    msgs = llm.prove(M, sh, tokens, targets, C_W=cw, policy=policy, nc=nc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3931, in prove
+    pr.run()
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3285, in run
+    return self._run()
+           ^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/llm.py", line 3318, in _run
+    W = LayerWit(self.M, sh, l, h, hist=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/llm.py", line 457, in __init__
+    self._build(M, sh, l, hin, lp)
+  File "<home>/Sable-gpubuild/zk/llm.py", line 550, in _build
+    self.rm = rq_pack(self.m, sh.cb)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/llm.py", line 219, in rq_pack
+    q, e, w = mdl._rowq(a, e0, emax)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/model.py", line 108, in _rowq
+    return _rowq_gpu(a, emin, emax)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/Sable-gpubuild/zk/model.py", line 123, in _rowq_gpu
+    q = torch.empty_like(x)
+        ^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.12 GiB. GPU 0 has a total capacity of 94.97 GiB of which 2.14 GiB is free. Including non-PyTorch memory, this process has 92.76 GiB memory in use. Of the allocated memory 91.85 GiB is allocated by PyTorch, and 212.85 MiB is reserved by PyTorch but unallocated.
+Command exited with non-zero status 1
+	Command being timed: "env ZK_HASH=poseidon2 ZK_GRAPH=0 BENCH_OUT=<home>/zkbench/q16/main/bench_probe8.jsonl python -m scripts.bench_e2e 8 4096 rand:0:0"
+	User time (seconds): 2138.16
+	System time (seconds): 43.56
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 36:49.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 68656768
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 50
+	Minor (reclaiming a frame) page faults: 17359553
+	Voluntary context switches: 52625
+	Involuntary context switches: 15577
+	Swaps: 0
+	File system inputs: 68595760
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

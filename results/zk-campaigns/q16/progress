@@ -1,0 +1,770 @@
+== start 2026-11-25 03:38:42 boot 2026-11-23 20:51:07 commit 279880a, 0 uncommitted in zk/ scripts/
+2026-11-25 03:41:18 stopped during the F_O hashing (no step started) to add the harness wait to step(); restarting
+== start 2026-11-25 03:41:18 boot 2026-11-23 20:51:07 commit 279880a, 0 uncommitted in zk/ scripts/
+2026-11-25 03:41:18 fo llm_sumcheck_qwen32b_FO.pt=837c0afa6e122a62 sable_qwen3_30b_a3b_FO_qks.pt=288f4f4aa9228196 sable_qwen3_32b_FO_qks.pt=542dec8ca1a2581e 
+2026-11-25 03:46:33 q25_1x4096 main_p2 start
+2026-11-25 03:49:33 q25_1x4096 main_p2 gpu free
+2026-11-25 04:03:13 q25_1x4096 main_p2 exit 0
+2026-11-25 04:03:13 q25_1x4096 main_rand start
+2026-11-25 04:03:13 q25_1x4096 main_rand gpu free
+2026-11-25 04:10:13 q25_1x4096 main_rand exit 0
+2026-11-25 04:10:13 q25_1x4096 main_b3 start
+2026-11-25 04:10:13 q25_1x4096 main_b3 gpu free
+2026-11-25 04:31:34 q25_1x4096 main_b3 exit 0
+2026-11-25 04:31:34 a3b_1x4096 main_p2 start
+2026-11-25 04:31:34 a3b_1x4096 main_p2 gpu free
+2026-11-25 04:43:54 a3b_1x4096 main_p2 exit 0
+2026-11-25 04:43:54 a3b_1x4096 main_rand start
+2026-11-25 04:43:54 a3b_1x4096 main_rand gpu free
+2026-11-25 04:50:54 a3b_1x4096 main_rand exit 0
+2026-11-25 04:50:54 a3b_1x4096 main_b3 start
+2026-11-25 04:50:54 a3b_1x4096 main_b3 gpu free
+2026-11-25 05:15:35 a3b_1x4096 main_b3 exit 0
+2026-11-25 05:15:35 q3_1x4096 main_p2 start
+2026-11-25 05:15:35 q3_1x4096 main_p2 gpu free
+2026-11-25 05:31:55 q3_1x4096 main_p2 exit 0
+2026-11-25 05:31:55 q3_1x4096 main_rand start
+2026-11-25 05:31:55 q3_1x4096 main_rand gpu free
+2026-11-25 05:40:55 q3_1x4096 main_rand exit 0
+2026-11-25 05:40:55 q3_1x4096 main_b3 start
+2026-11-25 05:40:55 q3_1x4096 main_b3 gpu free
+2026-11-25 05:56:55 q3_1x4096 main_b3 exit 0
+2026-11-25 05:56:55 q25_2x4096 main_p2 start
+2026-11-25 05:56:55 q25_2x4096 main_p2 gpu free
+2026-11-25 06:19:56 q25_2x4096 main_p2 exit 0
+2026-11-25 06:19:56 q25_2x4096 main_rand start
+2026-11-25 06:19:56 q25_2x4096 main_rand gpu free
+2026-11-25 06:31:36 q25_2x4096 main_rand exit 0
+2026-11-25 06:31:36 q25_2x4096 main_b3 start
+2026-11-25 06:31:36 q25_2x4096 main_b3 gpu free
+2026-11-25 06:55:16 q25_2x4096 main_b3 exit 0
+2026-11-25 06:55:16 a3b_2x4096 main_p2 start
+2026-11-25 06:55:16 a3b_2x4096 main_p2 gpu free
+2026-11-25 07:14:17 a3b_2x4096 main_p2 exit 0
+2026-11-25 07:14:17 a3b_2x4096 main_rand start
+2026-11-25 07:14:17 a3b_2x4096 main_rand gpu free
+2026-11-25 07:24:17 a3b_2x4096 main_rand exit 0
+2026-11-25 07:24:17 a3b_2x4096 main_b3 start
+2026-11-25 07:24:17 a3b_2x4096 main_b3 gpu free
+2026-11-25 07:44:57 a3b_2x4096 main_b3 exit 0
+2026-11-25 07:44:57 q3_2x4096 main_p2 start
+2026-11-25 07:44:57 q3_2x4096 main_p2 gpu free
+2026-11-25 08:10:57 q3_2x4096 main_p2 exit 0
+2026-11-25 08:10:58 q3_2x4096 main_rand start
+2026-11-25 08:10:58 q3_2x4096 main_rand gpu free
+2026-11-25 08:25:38 q3_2x4096 main_rand exit 0
+2026-11-25 08:25:38 q3_2x4096 main_b3 start
+2026-11-25 08:25:38 q3_2x4096 main_b3 gpu free
+2026-11-25 08:49:18 q3_2x4096 main_b3 exit 0
+2026-11-25 08:49:18 a3b_4x4096 main_p2 start
+2026-11-25 08:49:18 a3b_4x4096 main_p2 gpu free
+2026-11-25 09:13:19 a3b_4x4096 main_p2 exit 0
+2026-11-25 09:13:19 a3b_4x4096 main_rand start
+2026-11-25 09:13:19 a3b_4x4096 main_rand gpu free
+2026-11-25 09:27:39 a3b_4x4096 main_rand exit 0
+2026-11-25 09:27:39 a3b_4x4096 main_b3 start
+2026-11-25 09:27:39 a3b_4x4096 main_b3 gpu free
+2026-11-25 09:50:59 a3b_4x4096 main_b3 exit 0
+2026-11-25 09:50:59 a3b_1x16384 main_p2 start
+2026-11-25 09:50:59 a3b_1x16384 main_p2 gpu free
+2026-11-25 10:28:00 a3b_1x16384 main_p2 exit 0
+2026-11-25 10:28:00 a3b_1x16384 main_rand start
+2026-11-25 10:28:00 a3b_1x16384 main_rand gpu free
+2026-11-25 10:51:00 a3b_1x16384 main_rand exit 0
+2026-11-25 10:51:00 a3b_1x16384 main_b3 start
+2026-11-25 10:51:00 a3b_1x16384 main_b3 gpu free
+2026-11-25 11:26:01 a3b_1x16384 main_b3 exit 0
+2026-11-25 11:26:01 q3_4x4096 main_p2 start
+2026-11-25 11:26:01 q3_4x4096 main_p2 gpu free
+2026-11-25 12:18:42 q3_4x4096 main_p2 exit 0
+2026-11-25 12:18:42 q3_4x4096 main_rand start
+2026-11-25 12:18:42 q3_4x4096 main_rand gpu free
+2026-11-25 12:51:02 q3_4x4096 main_rand exit 0
+2026-11-25 12:51:02 q3_4x4096 main_b3 start
+2026-11-25 12:51:02 q3_4x4096 main_b3 gpu free
+2026-11-25 13:40:23 q3_4x4096 main_b3 exit 0
+2026-11-25 13:40:23 q25_4x4096 main_p2 start
+2026-11-25 13:40:23 q25_4x4096 main_p2 gpu free
+2026-11-25 14:17:04 q25_4x4096 main_p2 exit 0
+2026-11-25 14:17:04 q25_4x4096 main_rand start
+2026-11-25 14:17:04 q25_4x4096 main_rand gpu free
+2026-11-25 14:37:04 q25_4x4096 main_rand exit 0
+2026-11-25 14:37:04 q25_4x4096 main_b3 start
+2026-11-25 14:37:04 q25_4x4096 main_b3 gpu free
+2026-11-25 15:10:25 q25_4x4096 main_b3 exit 0
+2026-11-25 15:10:25 q25_1x16384 main_p2 start
+2026-11-25 15:10:25 q25_1x16384 main_p2 gpu free
+2026-11-25 16:09:46 q25_1x16384 main_p2 exit 0
+2026-11-25 16:09:46 q25_1x16384 main_rand start
+2026-11-25 16:09:46 q25_1x16384 main_rand gpu free
+2026-11-25 16:47:07 q25_1x16384 main_rand exit 0
+2026-11-25 16:47:07 q25_1x16384 main_b3 start
+2026-11-25 16:47:07 q25_1x16384 main_b3 gpu free
+== start 2026-11-25 16:54:51 boot 2026-11-25 16:54:34 commit 7544d0a, 0 uncommitted in zk/ scripts/
+2026-11-25 16:54:51 fo llm_sumcheck_qwen32b_FO.pt=837c0afa6e122a62 sable_qwen3_30b_a3b_FO_qks.pt=288f4f4aa9228196 sable_qwen3_32b_FO_qks.pt=542dec8ca1a2581e 
+2026-11-25 17:04:40 q25_1x16384 main_b3 start
+2026-11-25 17:04:40 q25_1x16384 main_b3 gpu free
+2026-11-25 17:57:01 q25_1x16384 main_b3 exit 0
+2026-11-25 17:57:01 q3_1x16384 main_p2 start
+2026-11-25 17:57:01 q3_1x16384 main_p2 gpu free
+2026-11-25 19:22:43 q3_1x16384 main_p2 exit 0
+2026-11-25 19:22:43 q3_1x16384 main_rand start
+2026-11-25 19:22:43 q3_1x16384 main_rand gpu free
+== start 2026-11-25 22:18:33 boot 2026-11-25 22:18:16 commit 7544d0a, 0 uncommitted in zk/ scripts/
+2026-11-25 22:18:33 fo llm_sumcheck_qwen32b_FO.pt=837c0afa6e122a62 sable_qwen3_30b_a3b_FO_qks.pt=288f4f4aa9228196 sable_qwen3_32b_FO_qks.pt=542dec8ca1a2581e 
+2026-11-25 22:30:00 q3_1x16384 main_rand start
+2026-11-25 22:30:00 q3_1x16384 main_rand gpu free
+2026-11-25 23:19:40 q3_1x16384 main_rand exit 0
+2026-11-25 23:19:41 q3_1x16384 main_b3 start
+2026-11-25 23:19:41 q3_1x16384 main_b3 gpu free
+2026-11-26 00:38:02 q3_1x16384 main_b3 exit 0
+2026-11-26 00:38:02 q25_8x4096 probe8 start
+2026-11-26 00:38:02 q25_8x4096 probe8 gpu free
+2026-11-26 01:12:02 q25_8x4096 probe8 exit 143
+2026-11-26 01:12:02 q25_8x4096 probe: 
+2026-11-26 01:12:02 q3_8x4096 probe8 start
+2026-11-26 01:12:02 q3_8x4096 probe8 gpu free
+2026-11-26 01:49:03 q3_8x4096 probe8 exit 1
+2026-11-26 01:49:03 q3_8x4096 probe: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.12 GiB. GPU 0 has a total capacity of 94.97 GiB of which 2.14 GiB is free. Including non-PyTorch memory, this process has 92.76 GiB memory in use. Of the allocated memory 91.85 GiB is allocated by PyTorch, and 212.85 MiB is reserved by PyTorch but unallocated.
+2026-11-26 01:49:03 a3b_8x4096 probe8 start
+2026-11-26 01:49:03 a3b_8x4096 probe8 gpu free
+2026-11-26 02:09:23 a3b_8x4096 probe8 exit 1
+2026-11-26 02:09:23 a3b_8x4096 probe: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 24.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 11.62 MiB is free. Including non-PyTorch memory, this process has 94.77 GiB memory in use. Of the allocated memory 92.69 GiB is allocated by PyTorch, and 908.44 MiB is reserved by PyTorch but unallocated.
+2026-11-26 02:09:23 q25_1x4096 record start
+2026-11-26 02:29:23 q25_1x4096 record exit 0
+2026-11-26 02:29:23 q25_1x4096 structure fingerprint 6ad4788ea04447ad
+2026-11-26 02:29:23 q25_1x4096 record_rand start
+2026-11-26 02:47:03 q25_1x4096 record_rand exit 0
+2026-11-26 02:47:06 q25_1x4096 structure fingerprint wiki=6ad4788ea04447ad rand=6ad4788ea04447ad
+2026-11-26 02:47:06 q25_1x4096 host start
+2026-11-26 02:47:06 q25_1x4096 host gpu free
+2026-11-26 02:53:46 q25_1x4096 host exit 0
+2026-11-26 02:53:50 q25_1x4096 prep start
+2026-11-26 02:53:50 q25_1x4096 prep gpu free
+2026-11-26 02:59:10 q25_1x4096 prep exit 0
+2026-11-26 02:59:10 q25_1x4096 cross start
+2026-11-26 02:59:10 q25_1x4096 cross gpu free
+2026-11-26 03:00:50 q25_1x4096 cross exit 0
+2026-11-26 03:00:50 q25_1x4096 cross-proof: load structure 25s (recorded statement is this proof's: False) layer-1 verify 3.1s: True
+2026-11-26 03:00:50 q25_1x4096 run_a start
+2026-11-26 03:00:50 q25_1x4096 run_a gpu free
+2026-11-26 03:02:30 q25_1x4096 run_a exit 1
+2026-11-26 03:02:30 pair q25 1 4096 failed (rc 1), continuing
+2026-11-26 03:02:30 a3b_1x4096 record start
+2026-11-26 03:15:30 a3b_1x4096 record exit 0
+2026-11-26 03:15:30 a3b_1x4096 structure fingerprint 63d7b686b981302c
+2026-11-26 03:15:30 a3b_1x4096 record_rand start
+2026-11-26 03:28:10 a3b_1x4096 record_rand exit 0
+2026-11-26 03:28:12 a3b_1x4096 structure fingerprint wiki=63d7b686b981302c rand=63d7b686b981302c
+2026-11-26 03:28:12 a3b_1x4096 host start
+2026-11-26 03:28:12 a3b_1x4096 host gpu free
+2026-11-26 03:33:12 a3b_1x4096 host exit 0
+2026-11-26 03:33:15 a3b_1x4096 prep start
+2026-11-26 03:33:15 a3b_1x4096 prep gpu free
+2026-11-26 03:37:15 a3b_1x4096 prep exit 0
+2026-11-26 03:37:15 a3b_1x4096 cross start
+2026-11-26 03:37:15 a3b_1x4096 cross gpu free
+2026-11-26 03:38:35 a3b_1x4096 cross exit 0
+2026-11-26 03:38:35 a3b_1x4096 cross-proof: load structure 22s (recorded statement is this proof's: False) layer-1 verify 3.3s: True
+2026-11-26 03:38:35 a3b_1x4096 run_a start
+2026-11-26 03:38:35 a3b_1x4096 run_a gpu free
+2026-11-26 03:40:15 a3b_1x4096 run_a exit 1
+2026-11-26 03:40:15 pair a3b 1 4096 failed (rc 1), continuing
+2026-11-26 03:40:15 q3_1x4096 record start
+2026-11-26 04:03:15 q3_1x4096 record exit 0
+2026-11-26 04:03:15 q3_1x4096 structure fingerprint 0dc87eaf0f6be8c8
+2026-11-26 04:03:15 q3_1x4096 host start
+2026-11-26 04:03:15 q3_1x4096 host gpu free
+2026-11-26 04:11:16 q3_1x4096 host exit 0
+2026-11-26 04:11:20 q3_1x4096 prep start
+2026-11-26 04:11:20 q3_1x4096 prep gpu free
+2026-11-26 04:18:00 q3_1x4096 prep exit 0
+2026-11-26 04:18:00 q3_1x4096 cross start
+2026-11-26 04:18:00 q3_1x4096 cross gpu free
+2026-11-26 04:20:00 q3_1x4096 cross exit 0
+2026-11-26 04:20:00 q3_1x4096 cross-proof: load structure 34s (recorded statement is this proof's: False) layer-1 verify 4.3s: True
+2026-11-26 04:20:00 q3_1x4096 run_a start
+2026-11-26 04:20:00 q3_1x4096 run_a gpu free
+2026-11-26 04:22:20 q3_1x4096 run_a exit 1
+2026-11-26 04:22:20 pair q3 1 4096 failed (rc 1), continuing
+2026-11-26 04:22:20 q25_2x4096 record start
+2026-11-26 04:47:00 q25_2x4096 record exit 0
+2026-11-26 04:47:00 q25_2x4096 structure fingerprint a21938740e91ecfe
+2026-11-26 04:47:01 q25_2x4096 host start
+2026-11-26 04:47:01 q25_2x4096 host gpu free
+2026-11-26 04:50:01 q25_2x4096 host exit 1
+2026-11-26 04:50:01 pair q25 2 4096 failed (rc 1), continuing
+2026-11-26 04:50:01 a3b_2x4096 record start
+2026-11-26 05:04:01 a3b_2x4096 record exit 1
+2026-11-26 05:04:01 pair a3b 2 4096 failed (rc 1), continuing
+2026-11-26 05:04:01 q3_2x4096 record start
+2026-11-26 05:04:21 q3_2x4096 record exit 1
+2026-11-26 05:04:21 pair q3 2 4096 failed (rc 1), continuing
+2026-11-26 05:04:21 a3b_4x4096 record start
+2026-11-26 05:04:41 a3b_4x4096 record exit 1
+2026-11-26 05:04:41 pair a3b 4 4096 failed (rc 1), continuing
+2026-11-26 05:04:41 a3b_1x16384 record start
+2026-11-26 05:05:01 a3b_1x16384 record exit 1
+2026-11-26 05:05:01 pair a3b 1 16384 failed (rc 1), continuing
+2026-11-26 05:05:01 q3_4x4096 record start
+2026-11-26 05:05:21 q3_4x4096 record exit 1
+2026-11-26 05:05:21 pair q3 4 4096 failed (rc 1), continuing
+2026-11-26 05:05:21 q25_4x4096 record start
+2026-11-26 05:05:41 q25_4x4096 record exit 1
+2026-11-26 05:05:41 pair q25 4 4096 failed (rc 1), continuing
+2026-11-26 05:05:41 q25_1x16384 record start
+2026-11-26 05:06:01 q25_1x16384 record exit 1
+2026-11-26 05:06:01 pair q25 1 16384 failed (rc 1), continuing
+2026-11-26 05:06:01 q3_1x16384 record start
+2026-11-26 05:06:21 q3_1x16384 record exit 1
+2026-11-26 05:06:21 pair q3 1 16384 failed (rc 1), continuing
+== DONE 2026-11-26 05:06:21
+== void: the '== DONE 2026-11-26 05:06:21' above was written after failed pairs (outer_cached proved layer 1 under the bare label; disk then full); recursion state reset, caches removed 2026-11-26 07:05:21
+== start 2026-11-26 07:15:15 boot 2026-11-25 22:18:16 commit 2b0de7b, 0 uncommitted in zk/ scripts/
+2026-11-26 07:15:15 fo llm_sumcheck_qwen32b_FO.pt=837c0afa6e122a62 sable_qwen3_30b_a3b_FO_qks.pt=288f4f4aa9228196 sable_qwen3_32b_FO_qks.pt=542dec8ca1a2581e 
+2026-11-26 07:19:44 q25_1x4096 record start
+2026-11-26 07:37:44 q25_1x4096 record exit 0
+2026-11-26 07:37:44 q25_1x4096 structure fingerprint 6ad4788ea04447ad
+2026-11-26 07:37:44 q25_1x4096 record_rand start
+2026-11-26 07:55:24 q25_1x4096 record_rand exit 0
+2026-11-26 07:55:27 q25_1x4096 structure fingerprint wiki=6ad4788ea04447ad rand=6ad4788ea04447ad
+2026-11-26 07:55:27 q25_1x4096 host start
+2026-11-26 07:55:27 q25_1x4096 host gpu free
+2026-11-26 08:03:07 q25_1x4096 host exit 0
+2026-11-26 08:03:11 q25_1x4096 prep start
+2026-11-26 08:03:11 q25_1x4096 prep gpu free
+2026-11-26 08:08:51 q25_1x4096 prep exit 0
+2026-11-26 08:08:51 q25_1x4096 cross start
+2026-11-26 08:08:51 q25_1x4096 cross gpu free
+2026-11-26 08:10:31 q25_1x4096 cross exit 0
+2026-11-26 08:10:31 q25_1x4096 cross-proof: load structure 27s (recorded statement is this proof's: False) layer-1 verify 3.2s: True
+2026-11-26 08:10:31 q25_1x4096 run_a start
+2026-11-26 08:10:31 q25_1x4096 run_a gpu free
+2026-11-26 08:15:11 q25_1x4096 run_a exit 0
+2026-11-26 08:15:11 q25_1x4096 run_b start
+2026-11-26 08:15:11 q25_1x4096 run_b gpu free
+2026-11-26 08:17:11 q25_1x4096 run_b exit 0
+2026-11-26 08:17:11 q25_1x4096 l1digest host=223695f0dc6fff0f prep=223695f0dc6fff0f layer1.proof a=2ea58e5fad94b32c b=2ea58e5fad94b32c layer2.proof a=513101b0d5c5de40 b=513101b0d5c5de40 verified_a=1/1 verified_b=1/1
+27G	<home>/zkbench/q16/cache/cache_q25_1x4096.pkl.bufs
+33G	<home>/zkbench/q16/prep/q25_1x4096
+4.4G	<home>/zkbench/q16/outprep/q25_1x4096
+2026-11-26 08:17:17 a3b_1x4096 record start
+2026-11-26 08:30:57 a3b_1x4096 record exit 0
+2026-11-26 08:30:57 a3b_1x4096 structure fingerprint 63d7b686b981302c
+2026-11-26 08:30:57 a3b_1x4096 record_rand start
+2026-11-26 08:44:37 a3b_1x4096 record_rand exit 0
+2026-11-26 08:44:39 a3b_1x4096 structure fingerprint wiki=63d7b686b981302c rand=63d7b686b981302c
+2026-11-26 08:44:39 a3b_1x4096 host start
+2026-11-26 08:44:39 a3b_1x4096 host gpu free
+2026-11-26 08:49:39 a3b_1x4096 host exit 0
+2026-11-26 08:49:41 a3b_1x4096 prep start
+2026-11-26 08:49:41 a3b_1x4096 prep gpu free
+2026-11-26 08:53:41 a3b_1x4096 prep exit 0
+2026-11-26 08:53:41 a3b_1x4096 cross start
+2026-11-26 08:53:41 a3b_1x4096 cross gpu free
+2026-11-26 08:55:01 a3b_1x4096 cross exit 0
+2026-11-26 08:55:01 a3b_1x4096 cross-proof: load structure 19s (recorded statement is this proof's: False) layer-1 verify 3.1s: True
+2026-11-26 08:55:01 a3b_1x4096 run_a start
+2026-11-26 08:55:01 a3b_1x4096 run_a gpu free
+2026-11-26 08:58:01 a3b_1x4096 run_a exit 0
+2026-11-26 08:58:02 a3b_1x4096 run_b start
+2026-11-26 08:58:02 a3b_1x4096 run_b gpu free
+2026-11-26 08:59:42 a3b_1x4096 run_b exit 0
+2026-11-26 08:59:42 a3b_1x4096 l1digest host=84a852e8688c82ea prep=84a852e8688c82ea layer1.proof a=6485bf2c5105cdb6 b=6485bf2c5105cdb6 layer2.proof a=3e6a5fc710c75aa0 b=3e6a5fc710c75aa0 verified_a=1/1 verified_b=1/1
+18G	<home>/zkbench/q16/cache/cache_a3b_1x4096.pkl.bufs
+23G	<home>/zkbench/q16/prep/a3b_1x4096
+3.9G	<home>/zkbench/q16/outprep/a3b_1x4096
+2026-11-26 08:59:45 q3_1x4096 record start
+== start 2026-11-26 09:05:46 boot 2026-11-26 09:05:30 commit e871d73, 0 uncommitted in zk/ scripts/
+2026-11-26 09:05:47 fo llm_sumcheck_qwen32b_FO.pt=837c0afa6e122a62 sable_qwen3_30b_a3b_FO_qks.pt=288f4f4aa9228196 sable_qwen3_32b_FO_qks.pt=542dec8ca1a2581e 
+2026-11-26 09:17:13 q3_1x4096 record start
+2026-11-26 09:42:13 q3_1x4096 record exit 0
+2026-11-26 09:42:13 q3_1x4096 structure fingerprint 0dc87eaf0f6be8c8
+2026-11-26 09:42:13 q3_1x4096 host start
+2026-11-26 09:42:13 q3_1x4096 host gpu free
+2026-11-26 09:50:33 q3_1x4096 host exit 0
+2026-11-26 09:50:37 q3_1x4096 prep start
+2026-11-26 09:50:37 q3_1x4096 prep gpu free
+2026-11-26 09:57:58 q3_1x4096 prep exit 0
+2026-11-26 09:57:58 q3_1x4096 cross start
+2026-11-26 09:57:58 q3_1x4096 cross gpu free
+2026-11-26 10:00:18 q3_1x4096 cross exit 0
+2026-11-26 10:00:18 q3_1x4096 cross-proof: load structure 39s (recorded statement is this proof's: False) layer-1 verify 5.1s: True
+2026-11-26 10:00:18 q3_1x4096 run_a start
+2026-11-26 10:00:18 q3_1x4096 run_a gpu free
+2026-11-26 10:04:58 q3_1x4096 run_a exit 0
+2026-11-26 10:04:58 q3_1x4096 run_b start
+2026-11-26 10:04:58 q3_1x4096 run_b gpu free
+2026-11-26 10:07:38 q3_1x4096 run_b exit 0
+2026-11-26 10:07:38 q3_1x4096 l1digest host=90169fb25868545f prep=90169fb25868545f layer1.proof a=bb8cf5144b3b255f b=bb8cf5144b3b255f layer2.proof a=c5e83d7103440430 b=c5e83d7103440430 verified_a=1/1 verified_b=1/1
+32G	<home>/zkbench/q16/cache/cache_q3_1x4096.pkl.bufs
+40G	<home>/zkbench/q16/prep/q3_1x4096
+4.7G	<home>/zkbench/q16/outprep/q3_1x4096
+2026-11-26 10:07:46 q25_2x4096 record start
+2026-11-26 10:34:06 q25_2x4096 record exit 0
+2026-11-26 10:34:06 q25_2x4096 structure fingerprint a21938740e91ecfe
+2026-11-26 10:34:06 q25_2x4096 host start
+2026-11-26 10:34:06 q25_2x4096 host gpu free
+2026-11-26 10:47:26 q25_2x4096 host exit 0
+2026-11-26 10:47:30 q25_2x4096 prep start
+2026-11-26 10:47:30 q25_2x4096 prep gpu free
+2026-11-26 10:54:30 q25_2x4096 prep exit 0
+2026-11-26 10:54:30 q25_2x4096 cross start
+2026-11-26 10:54:30 q25_2x4096 cross gpu free
+2026-11-26 10:56:30 q25_2x4096 cross exit 0
+2026-11-26 10:56:30 q25_2x4096 cross-proof: load structure 38s (recorded statement is this proof's: False) layer-1 verify 3.9s: True
+2026-11-26 10:56:30 q25_2x4096 run_a start
+2026-11-26 10:56:30 q25_2x4096 run_a gpu free
+2026-11-26 11:01:50 q25_2x4096 run_a exit 0
+2026-11-26 11:01:51 q25_2x4096 run_b start
+2026-11-26 11:01:51 q25_2x4096 run_b gpu free
+2026-11-26 11:04:31 q25_2x4096 run_b exit 0
+2026-11-26 11:04:31 q25_2x4096 l1digest host=bc638fd466572470 prep=bc638fd466572470 layer1.proof a=964e156192d9202d b=964e156192d9202d layer2.proof a=b981ac4579ba0d06 b=b981ac4579ba0d06 verified_a=2/2 verified_b=2/2
+33G	<home>/zkbench/q16/cache/cache_q25_2x4096.pkl.bufs
+38G	<home>/zkbench/q16/prep/q25_2x4096
+6.9G	<home>/zkbench/q16/outprep/q25_2x4096
+2026-11-26 11:04:38 a3b_2x4096 record start
+2026-11-26 11:23:58 a3b_2x4096 record exit 0
+2026-11-26 11:23:58 a3b_2x4096 structure fingerprint 732c2c664778a5a1
+2026-11-26 11:23:58 a3b_2x4096 host start
+2026-11-26 11:23:58 a3b_2x4096 host gpu free
+2026-11-26 11:35:58 a3b_2x4096 host exit 0
+2026-11-26 11:36:01 a3b_2x4096 prep start
+2026-11-26 11:36:01 a3b_2x4096 prep gpu free
+2026-11-26 11:41:01 a3b_2x4096 prep exit 0
+2026-11-26 11:41:02 a3b_2x4096 cross start
+2026-11-26 11:41:02 a3b_2x4096 cross gpu free
+2026-11-26 11:42:42 a3b_2x4096 cross exit 0
+2026-11-26 11:42:42 a3b_2x4096 cross-proof: load structure 28s (recorded statement is this proof's: False) layer-1 verify 3.5s: True
+2026-11-26 11:42:42 a3b_2x4096 run_a start
+2026-11-26 11:42:42 a3b_2x4096 run_a gpu free
+2026-11-26 11:47:22 a3b_2x4096 run_a exit 0
+2026-11-26 11:47:22 a3b_2x4096 run_b start
+2026-11-26 11:47:22 a3b_2x4096 run_b gpu free
+2026-11-26 11:49:42 a3b_2x4096 run_b exit 0
+2026-11-26 11:49:42 a3b_2x4096 l1digest host=6388c66381da67a3 prep=6388c66381da67a3 layer1.proof a=4d689402a90cc063 b=4d689402a90cc063 layer2.proof a=2a1532ed2eb3673c b=2a1532ed2eb3673c verified_a=2/2 verified_b=2/2
+22G	<home>/zkbench/q16/cache/cache_a3b_2x4096.pkl.bufs
+26G	<home>/zkbench/q16/prep/a3b_2x4096
+6.3G	<home>/zkbench/q16/outprep/a3b_2x4096
+2026-11-26 11:49:47 q3_2x4096 record start
+2026-11-26 12:22:28 q3_2x4096 record exit 0
+2026-11-26 12:22:28 q3_2x4096 structure fingerprint 41cda36979cfcaa5
+2026-11-26 12:22:28 q3_2x4096 host start
+2026-11-26 12:22:28 q3_2x4096 host gpu free
+2026-11-26 12:39:08 q3_2x4096 host exit 0
+2026-11-26 12:39:14 q3_2x4096 prep start
+2026-11-26 12:39:14 q3_2x4096 prep gpu free
+2026-11-26 12:48:14 q3_2x4096 prep exit 0
+2026-11-26 12:48:14 q3_2x4096 cross start
+2026-11-26 12:48:14 q3_2x4096 cross gpu free
+2026-11-26 12:50:54 q3_2x4096 cross exit 0
+2026-11-26 12:50:54 q3_2x4096 cross-proof: load structure 54s (recorded statement is this proof's: False) layer-1 verify 5.5s: True
+2026-11-26 12:50:55 q3_2x4096 run_a start
+2026-11-26 12:50:55 q3_2x4096 run_a gpu free
+2026-11-26 12:57:35 q3_2x4096 run_a exit 0
+2026-11-26 12:57:35 q3_2x4096 run_b start
+2026-11-26 12:57:35 q3_2x4096 run_b gpu free
+2026-11-26 13:00:55 q3_2x4096 run_b exit 0
+2026-11-26 13:00:55 q3_2x4096 l1digest host=a1ea56d443d59acb prep=a1ea56d443d59acb layer1.proof a=f7418d96d437d1e9 b=f7418d96d437d1e9 layer2.proof a=9d186120c59ee7ba b=9d186120c59ee7ba verified_a=2/2 verified_b=2/2
+40G	<home>/zkbench/q16/cache/cache_q3_2x4096.pkl.bufs
+49G	<home>/zkbench/q16/prep/q3_2x4096
+8.0G	<home>/zkbench/q16/outprep/q3_2x4096
+2026-11-26 13:01:04 a3b_4x4096 record start
+2026-11-26 13:26:04 a3b_4x4096 record exit 0
+2026-11-26 13:26:04 a3b_4x4096 structure fingerprint f64aabb60884902b
+2026-11-26 13:26:04 a3b_4x4096 host start
+2026-11-26 13:26:04 a3b_4x4096 host gpu free
+2026-11-26 13:33:05 a3b_4x4096 host exit 0
+2026-11-26 13:33:09 a3b_4x4096 prep start
+2026-11-26 13:33:09 a3b_4x4096 prep gpu free
+2026-11-26 13:39:29 a3b_4x4096 prep exit 0
+2026-11-26 13:39:29 a3b_4x4096 cross start
+2026-11-26 13:39:29 a3b_4x4096 cross gpu free
+2026-11-26 13:41:29 a3b_4x4096 cross exit 0
+2026-11-26 13:41:29 a3b_4x4096 cross-proof: load structure 33s (recorded statement is this proof's: False) layer-1 verify 4.4s: True
+2026-11-26 13:41:29 a3b_4x4096 run_a start
+2026-11-26 13:41:29 a3b_4x4096 run_a gpu free
+2026-11-26 13:48:49 a3b_4x4096 run_a exit 0
+2026-11-26 13:48:49 a3b_4x4096 run_b start
+2026-11-26 13:48:49 a3b_4x4096 run_b gpu free
+2026-11-26 13:51:49 a3b_4x4096 run_b exit 0
+2026-11-26 13:51:49 a3b_4x4096 l1digest host=c881fc9155ab995b prep=c881fc9155ab995b layer1.proof a=3e0c24192695a845 b=3e0c24192695a845 layer2.proof a=9ccf11708030d0eb b=9ccf11708030d0eb verified_a=4/4 verified_b=4/4
+28G	<home>/zkbench/q16/cache/cache_a3b_4x4096.pkl.bufs
+34G	<home>/zkbench/q16/prep/a3b_4x4096
+12G	<home>/zkbench/q16/outprep/a3b_4x4096
+2026-11-26 13:51:56 a3b_1x16384 record start
+2026-11-26 14:37:17 a3b_1x16384 record exit 0
+2026-11-26 14:37:17 a3b_1x16384 structure fingerprint 0394c98e3c1405f9
+2026-11-26 14:37:17 a3b_1x16384 record_rand start
+2026-11-26 15:21:17 a3b_1x16384 record_rand exit 0
+2026-11-26 15:21:22 a3b_1x16384 structure fingerprint wiki=0394c98e3c1405f9 rand=0394c98e3c1405f9
+2026-11-26 15:21:22 a3b_1x16384 host start
+2026-11-26 15:21:22 a3b_1x16384 host gpu free
+2026-11-26 15:33:02 a3b_1x16384 host exit 0
+2026-11-26 15:33:09 a3b_1x16384 prep start
+2026-11-26 15:33:09 a3b_1x16384 prep gpu free
+2026-11-26 15:42:29 a3b_1x16384 prep exit 0
+2026-11-26 15:42:29 a3b_1x16384 cross start
+2026-11-26 15:42:29 a3b_1x16384 cross gpu free
+2026-11-26 15:45:30 a3b_1x16384 cross exit 0
+2026-11-26 15:45:30 a3b_1x16384 cross-proof: load structure 56s (recorded statement is this proof's: False) layer-1 verify 6.8s: True
+2026-11-26 15:45:30 a3b_1x16384 run_a start
+2026-11-26 15:45:30 a3b_1x16384 run_a gpu free
+2026-11-26 15:53:50 a3b_1x16384 run_a exit 0
+2026-11-26 15:53:50 a3b_1x16384 run_b start
+2026-11-26 15:53:50 a3b_1x16384 run_b gpu free
+2026-11-26 15:57:30 a3b_1x16384 run_b exit 0
+2026-11-26 15:57:30 a3b_1x16384 l1digest host=5f9742cb9e92f0e4 prep=5f9742cb9e92f0e4 layer1.proof a=8841e54b7b3068fc b=8841e54b7b3068fc layer2.proof a=05bc3b9bb201154b b=05bc3b9bb201154b verified_a=1/1 verified_b=1/1
+44G	<home>/zkbench/q16/cache/cache_a3b_1x16384.pkl.bufs
+56G	<home>/zkbench/q16/prep/a3b_1x16384
+12G	<home>/zkbench/q16/outprep/a3b_1x16384
+2026-11-26 15:57:40 q3_4x4096 record start
+2026-11-26 16:46:41 q3_4x4096 record exit 0
+2026-11-26 16:46:41 q3_4x4096 structure fingerprint 89ee97c81f4c4eb5
+2026-11-26 16:46:41 q3_4x4096 host start
+2026-11-26 16:46:41 q3_4x4096 host gpu free
+2026-11-26 17:13:41 q3_4x4096 host exit 0
+2026-11-26 17:13:48 q3_4x4096 prep start
+2026-11-26 17:13:48 q3_4x4096 prep gpu free
+2026-11-26 17:27:28 q3_4x4096 prep exit 0
+2026-11-26 17:27:28 q3_4x4096 cross start
+2026-11-26 17:27:28 q3_4x4096 cross gpu free
+2026-11-26 17:33:08 q3_4x4096 cross exit 0
+2026-11-26 17:33:08 q3_4x4096 cross-proof: load structure 79s (recorded statement is this proof's: False) layer-1 verify 6.3s: True
+2026-11-26 17:33:08 q3_4x4096 run_a start
+2026-11-26 17:33:08 q3_4x4096 run_a gpu free
+2026-11-26 17:43:48 q3_4x4096 run_a exit 0
+2026-11-26 17:43:49 q3_4x4096 run_b start
+2026-11-26 17:43:49 q3_4x4096 run_b gpu free
+2026-11-26 17:51:49 q3_4x4096 run_b exit 0
+2026-11-26 17:51:49 q3_4x4096 l1digest host=a55a0f06f9e80e78 prep=a55a0f06f9e80e78 layer1.proof a=0028f6eda83c40f1 b=0028f6eda83c40f1 layer2.proof a=7d65a791c178bd7e b=7d65a791c178bd7e verified_a=4/4 verified_b=4/4
+57G	<home>/zkbench/q16/cache/cache_q3_4x4096.pkl.bufs
+75G	<home>/zkbench/q16/prep/q3_4x4096
+15G	<home>/zkbench/q16/outprep/q3_4x4096
+2026-11-26 17:51:57 q25_4x4096 record start
+2026-11-26 18:36:37 q25_4x4096 record exit 0
+2026-11-26 18:36:37 q25_4x4096 structure fingerprint 5fb126b3736900f8
+2026-11-26 18:36:37 q25_4x4096 host start
+2026-11-26 18:36:37 q25_4x4096 host gpu free
+2026-11-26 18:52:18 q25_4x4096 host exit 0
+2026-11-26 18:52:25 q25_4x4096 prep start
+2026-11-26 18:52:25 q25_4x4096 prep gpu free
+2026-11-26 19:03:05 q25_4x4096 prep exit 0
+2026-11-26 19:03:06 q25_4x4096 cross start
+2026-11-26 19:03:06 q25_4x4096 cross gpu free
+2026-11-26 19:06:26 q25_4x4096 cross exit 0
+2026-11-26 19:06:26 q25_4x4096 cross-proof: load structure 62s (recorded statement is this proof's: False) layer-1 verify 7.2s: True
+2026-11-26 19:06:26 q25_4x4096 run_a start
+2026-11-26 19:06:26 q25_4x4096 run_a gpu free
+2026-11-26 19:16:26 q25_4x4096 run_a exit 0
+2026-11-26 19:16:26 q25_4x4096 run_b start
+2026-11-26 19:16:26 q25_4x4096 run_b gpu free
+2026-11-26 19:21:46 q25_4x4096 run_b exit 0
+2026-11-26 19:21:46 q25_4x4096 l1digest host=5d3093431fe91967 prep=5d3093431fe91967 layer1.proof a=028b2a17fd61ba2d b=028b2a17fd61ba2d layer2.proof a=e995c8a3fb8c4bf2 b=e995c8a3fb8c4bf2 verified_a=4/4 verified_b=4/4
+48G	<home>/zkbench/q16/cache/cache_q25_4x4096.pkl.bufs
+65G	<home>/zkbench/q16/prep/q25_4x4096
+15G	<home>/zkbench/q16/outprep/q25_4x4096
+2026-11-26 19:21:57 q25_1x16384 record start
+2026-11-26 21:12:58 q25_1x16384 record exit 0
+2026-11-26 21:12:58 q25_1x16384 structure fingerprint 81ac27f875dc08b5
+2026-11-26 21:12:58 q25_1x16384 host start
+2026-11-26 21:12:58 q25_1x16384 host gpu free
+2026-11-26 22:00:39 q25_1x16384 host exit 0
+2026-11-26 22:00:46 q25_1x16384 prep start
+2026-11-26 22:00:47 q25_1x16384 prep gpu free
+2026-11-26 22:31:27 q25_1x16384 prep exit 0
+2026-11-26 22:31:27 q25_1x16384 cross start
+2026-11-26 22:31:27 q25_1x16384 cross gpu free
+2026-11-26 22:42:48 q25_1x16384 cross exit 0
+2026-11-26 22:42:48 q25_1x16384 cross-proof: load structure 84s (recorded statement is this proof's: False) layer-1 verify 8.4s: True
+2026-11-26 22:42:48 q25_1x16384 run_a start
+2026-11-26 22:42:48 q25_1x16384 run_a gpu free
+2026-11-26 22:58:48 q25_1x16384 run_a exit 0
+2026-11-26 22:58:48 q25_1x16384 run_b start
+2026-11-26 22:58:48 q25_1x16384 run_b gpu free
+2026-11-26 23:07:48 q25_1x16384 run_b exit 0
+2026-11-26 23:07:49 q25_1x16384 l1digest host=899bf5ab71d848ec prep=899bf5ab71d848ec layer1.proof a=e6bb10baf7d3a316 b=e6bb10baf7d3a316 layer2.proof a=e72dce881aa3825c b=e72dce881aa3825c verified_a=1/1 verified_b=1/1
+80G	<home>/zkbench/q16/cache/cache_q25_1x16384.pkl.bufs
+103G	<home>/zkbench/q16/prep/q25_1x16384
+14G	<home>/zkbench/q16/outprep/q25_1x16384
+2026-11-26 23:07:56 q3_1x16384 record start
+2026-11-27 00:50:04 q3_1x16384 record exit 143
+2026-11-27 00:50:04 pair q3 1 16384 failed (rc 1), stopping
+2026-11-27 08:44:10 paused: ACTIVE removed (user decision 2026-11-27, option 1: assignment pin + memory work, then the recursion of all pairs re-runs)
+2026-11-27 11:08:01 resumed: recursion re-run of all pairs with the assignment pin and X padding (zk-gpubuild 05269c9); records in parallel batches, host reference at 1x4K only, a3b 16K second record dropped (user decisions 2026-11-27)
+== start 2026-11-27 11:08:01 boot 2026-11-26 09:05:30 commit 05269c9, 0 uncommitted in zk/ scripts/
+2026-11-27 11:08:01 fo llm_sumcheck_qwen32b_FO.pt=837c0afa6e122a62 sable_qwen3_30b_a3b_FO_qks.pt=288f4f4aa9228196 sable_qwen3_32b_FO_qks.pt=542dec8ca1a2581e 
+2026-11-27 11:08:01 batch: records of q25_1x4096 a3b_1x4096 q3_1x4096 a3b_1x16384 in parallel (free 327 GiB, caches ~186, largest prep ~90); code 05269c9
+2026-11-27 11:08:01 q25_1x4096 record_rand start
+2026-11-27 11:08:01 q25_1x4096 record start
+2026-11-27 11:08:01 a3b_1x4096 record start
+2026-11-27 11:27:01 a3b_1x4096 record exit 0
+2026-11-27 11:27:21 a3b_1x4096 record_rand start
+2026-11-27 11:32:41 q25_1x4096 record_rand exit 0
+2026-11-27 11:32:41 q25_1x4096 record exit 0
+2026-11-27 11:33:01 q3_1x4096 record start
+2026-11-27 11:44:21 a3b_1x4096 record_rand exit 0
+2026-11-27 11:44:41 a3b_1x16384 record start
+2026-11-27 12:00:01 q3_1x4096 record exit 0
+2026-11-27 12:33:02 a3b_1x16384 record exit 0
+2026-11-27 12:33:02 pair q25 1 4096 code d15cca9, 0 uncommitted
+2026-11-27 12:33:02 q25_1x4096 structure fingerprint 5e1389fe2a2b2b51
+2026-11-27 12:33:03 q25_1x4096 structure fingerprint wiki=5e1389fe2a2b2b51 rand=5e1389fe2a2b2b51
+2026-11-27 12:33:03 q25_1x4096 host start
+2026-11-27 12:33:33 q25_1x4096 host gpu free
+2026-11-27 13:12:53 q25_1x4096 host exit 0
+2026-11-27 13:12:58 q25_1x4096 prep start
+2026-11-27 13:12:58 q25_1x4096 prep gpu free
+2026-11-27 13:18:59 q25_1x4096 prep exit 0
+2026-11-27 13:18:59 q25_1x4096 cross start
+2026-11-27 13:18:59 q25_1x4096 cross gpu free
+2026-11-27 13:20:39 q25_1x4096 cross exit 0
+2026-11-27 13:20:39 q25_1x4096 cross-proof: load structure 27s (recorded statement is this proof's: False) layer-1 verify 3.3s: True
+2026-11-27 13:20:39 q25_1x4096 run_a start
+2026-11-27 13:20:39 q25_1x4096 run_a gpu free
+2026-11-27 13:24:39 q25_1x4096 run_a exit 0
+2026-11-27 13:24:40 q25_1x4096 run_b start
+2026-11-27 13:24:40 q25_1x4096 run_b gpu free
+2026-11-27 13:27:00 q25_1x4096 run_b exit 0
+2026-11-27 13:27:00 q25_1x4096 l1digest host=d4bdf4427f626f74 prep=d4bdf4427f626f74 layer1.proof a=c233331bf0a5785e b=c233331bf0a5785e layer2.proof a=0128d16c55be320c b=0128d16c55be320c verified_a=1/1 verified_b=1/1
+27G	<home>/zkbench/q16/cache/cache_q25_1x4096.pkl.bufs
+33G	<home>/zkbench/q16/prep/q25_1x4096
+4.4G	<home>/zkbench/q16/outprep/q25_1x4096
+2026-11-27 13:27:05 pair a3b 1 4096 code d15cca9, 0 uncommitted
+2026-11-27 13:27:05 a3b_1x4096 structure fingerprint e6124a5d2ab1ca42
+2026-11-27 13:27:05 a3b_1x4096 structure fingerprint wiki=e6124a5d2ab1ca42 rand=e6124a5d2ab1ca42
+2026-11-27 13:27:05 a3b_1x4096 host start
+2026-11-27 13:27:05 a3b_1x4096 host gpu free
+2026-11-27 13:33:06 a3b_1x4096 host exit 0
+2026-11-27 13:33:09 a3b_1x4096 prep start
+2026-11-27 13:33:09 a3b_1x4096 prep gpu free
+2026-11-27 13:37:29 a3b_1x4096 prep exit 0
+2026-11-27 13:37:29 a3b_1x4096 cross start
+2026-11-27 13:37:29 a3b_1x4096 cross gpu free
+2026-11-27 13:39:09 a3b_1x4096 cross exit 0
+2026-11-27 13:39:09 a3b_1x4096 cross-proof: load structure 24s (recorded statement is this proof's: False) layer-1 verify 3.5s: True
+2026-11-27 13:39:09 a3b_1x4096 run_a start
+2026-11-27 13:39:09 a3b_1x4096 run_a gpu free
+2026-11-27 13:42:29 a3b_1x4096 run_a exit 0
+2026-11-27 13:42:30 a3b_1x4096 run_b start
+2026-11-27 13:42:30 a3b_1x4096 run_b gpu free
+2026-11-27 13:44:30 a3b_1x4096 run_b exit 0
+2026-11-27 13:44:30 a3b_1x4096 l1digest host=e1c6c70b109df8a0 prep=e1c6c70b109df8a0 layer1.proof a=c7044f819d562b9b b=c7044f819d562b9b layer2.proof a=0ef8dd9e0d5fbafd b=0ef8dd9e0d5fbafd verified_a=1/1 verified_b=1/1
+18G	<home>/zkbench/q16/cache/cache_a3b_1x4096.pkl.bufs
+23G	<home>/zkbench/q16/prep/a3b_1x4096
+3.9G	<home>/zkbench/q16/outprep/a3b_1x4096
+2026-11-27 13:44:33 pair q3 1 4096 code d15cca9, 0 uncommitted
+2026-11-27 13:44:33 q3_1x4096 structure fingerprint 4620e3f42d6c68bf
+2026-11-27 13:44:33 q3_1x4096 host start
+2026-11-27 13:44:33 q3_1x4096 host gpu free
+2026-11-27 13:53:13 q3_1x4096 host exit 0
+2026-11-27 13:53:18 q3_1x4096 prep start
+2026-11-27 13:53:18 q3_1x4096 prep gpu free
+2026-11-27 14:00:38 q3_1x4096 prep exit 0
+2026-11-27 14:00:38 q3_1x4096 cross start
+2026-11-27 14:00:38 q3_1x4096 cross gpu free
+2026-11-27 14:02:58 q3_1x4096 cross exit 0
+2026-11-27 14:02:58 q3_1x4096 cross-proof: load structure 42s (recorded statement is this proof's: False) layer-1 verify 5.2s: True
+2026-11-27 14:02:58 q3_1x4096 run_a start
+2026-11-27 14:02:59 q3_1x4096 run_a gpu free
+2026-11-27 14:07:39 q3_1x4096 run_a exit 0
+2026-11-27 14:07:39 q3_1x4096 run_b start
+2026-11-27 14:07:39 q3_1x4096 run_b gpu free
+2026-11-27 14:10:19 q3_1x4096 run_b exit 0
+2026-11-27 14:10:19 q3_1x4096 l1digest host=03d4a2b0037bc68c prep=03d4a2b0037bc68c layer1.proof a=859ddd6a72d2f174 b=859ddd6a72d2f174 layer2.proof a=53a8988f3b9577da b=53a8988f3b9577da verified_a=1/1 verified_b=1/1
+32G	<home>/zkbench/q16/cache/cache_q3_1x4096.pkl.bufs
+40G	<home>/zkbench/q16/prep/q3_1x4096
+4.7G	<home>/zkbench/q16/outprep/q3_1x4096
+2026-11-27 14:10:25 pair a3b 1 16384 code d15cca9, 0 uncommitted
+2026-11-27 14:10:25 a3b_1x16384 structure fingerprint d27d75eb257eeb8c
+2026-11-27 14:10:25 a3b_1x16384 prep start
+2026-11-27 14:10:25 a3b_1x16384 prep gpu free
+2026-11-27 14:48:46 a3b_1x16384 prep exit 0
+2026-11-27 14:48:46 a3b_1x16384 cross start
+2026-11-27 14:48:46 a3b_1x16384 cross gpu free
+2026-11-27 14:55:06 a3b_1x16384 cross exit 0
+2026-11-27 14:55:06 a3b_1x16384 cross-proof: load structure 57s (recorded statement is this proof's: False) layer-1 verify 6.5s: True
+2026-11-27 14:55:06 a3b_1x16384 run_a start
+2026-11-27 14:55:06 a3b_1x16384 run_a gpu free
+2026-11-27 15:03:27 a3b_1x16384 run_a exit 0
+2026-11-27 15:03:27 a3b_1x16384 run_b start
+2026-11-27 15:03:27 a3b_1x16384 run_b gpu free
+2026-11-27 15:07:47 a3b_1x16384 run_b exit 0
+2026-11-27 15:07:47 a3b_1x16384 l1digest host=5f9742cb9e92f0e4 prep=b994daf666e7d09f (no host reference) layer1.proof a=48be1733c5e678fd b=48be1733c5e678fd layer2.proof a=67ea59ad4f13a08f b=67ea59ad4f13a08f verified_a=1/1 verified_b=1/1
+44G	<home>/zkbench/q16/cache/cache_a3b_1x16384.pkl.bufs
+56G	<home>/zkbench/q16/prep/a3b_1x16384
+12G	<home>/zkbench/q16/outprep/a3b_1x16384
+2026-11-27 15:07:56 batch: records of q25_2x4096 a3b_2x4096 q3_2x4096 a3b_4x4096 in parallel (free 312 GiB, caches ~139, largest prep ~75); code d15cca9
+2026-11-27 15:07:56 q25_2x4096 record start
+2026-11-27 15:07:56 a3b_2x4096 record start
+2026-11-27 15:08:48 note: the host= value of a3b_1x16384's l1digest line above is q16 run 1's (stale log, no host reference in this run; backed up in logs-run1-20261126 and removed from logs/)
+2026-11-27 15:28:36 a3b_2x4096 record exit 0
+2026-11-27 15:28:56 q3_2x4096 record start
+2026-11-27 15:36:56 q25_2x4096 record exit 0
+2026-11-27 15:37:16 a3b_4x4096 record start
+2026-11-27 16:05:17 a3b_4x4096 record exit 0
+2026-11-27 16:05:57 q3_2x4096 record exit 0
+2026-11-27 16:05:57 pair q25 2 4096 code d15cca9, 0 uncommitted
+2026-11-27 16:06:00 q25_2x4096 structure fingerprint fc505863e6433bdd
+2026-11-27 16:06:01 q25_2x4096 prep start
+2026-11-27 16:06:01 q25_2x4096 prep gpu free
+2026-11-27 16:13:41 q25_2x4096 prep exit 0
+2026-11-27 16:13:41 q25_2x4096 cross start
+2026-11-27 16:13:41 q25_2x4096 cross gpu free
+2026-11-27 16:15:41 q25_2x4096 cross exit 0
+2026-11-27 16:15:41 q25_2x4096 cross-proof: load structure 40s (recorded statement is this proof's: False) layer-1 verify 4.0s: True
+2026-11-27 16:15:41 q25_2x4096 run_a start
+2026-11-27 16:15:41 q25_2x4096 run_a gpu free
+2026-11-27 16:21:21 q25_2x4096 run_a exit 0
+2026-11-27 16:21:22 q25_2x4096 run_b start
+2026-11-27 16:21:22 q25_2x4096 run_b gpu free
+2026-11-27 16:24:02 q25_2x4096 run_b exit 0
+2026-11-27 16:24:02 q25_2x4096 l1digest host= prep=5165d07df95d0ae6 (no host reference) layer1.proof a=3e8d2c90563eefaf b=3e8d2c90563eefaf layer2.proof a=2a6505c0836ce43a b=2a6505c0836ce43a verified_a=2/2 verified_b=2/2
+33G	<home>/zkbench/q16/cache/cache_q25_2x4096.pkl.bufs
+38G	<home>/zkbench/q16/prep/q25_2x4096
+6.9G	<home>/zkbench/q16/outprep/q25_2x4096
+2026-11-27 16:24:09 pair a3b 2 4096 code d15cca9, 0 uncommitted
+2026-11-27 16:24:09 a3b_2x4096 structure fingerprint a90cfe302ae6482e
+2026-11-27 16:24:09 a3b_2x4096 prep start
+2026-11-27 16:24:09 a3b_2x4096 prep gpu free
+2026-11-27 16:29:29 a3b_2x4096 prep exit 0
+2026-11-27 16:29:29 a3b_2x4096 cross start
+2026-11-27 16:29:29 a3b_2x4096 cross gpu free
+2026-11-27 16:31:09 a3b_2x4096 cross exit 0
+2026-11-27 16:31:09 a3b_2x4096 cross-proof: load structure 30s (recorded statement is this proof's: False) layer-1 verify 3.9s: True
+2026-11-27 16:31:09 a3b_2x4096 run_a start
+2026-11-27 16:31:09 a3b_2x4096 run_a gpu free
+2026-11-27 16:36:09 a3b_2x4096 run_a exit 0
+2026-11-27 16:36:10 a3b_2x4096 run_b start
+2026-11-27 16:36:10 a3b_2x4096 run_b gpu free
+2026-11-27 16:38:30 a3b_2x4096 run_b exit 0
+2026-11-27 16:38:30 a3b_2x4096 l1digest host= prep=60c14253f4e70763 (no host reference) layer1.proof a=6fa285c55a88b3c9 b=6fa285c55a88b3c9 layer2.proof a=c08e3f1f410de160 b=c08e3f1f410de160 verified_a=2/2 verified_b=2/2
+22G	<home>/zkbench/q16/cache/cache_a3b_2x4096.pkl.bufs
+26G	<home>/zkbench/q16/prep/a3b_2x4096
+6.3G	<home>/zkbench/q16/outprep/a3b_2x4096
+2026-11-27 16:38:35 pair q3 2 4096 code d15cca9, 0 uncommitted
+2026-11-27 16:38:35 q3_2x4096 structure fingerprint 24a68d9f3738555d
+2026-11-27 16:38:35 q3_2x4096 prep start
+2026-11-27 16:38:35 q3_2x4096 prep gpu free
+2026-11-27 16:47:55 q3_2x4096 prep exit 0
+2026-11-27 16:47:55 q3_2x4096 cross start
+2026-11-27 16:47:55 q3_2x4096 cross gpu free
+2026-11-27 16:50:55 q3_2x4096 cross exit 0
+2026-11-27 16:50:55 q3_2x4096 cross-proof: load structure 59s (recorded statement is this proof's: False) layer-1 verify 6.1s: True
+2026-11-27 16:50:55 q3_2x4096 run_a start
+2026-11-27 16:50:55 q3_2x4096 run_a gpu free
+2026-11-27 16:57:56 q3_2x4096 run_a exit 0
+2026-11-27 16:57:56 q3_2x4096 run_b start
+2026-11-27 16:57:56 q3_2x4096 run_b gpu free
+2026-11-27 17:01:36 q3_2x4096 run_b exit 0
+2026-11-27 17:01:36 q3_2x4096 l1digest host= prep=eb9b066a05f33afd (no host reference) layer1.proof a=cd734b956b89754b b=cd734b956b89754b layer2.proof a=ca8bc1438d62cb72 b=ca8bc1438d62cb72 verified_a=2/2 verified_b=2/2
+40G	<home>/zkbench/q16/cache/cache_q3_2x4096.pkl.bufs
+49G	<home>/zkbench/q16/prep/q3_2x4096
+8.0G	<home>/zkbench/q16/outprep/q3_2x4096
+2026-11-27 17:01:46 pair a3b 4 4096 code d15cca9, 0 uncommitted
+2026-11-27 17:01:46 a3b_4x4096 structure fingerprint 6373188f7c240bfd
+2026-11-27 17:01:46 a3b_4x4096 prep start
+2026-11-27 17:01:46 a3b_4x4096 prep gpu free
+2026-11-27 17:08:06 a3b_4x4096 prep exit 0
+2026-11-27 17:08:06 a3b_4x4096 cross start
+2026-11-27 17:08:06 a3b_4x4096 cross gpu free
+2026-11-27 17:10:06 a3b_4x4096 cross exit 0
+2026-11-27 17:10:06 a3b_4x4096 cross-proof: load structure 35s (recorded statement is this proof's: False) layer-1 verify 4.5s: True
+2026-11-27 17:10:06 a3b_4x4096 run_a start
+2026-11-27 17:10:06 a3b_4x4096 run_a gpu free
+2026-11-27 17:17:46 a3b_4x4096 run_a exit 0
+2026-11-27 17:17:47 a3b_4x4096 run_b start
+2026-11-27 17:17:47 a3b_4x4096 run_b gpu free
+2026-11-27 17:20:47 a3b_4x4096 run_b exit 0
+2026-11-27 17:20:47 a3b_4x4096 l1digest host= prep=72821c646adad45c (no host reference) layer1.proof a=9e9b1ad0b4871451 b=9e9b1ad0b4871451 layer2.proof a=4768bd66b5afff21 b=4768bd66b5afff21 verified_a=4/4 verified_b=4/4
+28G	<home>/zkbench/q16/cache/cache_a3b_4x4096.pkl.bufs
+34G	<home>/zkbench/q16/prep/a3b_4x4096
+12G	<home>/zkbench/q16/outprep/a3b_4x4096
+2026-11-27 17:20:54 batch: records of q3_4x4096 q25_4x4096 in parallel (free 305 GiB, caches ~118, largest prep ~115); code d15cca9
+2026-11-27 17:20:54 q3_4x4096 record start
+2026-11-27 18:16:15 q3_4x4096 record exit 0
+2026-11-27 18:16:35 q25_4x4096 record start
+2026-11-27 19:04:16 q25_4x4096 record exit 0
+2026-11-27 19:04:16 pair q3 4 4096 code d15cca9, 0 uncommitted
+2026-11-27 19:04:16 q3_4x4096 structure fingerprint 1aa1b96dfb7d4d43
+2026-11-27 19:04:16 q3_4x4096 prep start
+2026-11-27 19:04:16 q3_4x4096 prep gpu free
+2026-11-27 19:32:57 q3_4x4096 prep exit 0
+2026-11-27 19:32:57 q3_4x4096 cross start
+2026-11-27 19:32:57 q3_4x4096 cross gpu free
+2026-11-27 19:42:17 q3_4x4096 cross exit 0
+2026-11-27 19:42:17 q3_4x4096 cross-proof: load structure 80s (recorded statement is this proof's: False) layer-1 verify 6.4s: True
+2026-11-27 19:42:17 q3_4x4096 run_a start
+2026-11-27 19:42:17 q3_4x4096 run_a gpu free
+2026-11-27 19:54:18 q3_4x4096 run_a exit 0
+2026-11-27 19:54:18 q3_4x4096 run_b start
+2026-11-27 19:54:18 q3_4x4096 run_b gpu free
+2026-11-27 20:00:38 q3_4x4096 run_b exit 0
+2026-11-27 20:00:39 q3_4x4096 l1digest host= prep=06bf2c292ff3d892 (no host reference) layer1.proof a=887cb44e2d8aecdf b=887cb44e2d8aecdf layer2.proof a=5ca631b80482b79e b=5ca631b80482b79e verified_a=4/4 verified_b=4/4
+57G	<home>/zkbench/q16/cache/cache_q3_4x4096.pkl.bufs
+75G	<home>/zkbench/q16/prep/q3_4x4096
+15G	<home>/zkbench/q16/outprep/q3_4x4096
+2026-11-27 20:00:48 pair q25 4 4096 code d15cca9, 0 uncommitted
+2026-11-27 20:00:48 q25_4x4096 structure fingerprint 46798c059b8eea43
+2026-11-27 20:00:48 q25_4x4096 prep start
+2026-11-27 20:00:48 q25_4x4096 prep gpu free
+2026-11-27 20:12:49 q25_4x4096 prep exit 0
+2026-11-27 20:12:49 q25_4x4096 cross start
+2026-11-27 20:12:49 q25_4x4096 cross gpu free
+2026-11-27 20:15:49 q25_4x4096 cross exit 0
+2026-11-27 20:15:49 q25_4x4096 cross-proof: load structure 55s (recorded statement is this proof's: False) layer-1 verify 6.6s: True
+2026-11-27 20:15:49 q25_4x4096 run_a start
+2026-11-27 20:15:49 q25_4x4096 run_a gpu free
+2026-11-27 20:26:09 q25_4x4096 run_a exit 0
+2026-11-27 20:26:09 q25_4x4096 run_b start
+2026-11-27 20:26:09 q25_4x4096 run_b gpu free
+2026-11-27 20:33:10 q25_4x4096 run_b exit 0
+2026-11-27 20:33:10 q25_4x4096 l1digest host= prep=6a70dd35e606127d (no host reference) layer1.proof a=a3e93add1470569a b=a3e93add1470569a layer2.proof a=f57182266a16d45f b=f57182266a16d45f verified_a=4/4 verified_b=4/4
+48G	<home>/zkbench/q16/cache/cache_q25_4x4096.pkl.bufs
+65G	<home>/zkbench/q16/prep/q25_4x4096
+15G	<home>/zkbench/q16/outprep/q25_4x4096
+2026-11-27 20:33:19 batch: records of q25_1x16384 in parallel (free 299 GiB, caches ~90, largest prep ~145); code d15cca9
+2026-11-27 20:33:19 q25_1x16384 record start
+2026-11-27 22:29:01 q25_1x16384 record exit 0
+2026-11-27 22:29:01 pair q25 1 16384 code d15cca9, 0 uncommitted
+2026-11-27 22:29:01 q25_1x16384 structure fingerprint 9c603c8707933007
+2026-11-27 22:29:01 q25_1x16384 prep start
+2026-11-27 22:29:01 q25_1x16384 prep gpu free
+2026-11-27 23:02:29 q25_1x16384 prep exit 0
+2026-11-27 23:02:30 q25_1x16384 cross start
+2026-11-27 23:02:30 q25_1x16384 cross gpu free
+2026-11-27 23:15:10 q25_1x16384 cross exit 0
+2026-11-27 23:15:10 q25_1x16384 cross-proof: load structure 84s (recorded statement is this proof's: False) layer-1 verify 9.8s: True
+2026-11-27 23:15:11 q25_1x16384 run_a start
+2026-11-27 23:15:11 q25_1x16384 run_a gpu free
+2026-11-27 23:35:56 q25_1x16384 run_a exit 0
+2026-11-27 23:35:57 q25_1x16384 run_b start
+2026-11-27 23:35:57 q25_1x16384 run_b gpu free
+2026-11-27 23:45:17 q25_1x16384 run_b exit 0
+2026-11-27 23:45:18 q25_1x16384 l1digest host= prep=36a5f21cbfd14db7 (no host reference) layer1.proof a=4cb3deb864aeab26 b=4cb3deb864aeab26 layer2.proof a=3ec3266b2fcbdac3 b=3ec3266b2fcbdac3 verified_a=1/1 verified_b=1/1
+80G	<home>/zkbench/q16/cache/cache_q25_1x16384.pkl.bufs
+103G	<home>/zkbench/q16/prep/q25_1x16384
+14G	<home>/zkbench/q16/outprep/q25_1x16384
+2026-11-27 23:45:28 q3_1x16384 waiting for MEM_MERGED
+2026-11-28 00:57:28 pair q3 1 16384 code 69f4162, 0 uncommitted
+2026-11-28 00:57:28 q3_1x16384 record start
+2026-11-28 02:52:31 q3_1x16384 record exit 0
+2026-11-28 02:52:31 q3_1x16384 structure fingerprint 33b006060f8c0f33
+2026-11-28 02:52:31 q3_1x16384 prep start
+2026-11-28 02:52:31 q3_1x16384 prep gpu free
+2026-11-28 03:49:12 q3_1x16384 prep exit 0
+2026-11-28 03:49:12 q3_1x16384 cross start
+2026-11-28 03:49:12 q3_1x16384 cross gpu free
+2026-11-28 03:57:52 q3_1x16384 cross exit 0
+2026-11-28 03:57:52 q3_1x16384 cross-proof: load structure 5s (recorded statement is this proof's: False) layer-1 verify 11.1s: True
+2026-11-28 03:57:52 q3_1x16384 run_a start
+2026-11-28 03:57:52 q3_1x16384 run_a gpu free
+2026-11-28 04:16:13 q3_1x16384 run_a exit 0
+2026-11-28 04:16:13 q3_1x16384 run_b start
+2026-11-28 04:16:13 q3_1x16384 run_b gpu free
+2026-11-28 04:27:53 q3_1x16384 run_b exit 0
+2026-11-28 04:27:54 q3_1x16384 l1digest host= prep=8b3a03b2909c8370 (no host reference) layer1.proof a=1f1f52fb675eb00d b=1f1f52fb675eb00d layer2.proof a=206cb9463cb443fa b=206cb9463cb443fa verified_a=1/1 verified_b=1/1
+106G	<home>/zkbench/q16/cache/cache_q3_1x16384.pkl.bufs
+135G	<home>/zkbench/q16/prep/q3_1x16384
+16G	<home>/zkbench/q16/outprep/q3_1x16384
+== DONE 2026-11-28 04:28:04

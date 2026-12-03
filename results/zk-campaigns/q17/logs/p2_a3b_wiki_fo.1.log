@@ -1,0 +1,170 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+  wiki 1/145 ppl=6.2944 10s
+  wiki 2/145 ppl=7.7177 19s
+  wiki 3/145 ppl=9.0279 28s
+  wiki 4/145 ppl=9.3015 38s
+  wiki 5/145 ppl=8.9996 48s
+  wiki 6/145 ppl=8.0703 57s
+  wiki 7/145 ppl=7.3090 67s
+  wiki 8/145 ppl=7.2960 76s
+  wiki 9/145 ppl=7.4570 85s
+  wiki 10/145 ppl=7.6592 94s
+  wiki 11/145 ppl=7.7280 103s
+  wiki 12/145 ppl=7.8758 114s
+  wiki 13/145 ppl=7.9256 123s
+  wiki 14/145 ppl=8.0778 132s
+  wiki 15/145 ppl=8.1945 141s
+  wiki 16/145 ppl=8.3507 151s
+  wiki 17/145 ppl=8.5598 159s
+  wiki 18/145 ppl=8.6594 168s
+  wiki 19/145 ppl=8.6284 177s
+  wiki 20/145 ppl=8.5487 188s
+  wiki 21/145 ppl=8.5496 198s
+  wiki 22/145 ppl=8.6266 209s
+  wiki 23/145 ppl=8.6236 219s
+  wiki 24/145 ppl=8.6608 228s
+  wiki 25/145 ppl=8.6783 239s
+  wiki 26/145 ppl=8.7307 249s
+  wiki 27/145 ppl=8.8184 258s
+  wiki 28/145 ppl=8.9714 267s
+  wiki 29/145 ppl=9.0370 276s
+  wiki 30/145 ppl=8.9583 285s
+  wiki 31/145 ppl=8.8586 293s
+  wiki 32/145 ppl=8.7203 303s
+  wiki 33/145 ppl=8.5581 313s
+  wiki 34/145 ppl=8.5401 322s
+  wiki 35/145 ppl=8.4796 333s
+  wiki 36/145 ppl=8.4899 344s
+  wiki 37/145 ppl=8.3845 355s
+  wiki 38/145 ppl=8.2598 365s
+  wiki 39/145 ppl=8.1674 374s
+  wiki 40/145 ppl=8.0412 383s
+  wiki 41/145 ppl=7.9560 393s
+  wiki 42/145 ppl=7.9559 403s
+  wiki 43/145 ppl=8.0434 412s
+  wiki 44/145 ppl=8.1821 421s
+  wiki 45/145 ppl=8.2764 430s
+  wiki 46/145 ppl=8.3153 439s
+  wiki 47/145 ppl=8.3432 450s
+  wiki 48/145 ppl=8.4140 460s
+  wiki 49/145 ppl=8.4574 470s
+  wiki 50/145 ppl=8.4460 480s
+  wiki 51/145 ppl=8.4839 489s
+  wiki 52/145 ppl=8.4708 498s
+  wiki 53/145 ppl=8.4333 508s
+  wiki 54/145 ppl=8.3998 518s
+  wiki 55/145 ppl=8.3495 527s
+  wiki 56/145 ppl=8.3266 536s
+  wiki 57/145 ppl=8.2693 546s
+  wiki 58/145 ppl=8.2004 556s
+  wiki 59/145 ppl=8.1823 566s
+  wiki 60/145 ppl=8.1492 576s
+  wiki 61/145 ppl=8.1682 586s
+  wiki 62/145 ppl=8.2050 595s
+  wiki 63/145 ppl=8.2527 604s
+  wiki 64/145 ppl=8.3305 613s
+  wiki 65/145 ppl=8.3089 623s
+  wiki 66/145 ppl=8.2838 633s
+  wiki 67/145 ppl=8.2966 643s
+  wiki 68/145 ppl=8.2843 652s
+  wiki 69/145 ppl=8.2663 662s
+  wiki 70/145 ppl=8.2642 671s
+  wiki 71/145 ppl=8.2190 680s
+  wiki 72/145 ppl=8.2023 692s
+  wiki 73/145 ppl=8.2411 702s
+  wiki 74/145 ppl=8.2857 712s
+  wiki 75/145 ppl=8.2933 723s
+  wiki 76/145 ppl=8.2850 733s
+  wiki 77/145 ppl=8.2849 744s
+  wiki 78/145 ppl=8.2867 754s
+  wiki 79/145 ppl=8.2857 764s
+  wiki 80/145 ppl=8.3208 774s
+  wiki 81/145 ppl=8.3313 784s
+  wiki 82/145 ppl=8.3370 793s
+  wiki 83/145 ppl=8.3137 802s
+  wiki 84/145 ppl=8.2923 812s
+  wiki 85/145 ppl=8.2860 822s
+  wiki 86/145 ppl=8.2767 832s
+  wiki 87/145 ppl=8.2576 842s
+  wiki 88/145 ppl=8.2476 852s
+  wiki 89/145 ppl=8.2595 860s
+  wiki 90/145 ppl=8.2681 870s
+  wiki 91/145 ppl=8.2770 879s
+  wiki 92/145 ppl=8.3556 887s
+  wiki 93/145 ppl=8.4356 896s
+  wiki 94/145 ppl=8.4759 905s
+  wiki 95/145 ppl=8.5231 913s
+  wiki 96/145 ppl=8.5754 922s
+  wiki 97/145 ppl=8.5931 932s
+  wiki 98/145 ppl=8.6354 940s
+  wiki 99/145 ppl=8.6435 949s
+  wiki 100/145 ppl=8.6646 958s
+  wiki 101/145 ppl=8.6508 967s
+  wiki 102/145 ppl=8.6431 975s
+  wiki 103/145 ppl=8.6487 984s
+  wiki 104/145 ppl=8.6326 992s
+  wiki 105/145 ppl=8.6343 1002s
+  wiki 106/145 ppl=8.6297 1011s
+  wiki 107/145 ppl=8.6386 1019s
+  wiki 108/145 ppl=8.6503 1028s
+  wiki 109/145 ppl=8.6446 1037s
+  wiki 110/145 ppl=8.6464 1046s
+  wiki 111/145 ppl=8.6315 1055s
+  wiki 112/145 ppl=8.6113 1064s
+  wiki 113/145 ppl=8.5921 1073s
+  wiki 114/145 ppl=8.5851 1082s
+  wiki 115/145 ppl=8.6048 1091s
+  wiki 116/145 ppl=8.6159 1099s
+  wiki 117/145 ppl=8.6355 1108s
+  wiki 118/145 ppl=8.6403 1118s
+  wiki 119/145 ppl=8.6360 1127s
+  wiki 120/145 ppl=8.6395 1136s
+  wiki 121/145 ppl=8.6519 1145s
+  wiki 122/145 ppl=8.6368 1154s
+  wiki 123/145 ppl=8.6179 1164s
+  wiki 124/145 ppl=8.5991 1174s
+  wiki 125/145 ppl=8.5994 1183s
+  wiki 126/145 ppl=8.6088 1193s
+  wiki 127/145 ppl=8.6099 1203s
+  wiki 128/145 ppl=8.6107 1212s
+  wiki 129/145 ppl=8.6054 1221s
+  wiki 130/145 ppl=8.6042 1231s
+  wiki 131/145 ppl=8.6011 1241s
+  wiki 132/145 ppl=8.5993 1252s
+  wiki 133/145 ppl=8.5984 1262s
+  wiki 134/145 ppl=8.5985 1271s
+  wiki 135/145 ppl=8.6184 1279s
+  wiki 136/145 ppl=8.6207 1289s
+  wiki 137/145 ppl=8.5948 1298s
+  wiki 138/145 ppl=8.5660 1308s
+  wiki 139/145 ppl=8.5485 1316s
+  wiki 140/145 ppl=8.5656 1325s
+  wiki 141/145 ppl=8.5957 1335s
+  wiki 142/145 ppl=8.5969 1344s
+  wiki 143/145 ppl=8.5982 1353s
+  wiki 144/145 ppl=8.5969 1362s
+  wiki 145/145 ppl=8.6184 1371s
+RESULT {"tokens": 296815, "ppl": 8.618420345051701, "top1": 0.5539949126560315, "seconds": 1370.5073177814484, "variant": "fo", "task": "wiki", "limit": null}
+	Command being timed: "env ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0 python -m scripts.acc fo wiki"
+	User time (seconds): 1382.24
+	System time (seconds): 23.80
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:09.43
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 31670332
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 49
+	Minor (reclaiming a frame) page faults: 7921332
+	Voluntary context switches: 38157
+	Involuntary context switches: 10962
+	Swaps: 0
+	File system inputs: 61499144
+	File system outputs: 5976
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

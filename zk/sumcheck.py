@@ -22,7 +22,7 @@ import os
 import time
 import numpy as np
 import torch
-from .field import P
+from .field import P, fred
 from . import kern
 from .kern import ptr, i64, h2d
 from .fe import fe
@@ -37,10 +37,30 @@ NTHREADS = 256
 SC_MINB = int(os.environ.get("ZK_SC_MINB", "1"))
 NOVIEW = 62
 LOOP_MONOS = int(os.environ.get("ZK_LOOP_MONOS", "48"))
+# long round programs with large groups (SC_FN_NPTS, SC_FN_COST): each summand group is a
+# __noinline__ device function (its own register allocation, so one group's tables never spill
+# another's) and the per-point sums live in dynamic shared memory (see _gen_grouped_fn)
+SC_FN = bool(int(os.environ.get("ZK_SCFN", "1")))
+SC_DSMEM_MAX = 96 << 10
+# a single-product group with more ext tables than this evaluates its table-disjoint factors in
+# separate point loops
+SC_SPLIT = int(os.environ.get("ZK_SCSPLIT", "8"))
+# the function form only for programs with at least SC_FN_NPTS points and a group holding at least
+# SC_FN_COST table registers (elsewhere the calls cost more than the spills they save)
+SC_FN_NPTS = int(os.environ.get("ZK_SCFN_NPTS", "8"))
+SC_FN_COST = int(os.environ.get("ZK_SCFN_COST", "256"))
+# programs with more monomials run in an interpreted round kernel (_gen_interp)
+INTERP_MONOS = int(os.environ.get("ZK_INTERP_MONOS", "600"))
+# round-kernel lookup without regenerating sources: the _KCACHE key is formed (Prog.key memoized) and
+# checked before any source is generated, and prefetch runs once per sumcheck structure.  The key is the
+# one _get_kernel always used, so the same kernels are launched.  ZK_SC_KEYMEMO=0: the unmemoized path (A/B).
+SC_KEYMEMO = os.environ.get("ZK_SC_KEYMEMO", "1") != "0"
 
 
 class Tab:
     def __init__(self, data, kind=FULL, c=0, view=None, shared=False):
+        if torch.is_tensor(data) and data.dim() and data.stride(-1) != 1:
+            data = data.contiguous()        # the kernels take a row stride only (e.g. from a lazy array's transposed view)
         self.data = data
         self.kind = kind
         self.c = c
@@ -61,9 +81,13 @@ class Prog:
         self.polys = polys
         self.expr = expr
         self.coefs = coefs          # list of numpy (D,)
+        self._key = None
 
     def key(self):
-        return (tuple(tuple(sorted(p.t.items())) for p in self.polys), repr(self.expr))
+        # memoized: polys and expr are not changed after construction (only coefs, which the key omits)
+        if self._key is None or not SC_KEYMEMO:
+            self._key = (tuple(tuple(sorted(p.t.items())) for p in self.polys), repr(self.expr))
+        return self._key
 
     def degree(self, kinds, cs, n):
         def pdeg(p):
@@ -217,7 +241,25 @@ def _poly_cexpr(poly, vary, suf="_L"):
     return e
 
 
-def _gen_grouped(L, ld, prog, kinds, vary, npts, use_w):
+def _tab_loads(ld, k, vary, done):
+    """a table's loads before a group's point loop (its stores only the first time)"""
+    out = [s for s in ld[k] if k not in done or "ef_store" not in s]
+    done.add(k)
+    if vary[k]:
+        out.append(f"    auto d{k} = subx(b{k}, a{k});")
+    return out
+
+
+def _tab_point(ld, k, vary):
+    return [f"      auto v{k}_L = addx(a{k}, xpv(d{k}, pi));"] if vary[k] else []
+
+
+def _tab_cost(ld, k, vary):
+    """rough registers a table holds across a group's point loop"""
+    return (8 if any(s.strip().startswith(f"EF a{k} ") for s in ld[k]) else 1) * (2 if vary[k] else 1)
+
+
+def _gen_grouped(L, ld, prog, kinds, vary, npts, use_w, fn=False):
     """Long programs.  expr = outer factors * (sum of summands); summands sharing
     polys form a group, and each group loads only its own tables and loops over
     the evaluation points, so only one group's tables are live at a time."""
@@ -269,6 +311,10 @@ def _gen_grouped(L, ld, prog, kinds, vary, npts, use_w):
         ps = set().union(*[polys_of(e) for e in es])
         return sorted(set(k for q in ps for m in prog.polys[q].t for k in m)), sorted(ps)
 
+    if fn and not outer and npts >= SC_FN_NPTS and \
+            max(sum(_tab_cost(ld, k, vary) for k in tabs_of(es)[0]) for _, es in jobs) >= SC_FN_COST:
+        return _gen_grouped_fn(L, ld, prog, kinds, vary, npts, use_w, list(groups.values()),
+                               tabs_of, cx, flat)
     if use_w:
         L.append("    EF w = mul(ef_load(EL, x & lomask, ELn), ef_load(EH, x >> lo_bits, EHn));")
     done = set()
@@ -285,15 +331,11 @@ def _gen_grouped(L, ld, prog, kinds, vary, npts, use_w):
         tabs, ps = tabs_of(es)
         L.append("    {")
         for k in tabs:
-            L.extend(s for s in ld[k] if k not in done or "ef_store" not in s)
-            done.add(k)
-            if vary[k]:
-                L.append(f"    auto d{k} = subx(b{k}, a{k});")
+            L.extend(_tab_loads(ld, k, vary, done))
         L.append("    #pragma unroll 1")
         L.append(f"    for (int pi = 0; pi < {npts}; pi++) {{")
         for k in tabs:
-            if vary[k]:
-                L.append(f"      auto v{k}_L = addx(a{k}, xpv(d{k}, pi));")
+            L.extend(_tab_point(ld, k, vary))
         for q in ps:
             L.append(f"      auto P{q}_L = {_poly_cexpr(prog.polys[q], vary)};")
         if kind == "O":
@@ -316,6 +358,223 @@ def _gen_grouped(L, ld, prog, kinds, vary, npts, use_w):
     L.append("  }")
     L.append(f"  block_reduce_store<{npts}>(acc, out, (B3S*)trst, trmsg, trr);")
     L.append("}")
+    return "\n".join(L)
+
+
+def _gen_grouped_fn(L, ld, prog, kinds, vary, npts, use_w, groups, tabs_of, cx, flat):
+    """_gen_grouped with each group in a __noinline__ device function sc_g<j>(V, x, rp[, rq])
+    that adds its summands into the per-point sums sm_S (dynamic shared memory, laid out
+    [point][limb][thread]).  The kernel's live state across the calls is x, w and acc only, and
+    each function is register-allocated on its own.  A group that is one product whose factors
+    split into table-disjoint clusters, with more than SC_SPLIT ext tables, evaluates the
+    clusters in separate point loops (all but the last into a local per-point array)."""
+    import re
+    decl = {}
+    for ln in L:
+        m = re.match(r"^  .+? (\w+) = \(.+?\)A\.v\[\d+\];$", ln)
+        if m:
+            decl[m.group(1)] = ln.replace("A.v[", "V[")
+    has_rq = any(ln.startswith("  EF rq = ") for ln in L)
+    rqs = ", rq" if has_rq else ""
+    done = set()
+    allt = set(k for es in groups for k in tabs_of(es)[0])
+    kbody = []
+    if use_w:
+        kbody.append("    EF w = mul(ef_load(EL, x & lomask, ELn), ef_load(EH, x >> lo_bits, EHn));")
+    kbody.append("    sm_zero();")
+    for k in range(len(kinds)):
+        if k not in allt and any("ef_store" in s for s in ld[k]):
+            kbody.extend(ld[k])
+            done.add(k)
+
+    def block(tabs, ps, inner):
+        out = []
+        for k in tabs:
+            out.extend(_tab_loads(ld, k, vary, done))
+        out.append("    #pragma unroll 1")
+        out.append(f"    for (int pi = 0; pi < {npts}; pi++) {{")
+        for k in tabs:
+            out.extend(_tab_point(ld, k, vary))
+        for q in ps:
+            out.append(f"      auto P{q}_L = {_poly_cexpr(prog.polys[q], vary)};")
+        out.extend("      " + s for s in inner)
+        out.append("    }")
+        return out
+
+    def prod(fs):
+        e = cx(fs[0])
+        for f in fs[1:]:
+            e = f"mulx({e}, {cx(f)})"
+        return e
+
+    consts = [s for es in groups for s in es if not tabs_of([s])[0]]
+    jobs = [es for es in groups if tabs_of(es)[0]] + ([consts] if consts else [])
+    fns, bodies = [], []
+    for es in jobs:
+        tabs, ps = tabs_of(es)
+        body = []
+        fs = flat(es[0], "*") if len(es) == 1 else []
+        clus = []
+        if len(fs) > 1 and sum(1 for k in tabs if vary[k] and any(f"EF a{k} " in s for s in ld[k])) > SC_SPLIT:
+            for f in fs:
+                ft = set(tabs_of([f])[0])
+                hit = [c for c in clus if c[0] & ft]
+                if not ft or not hit:
+                    if ft:
+                        clus.append((ft, [f]))
+                    continue
+                merged = (set(ft).union(*[c[0] for c in hit]), [g for c in hit for g in c[1]] + [f])
+                clus = [c for c in clus if c not in hit] + [merged]
+            cf = [f for f in fs if not tabs_of([f])[0]]
+        if len(clus) > 1:
+            for i, (_, cfs) in enumerate(clus[:-1]):
+                t_, p_ = tabs_of(cfs)
+                body.append(f"    EF F{i}[{npts}];")
+                body.extend(block(t_, p_, [f"F{i}[pi] = tox({prod(cfs)});"]))
+            t_, p_ = tabs_of(clus[-1][1])
+            e = f"tox({prod(clus[-1][1] + cf)})"
+            for i in range(len(clus) - 1):
+                e = f"mul({e}, F{i}[pi])"
+            body.extend(block(t_, p_, [f"sm_add(pi, {e});"]))
+        else:
+            e = cx(es[0])
+            for f in es[1:]:
+                e = f"addx({e}, {cx(f)})"
+            body.extend(block(tabs, ps, [f"sm_add(pi, tox({e}));"]))
+        bodies.append("\n".join(body))
+    for j, text in enumerate(bodies):
+        used = set(re.findall(r"\b([A-Za-z_]\w*)\b", text))
+        pre = [decl[n] for n in sorted(used & set(decl), key=lambda n: int(re.search(r"V\[(\d+)\]", decl[n]).group(1)))]
+        fns.append(f"__device__ __noinline__ void sc_g{j}(const long long* __restrict__ V, const int64_t x, "
+                   f"const EF rp{rqs.replace(', ', ', const EF ')}) {{\n" + "\n".join(pre) + "\n" + text + "\n}")
+        kbody.append(f"    sc_g{j}(A.v, x, rp{rqs});")
+    for k in range(len(kinds)):
+        if k not in done and any("ef_store" in s for s in ld[k]):
+            kbody.extend(ld[k])
+    v = "sm_get(p)"
+    kbody.append(f"    for (int p = 0; p < {npts}; p++) acc[p] = add(acc[p], {'mul(w, ' + v + ')' if use_w else v});")
+    helpers = [
+        "extern __shared__ uint32_t sm_S[];",
+        "__device__ __forceinline__ void sm_add(int p, EF v) {",
+        "  const uint32_t* q = (const uint32_t*)&v;",
+        "#pragma unroll",
+        f"  for (int k = 0; k < EXT_D; k++) {{ uint32_t* s = &sm_S[(p * EXT_D + k) * {NTHREADS} + threadIdx.x]; *s = fadd(*s, q[k]); }}",
+        "}",
+        "__device__ __forceinline__ EF sm_get(int p) {",
+        "  EF r; uint32_t* q = (uint32_t*)&r;",
+        "#pragma unroll",
+        f"  for (int k = 0; k < EXT_D; k++) q[k] = sm_S[(p * EXT_D + k) * {NTHREADS} + threadIdx.x];",
+        "  return r;",
+        "}",
+        "__device__ __forceinline__ void sm_zero() {",
+        f"  for (int i = 0; i < {npts} * EXT_D; i++) sm_S[i * {NTHREADS} + threadIdx.x] = 0u;",
+        "}"]
+    sig = L[1].replace("(const ScArgs A)", "(const __grid_constant__ ScArgs A)")
+    out = [L[0]] + helpers + fns + [sig] + L[2:] + kbody
+    out.append("  }")
+    out.append(f"  block_reduce_store<{npts}>(acc, out, (B3S*)trst, trmsg, trr);")
+    out.append("}")
+    return "\n".join(out)
+
+
+def _gen_interp(L, ld, prog, kinds, vary, npts, use_w):
+    """Very long programs (per-row domains of hash permutations: thousands of monomials, which take
+    NVRTC from minutes to hours as straight-line code).  Each table is loaded (and folded) once into
+    local arrays; the polys (monomial lists) and expr (a stack program) are data, read by one small
+    interpreter loop, so the code grows only with the number of tables."""
+    used = sorted(set(k for p in prog.polys for m in p.t for k in m))
+    slot = {k: i for i, k in enumerate(used)}
+    nu = max(1, len(used))
+    # polys: per poly its monomial count, then per monomial: coef, degree, table slots
+    pc = []
+    for p in prog.polys:
+        pc.append(len(p.t))
+        for mono, c in p.t.items():
+            pc += [int(c) % P, len(mono)] + [slot[k] for k in mono]
+    # expr: (op, arg) pairs; op 0 poly, 1 ext coef, 2 base constant, 3 base coef, 4 +, 5 -, 6 *
+    ops, depth = [], [0, 0]
+
+    def emit(e):
+        if e[0] in ("p", "c", "k", "kc"):
+            ops.extend([{"p": 0, "c": 1, "k": 2, "kc": 3}[e[0]], int(e[1]) % P if e[0] == "k" else int(e[1])])
+            depth[0] += 1
+            depth[1] = max(depth[1], depth[0])
+            return
+        emit(e[1])
+        emit(e[2])
+        ops.extend([{"+": 4, "-": 5, "*": 6}[e[0]], 0])
+        depth[0] -= 1
+    emit(prog.expr)
+
+    def arr(nm, v):
+        return f"__device__ const uint32_t {nm}[{max(1, len(v))}] = {{{', '.join(map(str, v or [0]))}}};"
+    # tables with the same load code (kind and fold state) load in one loop over their argument slots
+    import re
+    nt = len(kinds)
+    cats = {}
+    for k in range(nt):
+        pat = re.compile(r"\b(Tn|On|vb|vs|sa|sb|sc|mk|T|O|e|a|b|i)" + str(k) + r"\b")
+        key = ("\n".join(pat.sub(r"\1_", t) for t in ld[k]), kinds[k] == FULL, vary[k])
+        cats.setdefault(key, []).append(k)
+    decl = L[1:2] + L[2 + 6 * nt:]         # the table arguments are read in the loops
+    L = L[:1] + [arr("IP_POLY", pc), arr("IP_OPS", ops)]
+    for c, ks in enumerate(cats.values()):
+        L += [arr(f"IP_T{c}", ks), arr(f"IP_S{c}", [slot.get(k, nu) for k in ks])]
+    L += decl
+    if use_w:
+        L.append("    EF w = mul(ef_load(EL, x & lomask, ELn), ef_load(EH, x >> lo_bits, EHn));")
+    L.append(f"    EF VA[{nu + 1}], VD[{nu + 1}], PV[{max(1, len(prog.polys))}], ST[{max(1, depth[1])}];")
+    for c, ((body, full, vy), ks) in enumerate(cats.items()):
+        L += ["    #pragma unroll 1",
+              f"    for (int j_ = 0; j_ < {len(ks)}; j_++) {{",
+              f"    const int k_ = IP_T{c}[j_], s_ = IP_S{c}[j_];",
+              "    const uint32_t* __restrict__ T_ = (const uint32_t*)A.v[6 * k_];",
+              "    int64_t Tn_ = (int64_t)A.v[6 * k_ + 1];"]
+        if full:
+            L += ["    uint32_t* __restrict__ O_ = (uint32_t*)A.v[6 * k_ + 2];",
+                  "    int64_t On_ = (int64_t)A.v[6 * k_ + 3];",
+                  "    int vb_ = (int)A.v[6 * k_ + 4];",
+                  "    int64_t vs_ = (int64_t)A.v[6 * k_ + 5];"]
+        else:
+            L += ["    int sa_ = (int)A.v[6 * k_ + 2], sb_ = (int)A.v[6 * k_ + 3], sc_ = (int)A.v[6 * k_ + 4];",
+                  "    int64_t mk_ = (int64_t)A.v[6 * k_ + 5];"]
+        L += [body,
+              "    VA[s_] = tox(a_);",
+              "    VD[s_] = " + ("tox(subx(b_, a_));" if vy else "ef_zero();"),
+              "    }"]
+    L += ["    #pragma unroll 1",
+          f"    for (int pi = 0; pi < {npts}; pi++) {{",
+          f"      EF V[{nu}];",
+          f"      for (int s = 0; s < {nu}; s++) V[s] = add(VA[s], xpv(VD[s], pi));",
+          "      int q = 0;",
+          f"      for (int i = 0; i < {len(prog.polys)}; i++) {{",
+          "        EF pa = ef_zero();",
+          "        int nm = IP_POLY[q++];",
+          "        for (int m = 0; m < nm; m++) {",
+          "          EF t = ef_base(IP_POLY[q++]);",
+          "          int dg = IP_POLY[q++];",
+          "          for (int g = 0; g < dg; g++) t = mul(t, V[IP_POLY[q++]]);",
+          "          pa = add(pa, t);",
+          "        }",
+          "        PV[i] = pa;",
+          "      }",
+          "      int sp = 0;",
+          f"      for (int o = 0; o < {len(ops)}; o += 2) {{",
+          "        uint32_t op = IP_OPS[o], g = IP_OPS[o + 1];",
+          "        if (op == 0) ST[sp++] = PV[g];",
+          "        else if (op == 1) ST[sp++] = ef_c(coef + g * EXT_D);",   # (not cf: see _cf_mode)
+          "        else if (op == 2) ST[sp++] = ef_base(g);",
+          "        else if (op == 3) ST[sp++] = ef_base(coef[g * EXT_D]);",
+          "        else {",
+          "          EF b_ = ST[--sp], a_ = ST[sp - 1];",
+          "          ST[sp - 1] = op == 4 ? add(a_, b_) : op == 5 ? sub(a_, b_) : mul(a_, b_);",
+          "        }",
+          "      }",
+          f"      acc[pi] = add(acc[pi], {'mul(w, ST[0])' if use_w else 'ST[0]'});",
+          "    }",
+          "  }",
+          f"  block_reduce_store<{npts}>(acc, out, (B3S*)trst, trmsg, trr);",
+          "}"]
     return "\n".join(L)
 
 
@@ -512,7 +771,7 @@ def _gen_gkr(L0, ld, kinds, vary, npts, use_w, nlook, flat=False):
     return "\n".join(L)
 
 
-def _gen_kernel(name, terms, kinds, state, npts, use_w, prog=None, flat=False):
+def _gen_kernel(name, terms, kinds, state, npts, use_w, prog=None, flat=False, fn=False):
     nt = len(kinds)
     if prog is not None:
         terms = [(None, list(m)) for p in prog.polys for m in p.t]
@@ -609,8 +868,10 @@ def _gen_kernel(name, terms, kinds, state, npts, use_w, prog=None, flat=False):
             L.append(f"    auto v{k}_{p} = addx(v{k}_{p - 1}, d{k});")
     if use_w:
         L.append("    EF w = mul(ef_load(EL, x & lomask, ELn), ef_load(EH, x >> lo_bits, EHn));")
+    if prog is not None and sum(len(p.t) for p in prog.polys) > INTERP_MONOS:
+        return _gen_interp(L[:hdr], ld, prog, kinds, vary, npts, use_w)
     if prog is not None and sum(len(p.t) for p in prog.polys) > LOOP_MONOS and not os.environ.get("ZK_SCOLD"):
-        return _gen_grouped(L[:hdr], ld, prog, kinds, vary, npts, use_w)
+        return _gen_grouped(L[:hdr], ld, prog, kinds, vary, npts, use_w, fn)
     if prog is not None and sum(len(p.t) for p in prog.polys) > LOOP_MONOS:
         # long programs: one copy of the body, looping over evaluation points (NVRTC
         # compile time grows superlinearly with straight-line code)
@@ -683,6 +944,7 @@ def _gen_kernel(name, terms, kinds, state, npts, use_w, prog=None, flat=False):
 
 
 _KCACHE = {}
+_DSMEM = {}     # id(round kernel) -> dynamic shared memory bytes (_gen_grouped_fn)
 _HDR = ('#include "sc_common.cuh"\n#define R8ARGS uint32_t r0, uint32_t r1, uint32_t r2, uint32_t r3, '
         'uint32_t r4, uint32_t r5, uint32_t r6, uint32_t r7\n')
 
@@ -723,13 +985,110 @@ def _cf_mode(src):
     return re.sub(r"\bcf\[([^\]]+)\]", lambda g: f"ef_c({base} + ({g.group(1)}) * EXT_D)", src)
 
 
-def _get_kernel(D, terms_struct, kinds, state, npts, use_w, prog=None, small=False, flat=False):
-    key = (D, terms_struct if prog is None else prog.key(), tuple(kinds), tuple(state), npts, use_w, small, flat)
-    if key not in _KCACHE:
+def _dumpdir():
+    d = os.environ.get("ZK_DUMPK", "")
+    return d if os.path.isdir(d) else "/tmp"
+
+
+_SCACHE = {}
+
+
+def _kernel_key(D, terms_struct, kinds, state, npts, use_w, prog=None, small=False, flat=False):
+    return (D, terms_struct if prog is None else prog.key(), tuple(kinds), tuple(state), npts, use_w, small, flat)
+
+
+def _kernel_src(D, terms_struct, kinds, state, npts, use_w, prog=None, small=False, flat=False, key=None):
+    """(key, source, fast) of a round kernel."""
+    if key is None:
+        key = _kernel_key(D, terms_struct, kinds, state, npts, use_w, prog, small, flat)
+    if key not in _SCACHE:
         terms = [(None, list(r)) for r in terms_struct] if prog is None else None
-        src = _cf_mode(_gen_kernel("sc_round", terms, kinds, state, npts, use_w, prog, flat))
-        mod = kern.compile_module(_HDR + src, D, fast=small and len(src) > LONG_SRC)
-        _KCACHE[key] = mod.get_function("sc_round")
+        fn = SC_FN and npts * D * NTHREADS * 4 <= SC_DSMEM_MAX
+        src = _cf_mode(_gen_kernel("sc_round", terms, kinds, state, npts, use_w, prog, flat, fn))
+        if os.environ.get("ZK_DUMPK"):
+            open(os.path.join(_dumpdir(), f"sck_{len(_SCACHE)}.cu"), "w").write(src)
+            import pickle
+            with open(os.path.join(_dumpdir(), f"sck_{len(_SCACHE)}.pkl"), "wb") as fh:
+                pickle.dump((D, terms, kinds, state, npts, use_w, prog, flat), fh)
+        _SCACHE[key] = (_HDR + src, small and len(src) > LONG_SRC)
+    return key, _SCACHE[key]
+
+
+PREFETCH = os.environ.get("ZK_PREFETCH", "1") != "0"
+_PFSEEN = set()     # sumcheck structures already prefetched (SC_KEYMEMO)
+
+
+def _prefetch_rounds(D, n, K, tables, cur, fidx, nonfull, fst, terms_struct, kinds, npts, use_w, prog, nlk, tail_ok):
+    """Every round kernel of this sumcheck (the states of _prove's round loop, from the table structure alone),
+    handed to kern.prefetch so that the ones not built yet compile in parallel.  A mismatch with the loop only
+    builds an unused kernel: the loop still gets its kernels through _get_kernel."""
+    state = [None] * len(tables)
+    dim = {k: cur[k].dim() for k in nonfull}
+    small = (K << max(n - 1, 0)) <= SMALL_PAIRS
+    if SC_KEYMEMO:
+        # everything the loop below reads: its round states and kernel keys follow from this alone, and
+        # kern.prefetch skips kernels already built or pending, so a repeat call would start nothing
+        pk = (D, n, K, terms_struct if prog is None else prog.key(), tuple(kinds), npts, use_w, nlk, tail_ok,
+              tuple((k, tables[k].kind, tables[k].c, dim[k]) for k in nonfull),
+              tuple(tuple(x) for x in fst) if fidx else None, tuple(fidx))
+        if pk in _PFSEEN:
+            return
+        _PFSEEN.add(pk)
+    seen, items = set(), []
+    for j in range(n):
+        m = n - j - 1
+        ph = min(j, 3)
+        if fidx and j <= 3:
+            for i, k in enumerate(fidx):
+                state[k] = fst[ph][i]
+        nfs = []
+        for k in nonfull:
+            t = tables[k]
+            ty = "b" if dim[k] == 1 else "e"
+            if t.kind == ROW:
+                st_ = ("vary", ty) if j >= t.c else ("const", ty)
+            else:
+                st_ = ("vary", ty) if j < t.c else ("const", ty)
+            state[k] = st_
+            nfs.append(st_)
+        if tail_ok and (K << m) <= TAIL_PAIRS:
+            break
+        flat = nlk > 1 and (K << m) <= FLAT_PAIRS
+        fk = (ph, tuple(nfs), flat)
+        if fk not in seen:
+            seen.add(fk)
+            if SC_KEYMEMO:
+                key = _kernel_key(D, terms_struct, kinds, state, npts, use_w, prog, small, flat)
+                if key not in _KCACHE:
+                    _, (src, fast) = _kernel_src(D, terms_struct, kinds, state, npts, use_w, prog, small, flat, key)
+                    items.append((src, D, fast))
+            else:
+                key, (src, fast) = _kernel_src(D, terms_struct, kinds, state, npts, use_w, prog, small, flat)
+                if key not in _KCACHE:
+                    items.append((src, D, fast))
+        for k in nonfull:
+            t = tables[k]
+            if (t.kind == COL and j < t.c) or (t.kind == ROW and j >= t.c):
+                dim[k] = 2
+    if len(items) >= 2:
+        kern.prefetch(items)
+
+
+def _get_kernel(D, terms_struct, kinds, state, npts, use_w, prog=None, small=False, flat=False):
+    if SC_KEYMEMO:                   # a built kernel: no source generation
+        f = _KCACHE.get(_kernel_key(D, terms_struct, kinds, state, npts, use_w, prog, small, flat))
+        if f is not None:
+            return f
+    key, (src, fast) = _kernel_src(D, terms_struct, kinds, state, npts, use_w, prog, small, flat)
+    if key not in _KCACHE:
+        f = kern.compile_module(src, D, fast=fast).get_function("sc_round")
+        if "extern __shared__ uint32_t sm_S[];" in src:
+            f.max_dynamic_shared_size_bytes = _DSMEM[id(f)] = npts * D * NTHREADS * 4
+        _KCACHE[key] = f
+        _SCACHE.pop(key, None)
+        if os.environ.get("ZK_DUMPK"):
+            print(f"[kdump] sck_{len(_KCACHE) - 1} nt={len(kinds)} st={state[0]} regs={f.num_regs} "
+                  f"local={f.local_size_bytes}", flush=True)
     return _KCACHE[key]
 
 
@@ -827,6 +1186,8 @@ def _get_tail_kernel(D, terms_struct, nt, npts, use_w, prog=None):
                 ln = f"  for (int p_ = 0; p_ < {npts}; p_++) accout[p_] = acc[p_];"
             out.append(ln)
         src = "\n".join(out) + _TAIL_DRIVER % {"NT": NTHREADS, "NPTS": npts}
+        if os.environ.get("ZK_DUMPK"):
+            open(os.path.join(_dumpdir(), f"sct_{len(_TCACHE)}.cu"), "w").write(src)
         mod = kern.compile_module(_HDR + src, D, fast=len(src) > LONG_SRC)
         _TCACHE[key] = mod.get_function("sc_tail")
     return _TCACHE[key]
@@ -1177,6 +1538,9 @@ def _prove(tr, D, n, tables, terms, claim, eq_r=None, K=1, bw=None, label=b"sc",
     fcache = {}
     base = 6 * nt
     tail_ok = gtr and not TRACK and on_round is None and TAIL_PAIRS > 0 and nt > 0
+    if PREFETCH:
+        _prefetch_rounds(D, n, K, tables, cur, fidx, nonfull, fst if fidx else None, terms_struct, kinds, npts,
+                         use_w, prog, nlk, tail_ok)
     tail_fb = None
     for j in range(n):
         m = n - j - 1
@@ -1246,7 +1610,7 @@ def _prove(tr, D, n, tables, terms, claim, eq_r=None, K=1, bw=None, label=b"sc",
         if RTIME and K == RTIME:
             ev0 = torch.cuda.Event(enable_timing=True); ev1 = torch.cuda.Event(enable_timing=True)
             ev0.record()
-        fn((grid,), (NTHREADS,), (sbuf[()],))
+        fn((grid,), (NTHREADS,), (sbuf[()],), shared_mem=_DSMEM.get(id(fn), 0))
         if RTIME and K == RTIME:
             ev1.record(); ev1.synchronize()
             print(f"[rt] {label!r} n={n} j={j} npts={npts} nt={len(tables)} {ev0.elapsed_time(ev1):.3f} ms", flush=True)
@@ -1427,25 +1791,36 @@ def mle_vec(G, vec, pt):
 
 
 # --------------------------------------------------------------- verifier
+MAX_DEGREE, MAX_VARS = 1 << 10, 48
+
+
 def verify(tr, E, n, d, claim, eq_r=None, K=1, label=b"sc", on_round=None):
     """Replays the transcript.  Returns (rho, reduced_claim); the caller checks
     reduced_claim == sum_b bw_b sum_t c_t prod finals (eq factor excluded)."""
+    if not (0 <= d <= MAX_DEGREE and 0 <= n <= MAX_VARS):
+        # the round error d / |F_q| per round and n rounds are budgeted for d <= 2^10, n <= 48
+        # (docs/zk/commitment-unique-decoding.md): a larger one would be outside the analysis
+        raise ValueError(f"sumcheck {label!r}: degree {d} / {n} variables outside the soundness budget")
     from . import vcore
     if on_round is None and vcore.usable(tr):
         return vcore.sc_verify(tr, E.D, n, d, claim, eq_r, K, label)
     F = fe(E.D)
     tr.absorb(label + b"|" + n.to_bytes(2, "little") + d.to_bytes(2, "little") + K.to_bytes(4, "little"))
-    claim_p = np.asarray(claim, dtype=np.int64) % P
+    # the claim itself (an int64 array: its provenance is kept) or np.array of a traced value (registered); asarray % P
+    # would be a plain copy, which a zero-round sumcheck returns as its reduced claim (unbound)
+    claim_p = fred(claim if isinstance(claim, np.ndarray) and claim.dtype == np.int64 else np.array(claim, dtype=np.int64))
     npts = max(d, 1)
-    rho = np.zeros((E.D, n), dtype=np.int64)
+    rs = []
     for j in range(n):
         msg = tr.send(None)
         assert msg.shape == (npts, E.D)
         rj_ch = tr.challenge(D=E.D)
-        rho[:, j] = rj_ch
+        rs.append(rj_ch)
         claim_p = _next_claim(F, claim_p, msg, None if eq_r is None else eq_r[:, j], rj_ch, d)
         if on_round is not None:
             on_round(j, rj_ch)
+    # stacked, not written into a zero array: a recorded verifier keeps the challenges' provenance
+    rho = np.stack(rs, axis=1) if rs else np.zeros((E.D, 0), dtype=np.int64)
     return rho, claim_p
 
 

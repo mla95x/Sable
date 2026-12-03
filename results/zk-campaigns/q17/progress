@@ -1,0 +1,344 @@
+== start 2026-11-28 11:40:43 boot 2026-11-26 09:05:30 commit e1de4e5, 0 uncommitted in zk/ scripts/
+2026-11-28 11:40:43 rec_q25_1x4096 start
+2026-11-28 11:41:33 rec_a3b_1x4096 start
+2026-11-28 11:55:23 a3b_1x4096 record: structure fingerprint e6124a5d2ab1ca42 (q16 e6124a5d2ab1ca42: equal), peak RSS 48 GiB, cache 19G
+2026-11-28 11:55:24 rec_a3b_1x4096 exit 0 (14 min)
+2026-11-28 11:58:55 q25_1x4096 record: structure fingerprint 5e1389fe2a2b2b51 (q16 5e1389fe2a2b2b51: equal), peak RSS 59 GiB, cache 29G
+2026-11-28 11:59:05 rec_q25_1x4096 exit 0 (18 min)
+2026-11-28 11:59:05 rec_q3_1x4096 start
+2026-11-28 12:22:57 q3_1x4096 record: structure fingerprint 4620e3f42d6c68bf (q16 4620e3f42d6c68bf: equal), peak RSS 63 GiB, cache 34G
+2026-11-28 12:23:07 rec_q3_1x4096 exit 0 (24 min)
+2026-11-28 12:23:07 rec_a3b_1x16384 start
+2026-11-28 12:23:18 rec_a3b_1x16384 interrupted (0 min)
+== start 2026-11-28 12:23:19 boot 2026-11-26 09:05:30 commit de9ceaa, 0 uncommitted in zk/ scripts/
+2026-11-28 12:23:22 rec_a3b_1x16384 start (attempt 2)
+2026-11-28 12:36:03 prep_q25_1x4096 start
+2026-11-28 12:48:07 q25_1x4096 prep: l1digest d4bdf4427f626f74 (q16 run 2 d4bdf4427f626f74: equal), peak RSS 41 GiB, prep 33G
+2026-11-28 12:48:13 prep_q25_1x4096 exit 0 (12 min)
+2026-11-28 12:48:13 runa_q25_1x4096 start
+2026-11-28 12:48:23 runa_q25_1x4096 exit 1 (0 min)
+2026-11-28 12:48:23 runa_q25_1x4096 start (attempt 2)
+2026-11-28 12:48:33 runa_q25_1x4096 exit 1 (0 min)
+2026-11-28 12:48:33 runa_q25_1x4096 start (attempt 3)
+2026-11-28 12:48:43 runa_q25_1x4096 exit 1 (0 min)
+2026-11-28 12:48:47 note: runa_q25_1x4096 attempts 1-2 failed at once (job.sh called a shell function through /usr/bin/time); fixed, marked void (I) in state
+2026-11-28 12:48:53 runa_q25_1x4096 start (attempt 4)
+2026-11-28 12:53:19 q25_1x4096 run_a: layer1 c233331bf0a5785e layer2 0128d16c55be320c verified 1/1, outprep 4.4G
+2026-11-28 12:53:23 runa_q25_1x4096 exit 0 (5 min)
+2026-11-28 12:53:23 p1_q25_fo start
+2026-11-28 13:07:14 a3b_1x16384 record: structure fingerprint d27d75eb257eeb8c (q16 d27d75eb257eeb8c: equal), peak RSS 75 GiB, cache 46G
+2026-11-28 13:07:24 rec_a3b_1x16384 exit 0 (44 min)
+2026-11-28 13:07:34 p1_q25_fo preempted (14 min)
+2026-11-28 13:07:34 timed_q25_1x4096 start
+2026-11-28 13:07:34 q25_1x4096 timed runs: alone on the machine (MemAvailable 209 GiB, load 2.62 2.35 2.30, GPU 0MiB,0%)
+2026-11-28 13:11:17 q25_1x4096 prefetch: cache 29G in 44s, prep+outprep 38G in 179s
+2026-11-28 13:12:58 q25_1x4096 run_b: l1 build 8.0 prove(warm) 17.7 | l2 build 2.4 prove(warm) 2.8 | final 2.7 | recursion 33.6 | wall 99.53999999999999 s, peak RSS 31.0 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 4 s, stime 2 s
+2026-11-28 13:14:35 q25_1x4096 run_c: l1 build 8.0 prove(warm) 18.2 | l2 build 2.8 prove(warm) 2.9 | final 2.6 | recursion 34.5 | wall 95.28999999999999 s, peak RSS 31.0 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 5 s, stime 3 s
+2026-11-28 13:16:11 q25_1x4096 run_d: l1 build 8.0 prove(warm) 18.5 | l2 build 2.8 prove(warm) 2.7 | final 2.5 | recursion 34.5 | wall 94.87 s, peak RSS 31.0 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 5 s, stime 3 s
+2026-11-28 13:16:11 q25_1x4096 hashes layer1.proof q16=c233331bf0a5785e a=c233331bf0a5785e b=c233331bf0a5785e c=c233331bf0a5785e d=c233331bf0a5785e layer2.proof q16=0128d16c55be320c a=0128d16c55be320c b=0128d16c55be320c c=0128d16c55be320c d=0128d16c55be320c layer3.zk0.proof:c!=b layer3.zk0.proof:d!=b (all equal to q16 run 2)
+2026-11-28 13:16:18 q25_1x4096 done: cache, prep, outprep deleted (df 218 GiB)
+2026-11-28 13:16:24 timed_q25_1x4096 exit 0 (9 min)
+2026-11-28 13:16:24 rec_q25_2x4096 start
+2026-11-28 13:16:24 prep_a3b_1x4096 start
+2026-11-28 13:16:31 note: layer3.zk*.proof differs between runs by design (zero-knowledge final layer, fresh randomness); the check compares layer1/layer2 only, as q16
+2026-11-28 13:24:01 a3b_1x4096 prep: l1digest e1c6c70b109df8a0 (q16 run 2 e1c6c70b109df8a0: equal), peak RSS 28 GiB, prep 23G
+2026-11-28 13:24:04 prep_a3b_1x4096 exit 0 (8 min)
+2026-11-28 13:24:04 runa_a3b_1x4096 start
+2026-11-28 13:26:46 a3b_1x4096 run_a: layer1 c7044f819d562b9b layer2 0ef8dd9e0d5fbafd verified 1/1, outprep 3.9G
+2026-11-28 13:26:54 runa_a3b_1x4096 exit 0 (3 min)
+2026-11-28 13:26:54 p1_q25_fo start (attempt 2)
+2026-11-28 13:40:56 q25_2x4096 record: structure fingerprint fc505863e6433bdd (q16 fc505863e6433bdd: equal), peak RSS 65 GiB, cache 35G
+2026-11-28 13:41:04 rec_q25_2x4096 exit 0 (25 min)
+2026-11-28 13:41:14 p1_q25_fo preempted (14 min)
+2026-11-28 13:41:14 timed_a3b_1x4096 start
+2026-11-28 13:41:15 a3b_1x4096 timed runs: alone on the machine (MemAvailable 208 GiB, load 2.12 2.12 2.20, GPU 0MiB,0%)
+2026-11-28 13:42:04 a3b_1x4096 prefetch: cache 19G in 47s, prep+outprep 26G in 2s
+2026-11-28 13:43:24 a3b_1x4096 run_b: l1 build 6.0 prove(warm) 13.0 | l2 build 2.2 prove(warm) 2.6 | final 2.5 | recursion 26.3 | wall 78.36 s, peak RSS 21.5 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 4 s, stime 2 s
+2026-11-28 13:44:43 a3b_1x4096 run_c: l1 build 6.0 prove(warm) 13.5 | l2 build 2.3 prove(warm) 2.6 | final 2.6 | recursion 27.0 | wall 78.09 s, peak RSS 21.5 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 4 s, stime 2 s
+2026-11-28 13:46:03 a3b_1x4096 run_d: l1 build 7.0 prove(warm) 13.1 | l2 build 2.4 prove(warm) 2.5 | final 2.4 | recursion 27.4 | wall 78.23 s, peak RSS 21.5 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 4 s, stime 3 s
+2026-11-28 13:46:03 a3b_1x4096 hashes layer1.proof q16=c7044f819d562b9b a=c7044f819d562b9b b=c7044f819d562b9b c=c7044f819d562b9b d=c7044f819d562b9b layer2.proof q16=0ef8dd9e0d5fbafd a=0ef8dd9e0d5fbafd b=0ef8dd9e0d5fbafd c=0ef8dd9e0d5fbafd d=0ef8dd9e0d5fbafd layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 13:46:07 a3b_1x4096 done: cache, prep, outprep deleted (df 210 GiB)
+2026-11-28 13:46:14 timed_a3b_1x4096 exit 0 (5 min)
+2026-11-28 13:46:14 rec_a3b_2x4096 start
+2026-11-28 13:46:14 prep_q3_1x4096 start
+2026-11-28 13:59:11 q3_1x4096 prep: l1digest 03d4a2b0037bc68c (q16 run 2 03d4a2b0037bc68c: equal), peak RSS 48 GiB, prep 40G
+2026-11-28 13:59:14 prep_q3_1x4096 exit 0 (13 min)
+2026-11-28 13:59:14 runa_q3_1x4096 start
+2026-11-28 14:03:01 q3_1x4096 run_a: layer1 859ddd6a72d2f174 layer2 53a8988f3b9577da verified 1/1, outprep 4.7G
+2026-11-28 14:03:04 runa_q3_1x4096 exit 0 (4 min)
+2026-11-28 14:03:04 p1_q25_fo start (attempt 3)
+2026-11-28 14:04:07 a3b_2x4096 record: structure fingerprint a90cfe302ae6482e (q16 a90cfe302ae6482e: equal), peak RSS 52 GiB, cache 23G
+2026-11-28 14:04:14 rec_a3b_2x4096 exit 0 (18 min)
+2026-11-28 14:04:24 p1_q25_fo preempted (1 min)
+2026-11-28 14:04:24 timed_q3_1x4096 start
+2026-11-28 14:04:25 q3_1x4096 timed runs: alone on the machine (MemAvailable 208 GiB, load 1.69 2.22 2.26, GPU 0MiB,0%)
+2026-11-28 14:06:36 q3_1x4096 prefetch: cache 34G in 30s, prep+outprep 45G in 101s
+2026-11-28 14:08:36 q3_1x4096 run_b: l1 build 10.0 prove(warm) 20.9 | l2 build 3.0 prove(warm) 3.0 | final 2.7 | recursion 39.6 | wall 117.78 s, peak RSS 37.1 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 5 s
+2026-11-28 14:10:33 q3_1x4096 run_c: l1 build 10.0 prove(warm) 20.8 | l2 build 2.9 prove(warm) 3.0 | final 2.8 | recursion 39.5 | wall 115.47 s, peak RSS 37.1 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 5 s
+2026-11-28 14:12:27 q3_1x4096 run_d: l1 build 10.0 prove(warm) 20.7 | l2 build 2.7 prove(warm) 2.8 | final 2.3 | recursion 38.5 | wall 112.54 s, peak RSS 37.1 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 4 s
+2026-11-28 14:12:27 q3_1x4096 hashes layer1.proof q16=859ddd6a72d2f174 a=859ddd6a72d2f174 b=859ddd6a72d2f174 c=859ddd6a72d2f174 d=859ddd6a72d2f174 layer2.proof q16=53a8988f3b9577da a=53a8988f3b9577da b=53a8988f3b9577da c=53a8988f3b9577da d=53a8988f3b9577da layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 14:12:33 q3_1x4096 done: cache, prep, outprep deleted (df 221 GiB)
+2026-11-28 14:12:35 timed_q3_1x4096 exit 0 (8 min)
+2026-11-28 14:12:35 rec_q3_2x4096 start
+2026-11-28 14:12:35 prep_q25_2x4096 start
+2026-11-28 14:35:03 q25_2x4096 prep: l1digest 5165d07df95d0ae6 (q16 run 2 5165d07df95d0ae6: equal), peak RSS 48 GiB, prep 38G
+2026-11-28 14:35:05 prep_q25_2x4096 exit 0 (23 min)
+2026-11-28 14:35:05 runa_q25_2x4096 start
+2026-11-28 14:39:21 q25_2x4096 run_a: layer1 3e8d2c90563eefaf layer2 2a6505c0836ce43a verified 2/2, outprep 6.9G
+2026-11-28 14:39:25 runa_q25_2x4096 exit 0 (4 min)
+2026-11-28 14:39:25 p1_q25_fo start (attempt 4)
+2026-11-28 14:43:04 q3_2x4096 record: structure fingerprint 24a68d9f3738555d (q16 24a68d9f3738555d: equal), peak RSS 73 GiB, cache 42G
+2026-11-28 14:43:05 rec_q3_2x4096 exit 0 (31 min)
+2026-11-28 14:43:15 p1_q25_fo preempted (4 min)
+2026-11-28 14:43:15 timed_q25_2x4096 start
+2026-11-28 14:43:15 q25_2x4096 timed runs: alone on the machine (MemAvailable 208 GiB, load 2.36 2.26 2.23, GPU 0MiB,0%)
+2026-11-28 14:46:07 q25_2x4096 prefetch: cache 35G in 64s, prep+outprep 45G in 108s
+2026-11-28 14:47:56 q25_2x4096 run_b: l1 build 9.0 prove(warm) 15.9 | l2 build 5.0 prove(warm) 3.2 | final 5.6 | recursion 38.7 | wall 107.7 s, peak RSS 34.2 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 3 s
+2026-11-28 14:49:42 q25_2x4096 run_c: l1 build 9.0 prove(warm) 15.9 | l2 build 4.8 prove(warm) 3.1 | final 4.8 | recursion 37.6 | wall 104.03 s, peak RSS 34.3 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 3 s
+2026-11-28 14:51:30 q25_2x4096 run_d: l1 build 9.0 prove(warm) 16.2 | l2 build 4.8 prove(warm) 3.2 | final 5.5 | recursion 38.7 | wall 107.23 s, peak RSS 34.3 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 3 s
+2026-11-28 14:51:31 q25_2x4096 hashes layer1.proof q16=3e8d2c90563eefaf a=3e8d2c90563eefaf b=3e8d2c90563eefaf c=3e8d2c90563eefaf d=3e8d2c90563eefaf layer2.proof q16=2a6505c0836ce43a a=2a6505c0836ce43a b=2a6505c0836ce43a c=2a6505c0836ce43a d=2a6505c0836ce43a layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk1.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 14:51:38 q25_2x4096 done: cache, prep, outprep deleted (df 213 GiB)
+2026-11-28 14:51:45 timed_q25_2x4096 exit 0 (9 min)
+2026-11-28 14:51:45 rec_a3b_4x4096 start
+2026-11-28 14:51:45 prep_a3b_1x16384 start
+2026-11-28 15:09:19 a3b_1x16384 prep: l1digest b994daf666e7d09f (q16 run 2 b994daf666e7d09f: equal), peak RSS 74 GiB, prep 56G
+2026-11-28 15:09:25 prep_a3b_1x16384 exit 0 (18 min)
+2026-11-28 15:09:25 runa_a3b_1x16384 start
+2026-11-28 15:15:26 a3b_4x4096 record: structure fingerprint 6373188f7c240bfd (q16 6373188f7c240bfd: equal), peak RSS 58 GiB, cache 29G
+2026-11-28 15:15:36 rec_a3b_4x4096 exit 0 (24 min)
+2026-11-28 15:16:28 a3b_1x16384 run_a: layer1 48be1733c5e678fd layer2 67ea59ad4f13a08f verified 1/1, outprep 12G
+2026-11-28 15:16:36 runa_a3b_1x16384 exit 0 (7 min)
+2026-11-28 15:16:36 timed_a3b_1x16384 start
+2026-11-28 15:16:36 a3b_1x16384 timed runs: alone on the machine (MemAvailable 208 GiB, load 1.90 2.28 2.33, GPU 0MiB,0%)
+2026-11-28 15:19:25 a3b_1x16384 prefetch: cache 46G in 32s, prep+outprep 68G in 137s
+2026-11-28 15:21:52 a3b_1x16384 run_b: l1 build 13.0 prove(warm) 25.8 | l2 build 8.2 prove(warm) 4.3 | final 2.7 | recursion 54.0 | wall 144.73 s, peak RSS 58.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 10 s, stime 7 s
+2026-11-28 15:24:16 a3b_1x16384 run_c: l1 build 13.0 prove(warm) 26.1 | l2 build 8.0 prove(warm) 4.4 | final 2.6 | recursion 54.1 | wall 141.88 s, peak RSS 58.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 10 s, stime 6 s
+2026-11-28 15:26:41 a3b_1x16384 run_d: l1 build 13.0 prove(warm) 25.4 | l2 build 8.4 prove(warm) 4.2 | final 2.5 | recursion 53.5 | wall 143.72 s, peak RSS 58.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 10 s, stime 7 s
+2026-11-28 15:26:41 a3b_1x16384 hashes layer1.proof q16=48be1733c5e678fd a=48be1733c5e678fd b=48be1733c5e678fd c=48be1733c5e678fd d=48be1733c5e678fd layer2.proof q16=67ea59ad4f13a08f a=67ea59ad4f13a08f b=67ea59ad4f13a08f c=67ea59ad4f13a08f d=67ea59ad4f13a08f layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 15:26:50 a3b_1x16384 done: cache, prep, outprep deleted (df 230 GiB)
+2026-11-28 15:26:56 timed_a3b_1x16384 exit 0 (10 min)
+2026-11-28 15:26:56 prep_a3b_2x4096 start
+2026-11-28 15:35:57 a3b_2x4096 prep: l1digest 60c14253f4e70763 (q16 run 2 60c14253f4e70763: equal), peak RSS 33 GiB, prep 26G
+2026-11-28 15:36:06 prep_a3b_2x4096 exit 0 (9 min)
+2026-11-28 15:36:06 runa_a3b_2x4096 start
+2026-11-28 15:39:51 a3b_2x4096 run_a: layer1 6fa285c55a88b3c9 layer2 c08e3f1f410de160 verified 2/2, outprep 6.3G
+2026-11-28 15:39:56 runa_a3b_2x4096 exit 0 (4 min)
+2026-11-28 15:39:56 timed_a3b_2x4096 start
+2026-11-28 15:39:56 a3b_2x4096 timed runs: alone on the machine (MemAvailable 209 GiB, load 1.10 1.41 1.72, GPU 0MiB,0%)
+2026-11-28 15:40:11 a3b_2x4096 prefetch: cache 23G in 13s, prep+outprep 32G in 2s
+2026-11-28 15:41:49 a3b_2x4096 run_b: l1 build 7.0 prove(warm) 15.6 | l2 build 3.6 prove(warm) 4.7 | final 5.0 | recursion 35.9 | wall 96.74 s, peak RSS 24.9 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 3 s
+2026-11-28 15:43:29 a3b_2x4096 run_c: l1 build 8.0 prove(warm) 15.2 | l2 build 3.5 prove(warm) 4.7 | final 5.5 | recursion 36.9 | wall 98.55 s, peak RSS 24.9 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 6 s, stime 3 s
+2026-11-28 15:45:07 a3b_2x4096 run_d: l1 build 7.0 prove(warm) 15.1 | l2 build 3.8 prove(warm) 4.8 | final 5.5 | recursion 36.2 | wall 96.49 s, peak RSS 24.9 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 5 s, stime 3 s
+2026-11-28 15:45:08 a3b_2x4096 hashes layer1.proof q16=6fa285c55a88b3c9 a=6fa285c55a88b3c9 b=6fa285c55a88b3c9 c=6fa285c55a88b3c9 d=6fa285c55a88b3c9 layer2.proof q16=c08e3f1f410de160 a=c08e3f1f410de160 b=c08e3f1f410de160 c=c08e3f1f410de160 d=c08e3f1f410de160 layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk1.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 15:45:12 a3b_2x4096 done: cache, prep, outprep deleted (df 252 GiB)
+2026-11-28 15:45:16 timed_a3b_2x4096 exit 0 (5 min)
+2026-11-28 15:45:16 rec_q3_4x4096 start
+2026-11-28 15:45:16 p1_q25_fo start (attempt 5)
+2026-11-28 15:57:48 p1 q25 fo: 15:48:11 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 5.17710608176056, "se_ppl": 0.20243067133162387, "seconds": 777.6939396858215}
+2026-11-28 15:57:48 p1 q25 fo: 15:57:47 RESULT fo wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 4.863185544721603, "se_ppl": 0.23876588234857463, "seconds": 1303.2075288295746}
+2026-11-28 15:57:49 p1_q25_fo exit 0 (13 min)
+2026-11-28 15:57:49 p1_q3_fo start
+2026-11-28 16:34:48 q3_4x4096 record: structure fingerprint 1aa1b96dfb7d4d43 (q16 1aa1b96dfb7d4d43: equal), peak RSS 93 GiB, cache 60G
+2026-11-28 16:34:48 rec_q3_4x4096 exit 0 (50 min)
+2026-11-28 16:34:58 p1_q3_fo preempted (37 min)
+2026-11-28 16:34:58 prep_q3_2x4096 start
+2026-11-28 16:51:46 q3_2x4096 prep: l1digest eb9b066a05f33afd (q16 run 2 eb9b066a05f33afd: equal), peak RSS 60 GiB, prep 49G
+2026-11-28 16:51:48 prep_q3_2x4096 exit 0 (17 min)
+2026-11-28 16:51:48 runa_q3_2x4096 start
+2026-11-28 16:56:58 q3_2x4096 run_a: layer1 cd734b956b89754b layer2 ca8bc1438d62cb72 verified 2/2, outprep 8.0G
+2026-11-28 16:56:58 runa_q3_2x4096 exit 0 (5 min)
+2026-11-28 16:56:58 timed_q3_2x4096 start
+2026-11-28 16:56:59 q3_2x4096 timed runs: alone on the machine (MemAvailable 209 GiB, load 1.13 1.31 1.51, GPU 0MiB,0%)
+2026-11-28 16:57:29 q3_2x4096 prefetch: cache 42G in 27s, prep+outprep 57G in 3s
+2026-11-28 16:59:53 q3_2x4096 run_b: l1 build 12.0 prove(warm) 24.9 | l2 build 5.4 prove(warm) 3.1 | final 5.6 | recursion 51.0 | wall 142.24 s, peak RSS 44.2 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 8 s, stime 6 s
+2026-11-28 17:02:14 q3_2x4096 run_c: l1 build 12.0 prove(warm) 24.8 | l2 build 4.5 prove(warm) 2.9 | final 4.9 | recursion 49.1 | wall 139.0 s, peak RSS 44.2 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 8 s, stime 6 s
+2026-11-28 17:04:37 q3_2x4096 run_d: l1 build 11.0 prove(warm) 25.0 | l2 build 5.1 prove(warm) 3.0 | final 5.4 | recursion 49.5 | wall 140.83 s, peak RSS 44.2 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 9 s, stime 6 s
+2026-11-28 17:04:37 q3_2x4096 hashes layer1.proof q16=cd734b956b89754b a=cd734b956b89754b b=cd734b956b89754b c=cd734b956b89754b d=cd734b956b89754b layer2.proof q16=ca8bc1438d62cb72 a=ca8bc1438d62cb72 b=ca8bc1438d62cb72 c=ca8bc1438d62cb72 d=ca8bc1438d62cb72 layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk1.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 17:04:45 q3_2x4096 done: cache, prep, outprep deleted (df 234 GiB)
+2026-11-28 17:04:49 timed_q3_2x4096 exit 0 (8 min)
+2026-11-28 17:04:49 prep_a3b_4x4096 start
+2026-11-28 17:49:16 a3b_4x4096 prep: l1digest 72821c646adad45c (q16 run 2 72821c646adad45c: equal), peak RSS 42 GiB, prep 34G
+2026-11-28 17:49:19 prep_a3b_4x4096 exit 0 (45 min)
+2026-11-28 17:49:19 runa_a3b_4x4096 start
+2026-11-28 17:55:17 a3b_4x4096 run_a: layer1 9e9b1ad0b4871451 layer2 4768bd66b5afff21 verified 4/4, outprep 12G
+2026-11-28 17:55:19 runa_a3b_4x4096 exit 0 (6 min)
+2026-11-28 17:55:19 timed_a3b_4x4096 start
+2026-11-28 17:55:19 a3b_4x4096 timed runs: alone on the machine (MemAvailable 210 GiB, load 1.66 1.59 1.33, GPU 0MiB,0%)
+2026-11-28 17:55:46 a3b_4x4096 prefetch: cache 29G in 25s, prep+outprep 46G in 2s
+2026-11-28 17:57:55 a3b_4x4096 run_b: l1 build 9.0 prove(warm) 16.5 | l2 build 7.8 prove(warm) 4.4 | final 10.9 | recursion 48.6 | wall 127.26 s, peak RSS 33.2 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 9 s, stime 4 s
+2026-11-28 18:00:03 a3b_4x4096 run_c: l1 build 9.0 prove(warm) 17.2 | l2 build 7.4 prove(warm) 4.5 | final 11.1 | recursion 49.2 | wall 126.13 s, peak RSS 33.2 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 8 s, stime 4 s
+2026-11-28 18:02:09 a3b_4x4096 run_d: l1 build 9.0 prove(warm) 16.5 | l2 build 7.9 prove(warm) 4.3 | final 10.5 | recursion 48.2 | wall 124.08 s, peak RSS 33.2 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 9 s, stime 4 s
+2026-11-28 18:02:09 a3b_4x4096 hashes layer1.proof q16=9e9b1ad0b4871451 a=9e9b1ad0b4871451 b=9e9b1ad0b4871451 c=9e9b1ad0b4871451 d=9e9b1ad0b4871451 layer2.proof q16=4768bd66b5afff21 a=4768bd66b5afff21 b=4768bd66b5afff21 c=4768bd66b5afff21 d=4768bd66b5afff21 layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk1.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk2.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk3.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 18:02:14 a3b_4x4096 done: cache, prep, outprep deleted (df 263 GiB)
+2026-11-28 18:02:19 timed_a3b_4x4096 exit 0 (7 min)
+2026-11-28 18:02:19 rec_q25_4x4096 start
+2026-11-28 18:02:19 p1_q3_fo start (attempt 2)
+2026-11-28 18:25:14 p1 q3 fo: 18:05:11 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 7.304904037793746, "se_ppl": 0.21943626076618028, "seconds": 1193.5605149269104}
+2026-11-28 18:25:14 p1 q3 fo: 18:25:13 RESULT fo wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 6.746761110605453, "se_ppl": 0.2669347580439583, "seconds": 1971.107863664627}
+2026-11-28 18:25:22 p1_q3_fo exit 0 (23 min)
+2026-11-28 18:25:22 p1_a3b_fo start
+2026-11-28 18:46:59 q25_4x4096 record: structure fingerprint 46798c059b8eea43 (q16 46798c059b8eea43: equal), peak RSS 81 GiB, cache 51G
+2026-11-28 18:47:05 rec_q25_4x4096 exit 0 (45 min)
+2026-11-28 18:47:15 p1_a3b_fo preempted (22 min)
+2026-11-28 18:47:15 prep_q3_4x4096 start
+2026-11-28 19:22:05 q3_4x4096 prep: l1digest 06bf2c292ff3d892 (q16 run 2 06bf2c292ff3d892: equal), peak RSS 94 GiB, prep 75G
+2026-11-28 19:22:06 prep_q3_4x4096 exit 0 (35 min)
+2026-11-28 19:22:06 runa_q3_4x4096 start
+2026-11-28 19:32:57 q3_4x4096 run_a: layer1 887cb44e2d8aecdf layer2 5ca631b80482b79e verified 4/4, outprep 15G
+2026-11-28 19:33:06 runa_q3_4x4096 exit 0 (11 min)
+2026-11-28 19:33:06 timed_q3_4x4096 start
+2026-11-28 19:33:06 q3_4x4096 timed runs: alone on the machine (MemAvailable 210 GiB, load 1.28 1.48 1.43, GPU 0MiB,0%)
+2026-11-28 19:39:10 q3_4x4096 prefetch: cache 60G in 101s, prep+outprep 89G in 263s
+2026-11-28 19:42:46 q3_4x4096 run_b: l1 build 17.0 prove(warm) 31.7 | l2 build 11.4 prove(warm) 5.1 | final 11.1 | recursion 76.3 | wall 213.53 s, peak RSS 72.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 13 s, stime 8 s
+2026-11-28 19:46:29 q3_4x4096 run_c: l1 build 19.0 prove(warm) 32.6 | l2 build 10.8 prove(warm) 5.1 | final 10.9 | recursion 78.4 | wall 221.53 s, peak RSS 72.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 12 s, stime 7 s
+2026-11-28 19:49:50 q3_4x4096 run_d: l1 build 17.0 prove(warm) 31.4 | l2 build 9.3 prove(warm) 5.0 | final 10.5 | recursion 73.2 | wall 198.37 s, peak RSS 72.7 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 11 s, stime 7 s
+2026-11-28 19:49:50 q3_4x4096 hashes layer1.proof q16=887cb44e2d8aecdf a=887cb44e2d8aecdf b=887cb44e2d8aecdf c=887cb44e2d8aecdf d=887cb44e2d8aecdf layer2.proof q16=5ca631b80482b79e a=5ca631b80482b79e b=5ca631b80482b79e c=5ca631b80482b79e d=5ca631b80482b79e layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk1.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk2.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk3.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 19:50:00 q3_4x4096 done: cache, prep, outprep deleted (df 272 GiB)
+2026-11-28 19:50:06 timed_q3_4x4096 exit 0 (17 min)
+2026-11-28 19:50:06 prep_q25_4x4096 start
+2026-11-28 20:09:52 q25_4x4096 prep: l1digest 6a70dd35e606127d (q16 run 2 6a70dd35e606127d: equal), peak RSS 80 GiB, prep 65G
+2026-11-28 20:09:56 prep_q25_4x4096 exit 0 (20 min)
+2026-11-28 20:09:56 runa_q25_4x4096 start
+2026-11-28 20:17:50 q25_4x4096 run_a: layer1 a3e93add1470569a layer2 f57182266a16d45f verified 4/4, outprep 15G
+2026-11-28 20:17:56 runa_q25_4x4096 exit 0 (8 min)
+2026-11-28 20:17:56 timed_q25_4x4096 start
+2026-11-28 20:17:57 q25_4x4096 timed runs: alone on the machine (MemAvailable 209 GiB, load 0.98 1.17 1.30, GPU 0MiB,0%)
+2026-11-28 20:18:35 q25_4x4096 prefetch: cache 51G in 35s, prep+outprep 79G in 3s
+2026-11-28 20:21:35 q25_4x4096 run_b: l1 build 12.0 prove(warm) 30.4 | l2 build 9.9 prove(warm) 4.2 | final 10.6 | recursion 67.1 | wall 177.46 s, peak RSS 65.6 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 12 s, stime 7 s
+2026-11-28 20:24:40 q25_4x4096 run_c: l1 build 13.0 prove(warm) 31.4 | l2 build 9.3 prove(warm) 4.4 | final 10.9 | recursion 69.0 | wall 182.98 s, peak RSS 65.6 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 12 s, stime 6 s
+2026-11-28 20:27:44 q25_4x4096 run_d: l1 build 14.0 prove(warm) 31.0 | l2 build 10.0 prove(warm) 4.2 | final 11.1 | recursion 70.3 | wall 182.77 s, peak RSS 65.6 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 13 s, stime 7 s
+2026-11-28 20:27:45 q25_4x4096 hashes layer1.proof q16=a3e93add1470569a a=a3e93add1470569a b=a3e93add1470569a c=a3e93add1470569a d=a3e93add1470569a layer2.proof q16=f57182266a16d45f a=f57182266a16d45f b=f57182266a16d45f c=f57182266a16d45f d=f57182266a16d45f layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk1.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk2.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) layer3.zk3.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-28 20:27:55 q25_4x4096 done: cache, prep, outprep deleted (df 323 GiB)
+2026-11-28 20:27:57 timed_q25_4x4096 exit 0 (10 min)
+2026-11-28 20:27:57 rec_q25_1x16384 start
+2026-11-28 20:27:57 p1_q25_bf16 start
+2026-11-28 20:37:28 p1 q25 bf16: 20:36:18 RESULT bf16 wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 4.765779611651312, "se_ppl": 0.2071103205648332, "seconds": 60.604079246520996}
+2026-11-28 20:37:28 p1 q25 bf16: 20:37:27 RESULT bf16 wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 4.435042600541393, "se_ppl": 0.2395020062005873, "seconds": 67.3926854133606}
+2026-11-28 20:37:37 p1_q25_bf16 exit 0 (10 min)
+2026-11-28 20:37:37 p1_q3_bf16 start
+2026-11-28 20:46:42 p1 q3 bf16: 20:45:22 RESULT bf16 wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 6.889446442692085, "se_ppl": 0.20393506658880212, "seconds": 64.71507263183594}
+2026-11-28 20:46:42 p1 q3 bf16: 20:46:41 RESULT bf16 wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 6.35052410595128, "se_ppl": 0.24951135160480742, "seconds": 77.21748518943787}
+2026-11-28 20:46:47 p1_q3_bf16 exit 0 (9 min)
+2026-11-28 20:46:47 p1_a3b_bf16 start
+2026-11-28 20:50:54 p1 a3b bf16: 20:50:29 RESULT bf16 wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 7.892566951866687, "se_ppl": 0.24474081908453416, "seconds": 21.123852729797363}
+2026-11-28 20:50:54 p1 a3b bf16: 20:50:51 RESULT bf16 wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 7.367096967313404, "se_ppl": 0.2943028502664075, "seconds": 20.286458492279053}
+2026-11-28 20:50:57 p1_a3b_bf16 exit 0 (4 min)
+2026-11-28 20:50:57 p2_q3_wiki_bf16 start
+2026-11-28 20:50:57 p2 q3 wiki bf16: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-28 20:53:48 p2 q3 wiki bf16: RESULT {"tokens": 296815, "ppl": 7.4443345881563685, "top1": 0.563098226167815, "seconds": 62.84953474998474, "variant": "bf16", "task": "wiki", "limit": null}
+2026-11-28 20:53:57 p2_q3_wiki_bf16 exit 0 (3 min)
+2026-11-28 20:53:57 p2_a3b_wiki_bf16 start
+2026-11-28 20:53:57 p2 a3b wiki bf16: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-28 20:54:55 p2 a3b wiki bf16: RESULT {"tokens": 296815, "ppl": 8.45486014960515, "top1": 0.5614103060829136, "seconds": 30.919007778167725, "variant": "bf16", "task": "wiki", "limit": null}
+2026-11-28 20:54:57 p2_a3b_wiki_bf16 exit 0 (1 min)
+2026-11-28 20:54:57 p2_q3_mmlu_bf16 start
+2026-11-28 20:54:57 p2 q3 mmlu bf16: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600
+2026-11-28 21:40:35 p2 q3 mmlu bf16: RESULT {"n": 14042, "acc": 0.8181882922660589, "macro_acc": 0.8363085640886937, "seconds": 2626.3288621902466, "variant": "bf16", "task": "mmlu", "limit": null}
+2026-11-28 21:40:38 p2_q3_mmlu_bf16 exit 0 (46 min)
+2026-11-28 21:40:38 p2_a3b_mmlu_bf16 start
+2026-11-28 21:40:38 p2 a3b mmlu bf16: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600
+2026-11-28 21:52:34 p2 a3b mmlu bf16: RESULT {"n": 14042, "acc": 0.7961828799316337, "macro_acc": 0.811923267090781, "seconds": 635.2105143070221, "variant": "bf16", "task": "mmlu", "limit": null}
+2026-11-28 21:52:38 p2_a3b_mmlu_bf16 exit 0 (12 min)
+2026-11-28 21:52:38 p2_q3_gsm8k_bf16 start
+2026-11-28 21:52:38 p2 q3 gsm8k bf16: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_GEN=1024
+2026-11-28 22:13:04 q25_1x16384 record: structure fingerprint 9c603c8707933007 (q16 9c603c8707933007: equal), peak RSS 130 GiB, cache 84G
+2026-11-28 22:13:08 rec_q25_1x16384 exit 0 (105 min)
+2026-11-29 00:34:50 p2 q3 gsm8k bf16: RESULT {"n": 1319, "acc": 0.9401061410159212, "seconds": 9482.59471154213, "gen_tokens": 1083968, "undefined": 0, "undefined_ids": [], "acc_defined": 0.9401061410159212, "texts": [" Janet uses 3 + 4 = <<3+4=7>>7 eggs per day for herself and her muffins.\nSo she has 16 - 7 = <<16-7=9>>9 eggs left to sell each day.\nShe sells these for $2 each, so she makes 9 * 2 = <<9*2=18>>18 dollars per day at th
+2026-11-29 00:35:00 p2_q3_gsm8k_bf16 exit 0 (162 min)
+2026-11-29 00:35:00 prep_q25_1x16384 start
+2026-11-29 01:08:06 q25_1x16384 prep: l1digest 36a5f21cbfd14db7 (q16 run 2 36a5f21cbfd14db7: equal), peak RSS 126 GiB, prep 103G
+2026-11-29 01:08:11 prep_q25_1x16384 exit 0 (33 min)
+2026-11-29 01:08:11 runa_q25_1x16384 start
+2026-11-29 01:20:56 q25_1x16384 run_a: layer1 4cb3deb864aeab26 layer2 3ec3266b2fcbdac3 verified 1/1, outprep 14G
+2026-11-29 01:21:01 runa_q25_1x16384 exit 0 (13 min)
+2026-11-29 01:21:01 timed_q25_1x16384 start
+2026-11-29 01:21:01 q25_1x16384 timed runs: alone on the machine (MemAvailable 209 GiB, load 1.44 1.39 1.34, GPU 0MiB,0%)
+2026-11-29 01:33:43 q25_1x16384 prefetch: cache 84G in 421s, prep+outprep 117G in 341s
+2026-11-29 01:42:00 q25_1x16384 run_b: l1 build 26.0 prove(warm) 40.9 | l2 build 72.4 prove(warm) 4.8 | final 7.0 | recursion 151.1 | wall 493.17 s, peak RSS 100.3 GiB | l2 build interval: majflt 291, read 7.4 GiB, compact_stall 0, utime 17 s, stime 15 s
+2026-11-29 01:45:51 q25_1x16384 run_c: l1 build 22.0 prove(warm) 41.6 | l2 build 12.6 prove(warm) 4.8 | final 3.7 | recursion 84.7 | wall 220.28 s, peak RSS 100.3 GiB | l2 build interval: majflt 0, read 0.0 GiB, compact_stall 0, utime 17 s, stime 14 s
+2026-11-29 01:49:58 q25_1x16384 run_d: l1 build 22.0 prove(warm) 41.0 | l2 build 18.7 prove(warm) 4.8 | final 2.9 | recursion 89.4 | wall 244.29 s, peak RSS 100.3 GiB | l2 build interval: majflt 0, read 4.2 GiB, compact_stall 0, utime 17 s, stime 15 s
+2026-11-29 01:49:58 q25_1x16384 hashes layer1.proof q16=4cb3deb864aeab26 a=4cb3deb864aeab26 b=4cb3deb864aeab26 c=4cb3deb864aeab26 d=4cb3deb864aeab26 layer2.proof q16=3ec3266b2fcbdac3 a=3ec3266b2fcbdac3 b=3ec3266b2fcbdac3 c=3ec3266b2fcbdac3 d=3ec3266b2fcbdac3 layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-29 01:50:10 q25_1x16384 done: cache, prep, outprep deleted (df 322 GiB)
+2026-11-29 01:50:11 timed_q25_1x16384 exit 0 (29 min)
+2026-11-29 01:50:11 disk: freed 24 GiB of stale q16 files (12: q16/cache/*.pkl, q16/out/*/layer1.pkl); baseline now 339 GiB
+2026-11-29 01:50:11 p1_a3b_fo start (attempt 2)
+2026-11-29 02:04:00 p1 a3b fo: 01:51:51 RESULT fo wiki_4096 {"windows": 72, "undefined": [], "tokens": 294840, "ppl": 8.038391682462821, "se_ppl": 0.24753112471934197, "seconds": 981.3064367771149}
+2026-11-29 02:04:00 p1 a3b fo: 02:03:59 RESULT fo wiki_16384 {"windows": 18, "undefined": [], "tokens": 294894, "ppl": 7.527604189946862, "se_ppl": 0.29545737963000085, "seconds": 868.2474846839905}
+2026-11-29 02:04:02 p1_a3b_fo exit 0 (14 min)
+2026-11-29 02:04:02 p1_summary start
+2026-11-29 02:04:02 p2_q3_wiki_fo start
+2026-11-29 02:04:02 p2 q3 wiki fo: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 02:04:12 p1_summary exit 0 (0 min)
+2026-11-29 02:09:53 p2_q3_wiki_fo interrupted (6 min)
+== start 2026-11-29 02:09:54 boot 2026-11-26 09:05:30 commit ba6e68c, 0 uncommitted in zk/ scripts/
+2026-11-29 02:09:54 rec_q3_1x16384 start
+2026-11-29 02:09:54 p2_a3b_gsm8k_bf16 start
+2026-11-29 02:09:54 p2 a3b gsm8k bf16: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_GEN=1024
+2026-11-29 02:10:17 note: rec_q3_1x16384 was blocked by the disk rule (baseline 339 - 295 needed < 60 margin); freed 31 GiB of Nov 13-20 layer1.pkl intermediates in q8/q9 (zkbench/cleared-2026-11-29.log) and restarted the scheduler at 02:09 to re-read the baseline (378); p2_q3_wiki_fo interrupted (I), reruns
+2026-11-29 03:57:30 p2 a3b gsm8k bf16: RESULT {"n": 1319, "acc": 0.9241849886277483, "seconds": 6234.51070356369, "gen_tokens": 742528, "undefined": 0, "undefined_ids": [], "acc_defined": 0.9241849886277483, "texts": [" Janet uses 3 + 4 = <<3+4=7>>7 eggs per day.\nShe has 16 - 7 = <<16-7=9>>9 eggs left to sell.\nShe makes 9 * 2 = <<9*2=18>>18 dollars per day.\n#### 18\n\nQuestion:<|endoftext|><|endoftext|><|endoftext|><|endoftext|><|en
+2026-11-29 03:57:36 p2_a3b_gsm8k_bf16 exit 0 (108 min)
+2026-11-29 03:57:36 p1x_q25_bf16 start
+2026-11-29 04:09:31 q3_1x16384 record: structure fingerprint 33b006060f8c0f33 (q16 33b006060f8c0f33: equal), peak RSS 162 GiB, cache 106G
+2026-11-29 04:09:36 rec_q3_1x16384 exit 0 (120 min)
+2026-11-29 04:09:46 p1x_q25_bf16 preempted (12 min)
+2026-11-29 04:09:46 prep_q3_1x16384 start
+2026-11-29 05:13:17 q3_1x16384 prep: l1digest 8b3a03b2909c8370 (q16 run 2 8b3a03b2909c8370: equal), peak RSS 165 GiB, prep 135G
+2026-11-29 05:13:27 prep_q3_1x16384 exit 0 (64 min)
+2026-11-29 05:13:27 runa_q3_1x16384 start
+2026-11-29 05:39:49 q3_1x16384 run_a: layer1 1f1f52fb675eb00d layer2 206cb9463cb443fa verified 1/1, outprep 16G
+2026-11-29 05:39:53 runa_q3_1x16384 exit 0 (26 min)
+2026-11-29 05:39:53 timed_q3_1x16384 start
+2026-11-29 05:39:54 q3_1x16384 timed runs: alone on the machine (MemAvailable 210 GiB, load 1.31 1.37 1.54, GPU 0MiB,0%)
+2026-11-29 05:58:00 q3_1x16384 prefetch: cache 106G in 627s, prep+outprep 151G in 459s
+2026-11-29 06:05:15 q3_1x16384 run_b: l1 build 29.0 prove(warm) 59.5 | l2 build 78.7 prove(warm) 5.0 | final 7.5 | recursion 179.7 | wall 430.37 s, peak RSS 133.2 GiB | l2 build interval: majflt 350, read 8.6 GiB, compact_stall 0, utime 21 s, stime 21 s
+2026-11-29 06:12:51 q3_1x16384 run_c: l1 build 36.0 prove(warm) 59.3 | l2 build 20.0 prove(warm) 5.0 | final 4.3 | recursion 124.6 | wall 452.48 s, peak RSS 133.2 GiB | l2 build interval: majflt 1, read 4.6 GiB, compact_stall 0, utime 18 s, stime 13 s
+2026-11-29 06:18:53 q3_1x16384 run_d: l1 build 26.0 prove(warm) 60.6 | l2 build 16.4 prove(warm) 5.3 | final 4.3 | recursion 112.6 | wall 351.25 s, peak RSS 133.2 GiB | l2 build interval: majflt 0, read 0.1 GiB, compact_stall 0, utime 21 s, stime 16 s
+2026-11-29 06:18:53 q3_1x16384 hashes layer1.proof q16=1f1f52fb675eb00d a=1f1f52fb675eb00d b=1f1f52fb675eb00d c=1f1f52fb675eb00d d=1f1f52fb675eb00d layer2.proof q16=206cb9463cb443fa a=206cb9463cb443fa b=206cb9463cb443fa c=206cb9463cb443fa d=206cb9463cb443fa layer3.zk0.proof: 1/4 runs equal to b (zero-knowledge layer, fresh randomness per proof: equal hashes not expected) (all equal to q16 run 2)
+2026-11-29 06:19:04 q3_1x16384 done: cache, prep, outprep deleted (df 377 GiB)
+2026-11-29 06:19:14 timed_q3_1x16384 exit 0 (39 min)
+2026-11-29 06:19:14 e2e_summary start
+2026-11-29 06:19:14 p2_q3_wiki_fo start (attempt 2)
+2026-11-29 06:19:14 p2 q3 wiki fo: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 06:19:24 e2e_summary exit 0 (0 min)
+2026-11-29 06:32:19 p2 q3 wiki fo: RESULT {"tokens": 296815, "ppl": 7.932986317212113, "top1": 0.54938598116672, "seconds": 670.8427982330322, "variant": "fo", "task": "wiki", "limit": null}
+2026-11-29 06:32:24 p2_q3_wiki_fo exit 0 (13 min)
+2026-11-29 06:32:24 p2_a3b_wiki_fo start
+2026-11-29 06:32:24 p2 a3b wiki fo: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 06:56:33 p2 a3b wiki fo: RESULT {"tokens": 296815, "ppl": 8.618420345051701, "top1": 0.5539949126560315, "seconds": 1370.5073177814484, "variant": "fo", "task": "wiki", "limit": null}
+2026-11-29 06:56:34 p2_a3b_wiki_fo exit 0 (24 min)
+2026-11-29 06:56:34 p2_q3_mmlu_fo start
+2026-11-29 06:56:34 p2 q3 mmlu fo: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_S2=3e7
+2026-11-29 09:58:59 note: hold_gpu set (user-approved rescheduling): after p2_q3_mmlu_fo no new GPU job; the k8-qwen GPU tests and q18's Qwen3-32B 16K record run next, then p2 resumes; p1x (PG-19, optional) deferred until after q18
+2026-11-29 12:10:55 p2 q3 mmlu fo: RESULT {"n": 14042, "acc": 0.8040165218629824, "macro_acc": 0.8208378529388336, "seconds": 18826.936194181442, "variant": "fo", "task": "mmlu", "limit": null}
+2026-11-29 12:10:58 p2_q3_mmlu_fo exit 0 (314 min)
+2026-11-29 12:40:58 STALLED: nothing has run for 30 min; waiting: ['p2_q3_gsm8k_fo', 'p2_a3b_mmlu_fo', 'p2_a3b_gsm8k_fo', 'p2_summary', 'p1x_q25_fo', 'p1x_q25_bf16', 'p1x_q3_fo', 'p1x_q3_bf16', 'p1x_a3b_fo', 'p1x_a3b_bf16', 'p1x_summary'] (MemAvailable 208 GiB, df 271 GiB, baseline 378)
+2026-11-29 14:03:52 note: user asked to move runs to the GLM machine; p2_q3_gsm8k_fo, p2_a3b_mmlu_fo, p2_a3b_gsm8k_fo (and optional p1x) requested there (GLM addendum 12, a04c4b4) with wiki controls; hold_gpu stays set here so they do not also run here; p2_summary will be run by hand on the returned results
+2026-11-29 19:35:35 note: q18 done (12/12); the three p2 jobs ran on the GLM machine (state rc 2 moved-to-GLM); hold_gpu released so the optional PG-19 jobs (p1x, deferred until after q18 by the user-approved rescheduling) run on this machine's free GPU; p2_summary by hand
+2026-11-29 19:35:36 p1x_q25_fo start
+2026-11-29 20:16:24 p1x q25 fo: 20:16:23 RESULT fo pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 8.461822303515806, "se_ppl": 0.42781569898527677, "seconds": 2335.148226737976}
+2026-11-29 20:16:27 p1x_q25_fo exit 0 (41 min)
+2026-11-29 20:16:27 p1x_q25_bf16 start (attempt 2)
+2026-11-29 20:26:00 p1x q25 bf16: 20:25:58 RESULT bf16 pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 7.773871952574174, "se_ppl": 0.38911477835711494, "seconds": 139.39420652389526}
+2026-11-29 20:26:07 p1x_q25_bf16 exit 0 (10 min)
+2026-11-29 20:26:07 p1x_q3_fo start
+2026-11-29 21:27:17 p1x q3 fo: 21:27:16 RESULT fo pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 10.328715515236341, "se_ppl": 0.5442959567317902, "seconds": 3558.486604452133}
+2026-11-29 21:27:18 p1x_q3_fo exit 0 (61 min)
+2026-11-29 21:27:18 p1x_q3_bf16 start
+2026-11-29 21:37:25 p1x q3 bf16: 21:37:24 RESULT bf16 pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 9.400487123101989, "se_ppl": 0.48964861783926567, "seconds": 137.0792281627655}
+2026-11-29 21:37:28 p1x_q3_bf16 exit 0 (10 min)
+2026-11-29 21:37:28 p1x_a3b_fo start
+2026-11-29 22:05:08 p1x a3b fo: 22:05:07 RESULT fo pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 11.575520859678088, "se_ppl": 0.6097590904771597, "seconds": 1562.8833799362183}
+2026-11-29 22:05:18 p1x_a3b_fo exit 0 (28 min)
+2026-11-29 22:05:18 p1x_a3b_bf16 start
+2026-11-29 22:09:48 p1x a3b bf16: 22:09:42 RESULT bf16 pg19_16384 {"windows": 32, "undefined": [], "tokens": 524256, "ppl": 10.85229827801672, "se_ppl": 0.5591034757866663, "seconds": 36.856433153152466}
+2026-11-29 22:09:48 p1x_a3b_bf16 exit 0 (5 min)
+2026-11-29 22:09:48 p1x_summary start
+2026-11-29 22:09:58 p1x_summary exit 0 (0 min)
+2026-11-29 22:09:58 == DONE 2026-11-29 22:09:58 (not done: p2_q3_gsm8k_fo p2_a3b_mmlu_fo p2_a3b_gsm8k_fo p2_summary)
+2026-11-29 22:20:28 p2 q3 wiki fp8: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 22:24:35 p2 q3 wiki fp8: RESULT {"tokens": 296815, "ppl": 7.480037378585974, "top1": 0.5621818304330981, "seconds": 86.10773849487305, "variant": "fp8", "task": "wiki", "limit": null}
+2026-11-29 22:24:35 p2 a3b wiki fp8: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600 ACC_MAXTOK=0
+2026-11-29 22:30:23 p2 a3b wiki fp8: RESULT {"tokens": 296815, "ppl": 8.48418712734254, "top1": 0.5608341896467497, "seconds": 315.09666204452515, "variant": "fp8", "task": "wiki", "limit": null}
+2026-11-29 22:30:23 p2 a3b mmlu fp8: settings ACC_OUT=<home>/zkbench/q17/acc/a3b ACC_DETAIL=1 ZK_WD_SILENT=3600
+2026-11-29 23:00:18 p2 a3b mmlu fp8: RESULT {"n": 14042, "acc": 0.792906993305797, "macro_acc": 0.8102801520839658, "seconds": 1761.2969145774841, "variant": "fp8", "task": "mmlu", "limit": null}
+2026-11-29 23:00:18 p2 q3 mmlu fp8: settings ACC_OUT=<home>/zkbench/q17/acc/q3 ACC_DETAIL=1 ZK_WD_SILENT=3600

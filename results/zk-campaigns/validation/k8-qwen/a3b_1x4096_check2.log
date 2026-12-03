@@ -1,0 +1,41 @@
+W1129 08:28:19.283000 1752788 torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda-13.0'
+WARNING: ZK_ALLOW_STALE=1: using <tmp>/real/cache_a3b_1x4096.pkl made by other code (b4f58e04a7d25704, this code a5ef00d715b1cd9f); not for measurements or released keys
+load 2s: 4,983,221 permutations, 106,730,480 algebra nodes, max node reads 5,587,794, peak RSS 2 GiB
+    [build] Poseidon2: 60.9s, RSS 22.9 GiB
+    [build] Poseidon2 domains: 35.5s, RSS 25.9 GiB
+    [build] node values: 26.3s, RSS 41.5 GiB
+    [build] algebra: 19.3s, RSS 50.2 GiB
+  witness 142s (Poseidon2 61s, Poseidon2 domains 36s, node values 26s, algebra 19s)
+    [build] algebra domains: RSS 61.3 GiB, 31.1 GiB in domain columns
+  algebra domains 32s, 47 domains in all, 10.1G cells
+build 174s, 47 domains, 10.05G cells, peak RSS 69 GiB
+statement map 1s
+[writers] 47 domains: 9 memory tags, 631,557,968 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 3,458,560, 79: 777,561, 82: 181,518,697, 83: 34,569,328, 84: 7,441,104, 90: 95,991,094, 92: 52,746, 93: 421,968, 94: 398,657,680; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 17.6s on 8 threads
+writers.check (exact for every memory tag: False) 17.6s, peak RSS 72 GiB
+STATS {'memory_tags': 9, 'writer_ids': 631557968, 'table_tags': 2, 'fanout': {7: (1024, False), 8: (262144, False), 74: (3458560, False), 79: (777561, False), 82: (181518697, False), 83: (34569328, False), 84: (7441104, False), 90: (95991094, False), 92: (52746, False), 93: (421968, False), 94: (398657680, False)}, 'table_lookups': {7: 1024, 8: 262144}, 'table_total': 263168, 'seconds': 17.564513683319092, 'domains': 47, 'threads': 8}
+[writers] 47 domains: 9 memory tags, 631,557,968 writer identifiers (live writer rows), each written once; max reads of one identifier per tag (bound, * exact): 74: 1*, 79: 297*, 82: 5,607,252*, 83: 1,189*, 84: 1,541*, 90: 3,387,643*, 92: 296*, 93: 421,968*, 94: 1*; table-tag lookups: 7: 1,024, 8: 262,144 (total 263,168); all < p = 2,130,706,433; 94.8s on 8 threads
+writers.check (exact for every memory tag: True) 94.8s, peak RSS 73 GiB
+STATS {'memory_tags': 9, 'writer_ids': 631557968, 'table_tags': 2, 'fanout': {7: (1024, False), 8: (262144, False), 74: (1, True), 79: (297, True), 82: (5607252, True), 83: (1189, True), 84: (1541, True), 90: (3387643, True), 92: (296, True), 93: (421968, True), 94: (1, True)}, 'table_lookups': {7: 1024, 8: 262144}, 'table_total': 263168, 'seconds': 94.81105589866638, 'domains': 47, 'threads': 8}
+	Command being timed: "nice -n 5 python <tmp>/realcheck.py <home>/zkbench/q16/chains/a3b_1x4096 <tmp>/real/cache_a3b_1x4096.pkl"
+	User time (seconds): 561.59
+	System time (seconds): 183.66
+	Percent of CPU this job got: 247%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:01.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 76285640
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 8961411
+	Voluntary context switches: 11669
+	Involuntary context switches: 2729
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

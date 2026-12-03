@@ -1,20 +1,20 @@
 """Locations of the external inputs of the scripts, from environment variables.
 
-  SABLE_HF_SNAPSHOT  directory of the Hugging Face checkpoint of SABLE_ARCH (config, tokenizer,
+  SABLE_HF_SNAPSHOT  directory of the Hugging Face checkpoint (Qwen2.5-32B-Instruct: config, tokenizer,
                      *.safetensors).  If unset, the snapshot is looked up in the local Hugging Face cache
                      (HF_HOME / HF_HUB_CACHE) without downloading; fetch it once with
-                     `hf download <SABLE_ARCH>`.
+                     `hf download Qwen/Qwen2.5-32B-Instruct`.
   SABLE_ARCH         the model, as its Hugging Face repository (default Qwen/Qwen2.5-32B-Instruct; also
-                     Qwen/Qwen3-32B and Qwen/Qwen3-30B-A3B); selects the F_O architecture in zk.model.ARCHS.
-  SABLE_FO_MODEL     the F_O model file written by `python -m scripts.quantize` (about 33 GB for the 32B models).
+                     Qwen/Qwen3-32B); selects the F_O architecture in zk.model.ARCHS.
+  SABLE_FO_MODEL     the F_O model file written by `python -m scripts.quantize` (about 33 GB).
   SABLE_DATA         optional cache root for the evaluation datasets (WikiText-2, MMLU, GSM8K): dataset
                      NAME is cached in $SABLE_DATA/datasets_NAME.  If unset, the `datasets` default cache.
 
-The F_O calibration corpus is docs/spec/corrected.tex (the quantizer uses its first 1,024 tokens)."""
+The F_O calibration corpus is docs/spec/calibration_corpus.txt (the quantizer uses its first 1,024 tokens)."""
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CALIB_CORPUS = os.path.join(ROOT, "docs", "spec", "corrected.tex")
+CALIB_CORPUS = os.path.join(ROOT, "docs", "spec", "calibration_corpus.txt")
 # SABLE_ARCH: the Hugging Face repository of the model (one of zk.model.ARCHS); Qwen2.5-32B-Instruct by default
 HF_REPO = os.environ.get("SABLE_ARCH", "Qwen/Qwen2.5-32B-Instruct")
 

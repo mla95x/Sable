@@ -196,3 +196,13 @@ def check_tower():
 def to_signed(x):
     x = np.asarray(x, dtype=np.int64) % P
     return np.where(x > P // 2, x - P, x)
+
+
+def fred(x):
+    """x for an equality check the recursive verifier records: itself when its values are already in [0, p) (a traced
+    array keeps its provenance; x % P is a new array, which the recorder can only resolve by value,
+    which would leave the check unbound), else x % P (the same comparison natively)."""
+    a = x if isinstance(x, np.ndarray) else np.asarray(x)
+    if a.dtype.kind in "iu" and a.size and (int(a.min()) < 0 or int(a.max()) >= P):
+        return a % P
+    return a

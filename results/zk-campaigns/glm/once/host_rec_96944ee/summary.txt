@@ -1,0 +1,16 @@
+10:58:04 load structure 0s
+11:04:07   witness 363s (Poseidon2 {'ev:other': 5.5, 'ev:order': 8.1, 'ev:perms': 1.6, 'ev:perms2': 1.6, 'evaluate': 17.5, 'perm': 24.0, 'root': 6.1, 'words': 0.1, 'chal+dec': 0.2, 'limb+table': 1.0} 
+11:05:09 layer 1: build 425s, peak RSS 756 GiB
+11:05:29 	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:31.71
+11:05:29 	Maximum resident set size (kbytes): 792406600
+11:47:01 load structure 0s
+11:53:16   witness 374s (Poseidon2 {'ev:other': 8.4, 'ev:order': 7.0, 'ev:perms': 1.6, 'ev:perms2': 1.7, 'evaluate': 19.5, 'perm': 28.2, 'root': 6.0, 'words': 0.1, 'chal+dec': 0.2, 'limb+table': 1.2} 
+11:54:25 layer 1: build 444s, peak RSS 756 GiB
+11:56:19 layer 1: prove 114s, proof 46.75 MiB (899 messages, 8 rank forks)
+11:57:37 layer 2: build from the per-shape preparation 45.6s, 1,796,510 permutations, 23 domains, 4.17G cells
+11:58:00 layer 2: prove 14s, proof 2.52 MiB (28,341 messages)
+11:58:03 layer 3: build from the per-shape preparation 1.7s, 106,413 permutations, 23 domains, 0.20G cells
+11:58:08 layer 3: prove 5s, proof 1.22 MiB (23,270 messages)
+11:58:13 final verify, client 0 (zero-knowledge layer 4 + its commitments) 0.88s: True
+11:58:15 	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:10.52
+11:58:15 	Maximum resident set size (kbytes): 792407840

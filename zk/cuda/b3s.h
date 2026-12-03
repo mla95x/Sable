@@ -5,7 +5,11 @@
 // zk/transcript.py.  Every message is length-prefixed and outputs carry their own flags, so the
 // encoding is prefix-free and absorb and output compressions are domain-separated.  A challenge
 // costs one compression (BLAKE3's tree mode needs one per level of its chunk tree).
+// Built with -DTR_P2 (ZK_HASH=poseidon2), the same API is the Poseidon2 duplex sponge of p2s.cuh.
 #pragma once
+#ifdef TR_P2
+#include "p2s.cuh"
+#else
 #ifdef __CUDACC__
 #define B3HD __host__ __device__
 #else
@@ -118,21 +122,22 @@ B3HD inline void tr_absorb(B3S* s, const uint8_t* d, uint64_t n) {
   b3s_update(s, d, n);
 }
 
-// transcript: k base-field challenges by rejection sampling (k <= 250)
+// transcript: k <= 250 base-field challenges, one squeeze of k + 8 + ceil(k / 16) 31-bit words, values
+// >= p rejected (transcript.chal_words); a shortfall (about 2^-44) leaves zeros, which the verifier rejects
 B3HD inline void tr_challenge(B3S* s, int k, uint32_t* vals) {
   const uint32_t MPR = 0x7f000001u;
   int got = 0;
   const uint8_t sq[7] = {'s', 'q', 'u', 'e', 'e', 'z', 'e'};
-  while (got < k) {
-    uint8_t buf[4 * 256];
-    int nb = 4 * (k - got + 4);
-    b3s_digest(s, buf, nb);
-    b3s_update(s, sq, 7);
-    b3s_update(s, buf, nb < 32 ? nb : 32);   // the first min(32, nb) output bytes
-    for (int i = 0; i < nb / 4; i++) {
-      uint32_t w = ((uint32_t)buf[4 * i] | ((uint32_t)buf[4 * i + 1] << 8) | ((uint32_t)buf[4 * i + 2] << 16) |
-                    ((uint32_t)buf[4 * i + 3] << 24)) & 0x7FFFFFFFu;
-      if (w < MPR && got < k) vals[got++] = w;
-    }
+  uint8_t buf[4 * 288];
+  const int nb = 4 * (k + 8 + (k + 15) / 16);
+  b3s_digest(s, buf, nb);
+  b3s_update(s, sq, 7);
+  b3s_update(s, buf, 32);                  // the first 32 output bytes
+  for (int i = 0; i < nb / 4; i++) {
+    uint32_t w = ((uint32_t)buf[4 * i] | ((uint32_t)buf[4 * i + 1] << 8) | ((uint32_t)buf[4 * i + 2] << 16) |
+                  ((uint32_t)buf[4 * i + 3] << 24)) & 0x7FFFFFFFu;
+    if (w < MPR && got < k) vals[got++] = w;
   }
+  for (; got < k; got++) vals[got] = 0;
 }
+#endif  // TR_P2

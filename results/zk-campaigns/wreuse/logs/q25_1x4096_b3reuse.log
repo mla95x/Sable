@@ -1,0 +1,13 @@
+loaded 50s
+C_W 2.5s
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (298938 > 131072). Running this sequence through the model will result in indexing errors
+decode reused from <home>/zkbench/wreuse/dec_q25/decode_93af1004b9db46c6215e2a52.pt
+wiki:0:0:verify: decode 0s
+[run] commit done alloc=7.8 GiB
+[run] prove fin
+[run] prove layer 63 alloc=8.1 GiB
+[run] prove layers 62..1: capture
+[run] prove layer 0 alloc=7.6 GiB
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "warmup": true, "prove": 170.78, "mib": 149.9, "gpu_gib": 36.84, "host_gib": 100.69, "lookups": 107646648528, "chunks": 103, "times": {"setup.W": 0.11, "wit": 4.04, "cnt.mo": 0.66, "cnt.mlp": 1.34, "cnt.mi": 0.04, "cnt.ao": 3.49, "a.nr": 0.0, "a.ktab": 0.0, "cnt.att": 2.16, "cnt.in": 0.6, "count": 8.3, "commit": 1.39, "grind": 70.13, "fin": 0.46, "mo": 0.47, "mlp": 0.71, "mi": 0.33, "ao": 0.88, "a.tdom": 0.67, "a.rowmax": 0.09, "a.accred": 0.1, "a.nd": 0.26, "a.open": 0.52, "att": 2.76, "in": 0.95, "open.W": 0.04, "seg": 0.55, "embed": 0.15, "table": 1.08, "pcs": 13.72}}
+{"B": 1, "S": 4096, "kind": "wiki", "theta": 0, "verify_gpu": 28.6}
+done

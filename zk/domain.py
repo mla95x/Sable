@@ -15,7 +15,7 @@ import re
 import numpy as np
 import torch
 from . import kern
-from .field import P
+from .field import P, fred
 from .poly import Poly, LPARAM_NAMES, lparam_index
 from .fe import fe
 from .ext import gops
@@ -551,7 +551,6 @@ def verify(tr, dom, Z, beta, label=b"dom"):
         r = tr.challenge(n - 1)
         rb = tr.challenge(sc.nbits(K))
         cp = cq = []
-    bw = gkr.block_weights(G, rb, K)
     a, lam, gam, eta = _challenges(tr, dom)
     claim = gkr._claim(F, cp, cq, a, lam) if L else np.zeros(D, dtype=np.int64)
     prog = dom.prog(F, F.c(Z), beta, a, lam, gam, eta)
@@ -560,14 +559,16 @@ def verify(tr, dom, Z, beta, label=b"dom"):
     if dom.merge:
         rho, red = sc.verify_blocks(tr, E, n - 1, d, claim, K, dom.shared(), eq_r=r, label=label, prog=prog)
         fin = [tr.send(None).T for _ in kinds]
-        assert all(f.shape == (D, 1) for f in fin)
-        bwv = sc.mle_vec(G, bw, rho[:, n - 1:]) if K > 1 else bw[:, 0]
-        if F.c(red) != F.mul(F.c(bwv), F.c(sc.eval_prog(E, prog, fin, None))):
+        if not (all(f.shape == (D, 1) for f in fin)):
+            raise ValueError("proof: message shape")
+        bwv = gkr.prefix_eq(rb, K, rho[:, n - 1:]) if K > 1 else F.one   # sum_{b < K} eq(rb, b) eq(rho_b, b)
+        if F.c(red) != F.mul(bwv, F.c(sc.eval_prog(E, prog, fin, None))):
             raise ValueError(f"domain {dom.name}: leaf/zerocheck sumcheck failed")
     else:
         rho, red = sc.verify(tr, E, n - 1, d, claim, eq_r=r, K=K, label=label)
         fin = [tr.send(None).T for _ in kinds]
-        if not np.array_equal(red % P, sc.eval_prog(E, prog, fin, bw)):
+        bw = gkr.block_weights(G, rb, K)
+        if not np.array_equal(fred(red), sc.eval_prog(E, prog, fin, bw)):
             raise ValueError(f"domain {dom.name}: leaf/zerocheck sumcheck failed")
     t = tr.challenge()
     return _claims(F, dom, rho, t, fin), roots
